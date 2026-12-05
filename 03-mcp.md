@@ -217,7 +217,8 @@ one more change, so nothing is lost.
 From v0.4, an agent that may write to a space can delete a node with `delete_node`. It is told to
 do it only when you ask, or for a node it wrote by mistake, and to give you the number of the
 change. A delete is a change like any other: the agent can undo its own, and you can bring any
-deleted note back with `knode undo` or `knode restore`. An agent that may only read cannot delete.
+deleted note back, with its properties, attachments and links, with `knode undo` or `knode
+restore`. An agent that may only read cannot delete.
 
 ## Conversations
 

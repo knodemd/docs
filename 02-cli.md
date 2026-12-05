@@ -823,7 +823,9 @@ Deleted "Old plan" (01K83N6V4W5D2XQJ0Y7RZ9T1AB). `knode undo 57` brings it back 
 ```
 
 Nothing is lost: the delete is a change in `knode history`, and the history keeps the note as it
-was. `knode undo <change>` brings it back with the same id and the links made to and from it;
+was. `knode undo <change>` brings it back with the same id, its tags, its properties (such as its
+frontmatter, the Markdown file it came from, or a project's folder), its attachments and the links
+made to and from it;
 `[[Old plan]]` in other notes waits meanwhile and works again. `knode restore` brings it back too.
 
 ## restore

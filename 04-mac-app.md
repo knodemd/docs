@@ -142,11 +142,13 @@ undo and redo is a new version in the history, so nothing is lost.
 
 ## Delete a note (v0.4)
 
-Right-click a note in the list and choose **Delete…**, press Command-Delete while the list has the
-keys, choose **Edit > Delete Note…**, or click the trash button above the open note. Knode asks
+Right-click a note in the list and choose **Delete…**, press Command-Delete (or Delete alone) while
+the list has the keys, choose **Edit > Delete Note…**, or click the trash button above the open
+note. Knode asks
 first, then deletes the note with its links; edits you have not saved are saved before.
 
-Nothing is lost: **Edit > Undo Delete Note** brings it back with its links and opens it, and the
+Nothing is lost: **Edit > Undo Delete Note** brings it back as it was, with its properties,
+attachments and links, and opens it, and the
 delete stays in the space's history, so `knode undo` or `knode restore` can bring it back later.
 While you type in a note, Command-Delete deletes text as usual.
 
