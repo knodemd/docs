@@ -88,6 +88,7 @@ Agents never open a space by themselves: if Knode Service cannot start, the tool
 | `recent` | Lists the nodes that changed most recently |
 | `history` | Lists the latest changes to a node or to the whole space, with who made them (v0.2) |
 | `undo` | Undoes a change the same agent made (v0.2) |
+| `delete_node` | Deletes a node, by id or title, with its links; agents are told to delete only when you ask, or a mistake of their own (v0.4) |
 | `link_kinds` | Lists the kinds of link, with how each reads and what it means (v0.3) |
 | `read_canvas` | Lists the canvases, or reads one: its cards with their positions and groups, and the links between them (v0.3) |
 | `attach_file` | Attaches a file to a node: its bytes, or a file in a notes folder of the space (v0.3) |
@@ -212,6 +213,12 @@ An agent can only `undo` its own changes, and only when nobody changed the same 
 Anything else it leaves to you: it tells you the change number, and you decide with
 `knode history` and `knode undo` (see [the command line](02-cli.md#undo)). Like every undo, it is
 one more change, so nothing is lost.
+
+From v0.4, an agent that may write to a space can delete a node with `delete_node`. It is told to
+do it only when you ask, or for a node it wrote by mistake, and to give you the number of the
+change. A delete is a change like any other: the agent can undo its own, and you can bring any
+deleted note back, with its properties, attachments and links, with `knode undo` or `knode
+restore`. An agent that may only read cannot delete.
 
 ## Conversations
 
