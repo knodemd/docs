@@ -13,6 +13,7 @@ Every command works without the app.
 | `knode export <folder>` | Writes the space to a folder of Markdown files, one per note (v0.2); `--compare <vault>` lists what differs from the folder you imported (v0.3) |
 | `knode history [<node>]` | Shows the latest changes to the space, or to one node, and who made them (v0.2) |
 | `knode undo <change>` | Undoes a change (v0.2) |
+| `knode delete <node>` | Deletes a note with its links, after asking; `knode undo` brings it back (v0.4) |
 | `knode restore <node> <version>` | Puts a node back to an earlier version, or brings back a deleted one (v0.2) |
 | `knode links <node>` | Shows the links of a node, each as it reads from the node, such as *part of* or *needed by* (v0.3) |
 | `knode link <from> <to>` | Links two nodes, with a kind of link such as `part-of` (v0.3) |
@@ -48,7 +49,7 @@ knode export ~/Documents/work-notes
 A space is a `.knode` file. Every node in it is Markdown, so what you import keeps its text, its
 links and its structure. See [the .knode format](05-format.md).
 
-`knode search`, `knode import`, `knode export`, `knode history`, `knode undo`, `knode restore`,
+`knode search`, `knode import`, `knode export`, `knode history`, `knode undo`, `knode delete`, `knode restore`,
 `knode markdown`, `knode folders` and `knode mcp` use, in this order:
 
 1. the space given with `--space <space>`: its `.knode` path or, from v0.2, the name of a space
@@ -803,6 +804,27 @@ put back. The undo is one more change, so nothing is lost: undoing it redoes the
 If someone changed the same notes later, `knode undo` stops and names those changes, because
 undoing would overwrite them. Check them with `knode history`, then pass `--force` to undo anyway.
 Changes to settings are not undone: set them again instead.
+
+## delete
+
+```sh
+knode delete <node> [--yes]
+```
+
+From v0.4. Deletes a note, by its id or exact title, with its tags and its links, as you. It asks
+first; `--yes` (or `-y`) deletes without asking, and without a terminal to ask on, `knode delete`
+refuses unless you pass it. When two notes have the same title, it lists their ids: delete one by
+its id.
+
+```
+$ knode delete "Old plan"
+Delete "Old plan" (01K83N6V4W5D2XQJ0Y7RZ9T1AB) and its 2 links? It can be undone with `knode undo`. [y/N] y
+Deleted "Old plan" (01K83N6V4W5D2XQJ0Y7RZ9T1AB). `knode undo 57` brings it back with its links.
+```
+
+Nothing is lost: the delete is a change in `knode history`, and the history keeps the note as it
+was. `knode undo <change>` brings it back with the same id and the links made to and from it;
+`[[Old plan]]` in other notes waits meanwhile and works again. `knode restore` brings it back too.
 
 ## restore
 
