@@ -185,14 +185,14 @@ the other. Both can be what you want, but they change where conversations go (se
 
 Each warning says which: when capture is off somewhere, it names the folder or space.
 
-`knode folders overlaps` lists every overlap among the spaces Knode knows, naming the space of each
-folder; `--json` prints them for scripts and apps. `knode folders add` warns when the folder it adds
+`knode folders overlaps` lists every overlap among the spaces Knode knows, naming the project
+and the space of each folder; `--json` prints them for scripts and apps. `knode folders add` warns when the folder it adds
 overlaps another, and `knode folders list` warns about the overlaps of its space. Nothing is
 changed: `knode folders remove` removes a folder you did not mean to have in a space.
 
 ```text
 $ knode folders overlaps
-~/code/site/docs ("Personal") is inside ~/code/site ("Work"): conversations held in it are captured into "Personal" only, not into "Work".
+~/code/site/docs (project "docs", "Personal") is inside ~/code/site (project "site", "Work"): conversations held in it are captured into "Personal" only, not into "Work".
 ```
 
 ## Spaces and folders
@@ -278,7 +278,8 @@ about 100 languages). Nothing you write or search for is sent anywhere. (v0.3)
   `knode index run` turns it on again. `KNODE_EMBEDDINGS=off` in the environment of Knode Service
   turns it off too.
 
-`knode service status` shows the same as `knode index status`.
+`knode service status` shows the same as `knode index status`. It also says whether capture is on, or
+waiting until your default space is set up (see [Capture](#capture)).
 
 ## import
 
@@ -1383,6 +1384,10 @@ some projects out whatever the spaces say, add to `config.toml`:
 capture = false
 capture_exclude = ["/Users/you/code/secret-project"]
 ```
+
+A conversation held in a project folder is also *part of* that folder's project, so the project lists
+it. That includes conversations captured before you added the folder. If you take one out of its
+project, it stays out.
 
 Leaving out a folder leaves out every project inside it. Knode Service reads `config.toml` again
 within a few seconds, so there is no need to restart it.
