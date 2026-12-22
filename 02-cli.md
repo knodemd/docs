@@ -1251,8 +1251,8 @@ Your default space is never written into the agent's settings, even when `--spac
 agent follows your default space, and saves to the space of the project folder it works in when it
 may write there (see [Several spaces](03-mcp.md#several-spaces)). `--space` with another space
 fixes the agent to that space wherever it works, for an agent that must see only part of your
-memory. Running `knode connect <agent>` again without `--space` removes a space the agent was fixed
-to, and says so.
+memory. Running `knode connect <agent>` again without `--space` keeps a space the agent was fixed
+to; name your default space, `knode connect <agent> --space <default space>`, to remove it.
 
 ### Check which space an agent reaches
 
@@ -1286,8 +1286,8 @@ It reports what is wrong and what to run, and fails (or, with `--json`, says `"o
 | `no_access` | The agent may not see the space it uses. |
 | `ambiguous_project` | The project folder is in several spaces, so there is no single space to compare with. |
 
-The check never gives access. `knode connect <agent>` without `--space` lets the agent follow the
-project folder it works in; `knode connect <agent> --space <space>` fixes it to a space, and gives it
+The check never gives access. `knode connect <agent> --space <default space>` lets the agent follow
+the project folder it works in; with another space, `knode connect <agent> --space <space>` fixes it to a space, and gives it
 access there only if it has none anywhere yet. Otherwise you grant it with `knode agents grant`. Read-only access is reported as a note. Restart the agent, or start a new
 session, after changing its settings.
 

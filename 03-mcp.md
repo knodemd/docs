@@ -208,7 +208,8 @@ the ones you attached:
 ## History and undo
 
 From v0.2, every change is kept, so any of them can be undone. Agents see the changes with
-`history`, for one node or for the whole space.
+`history`, for one node or for the whole space. Each space numbers its own changes, so when an agent
+reads several, `history` names the space and the agent passes it to `undo`.
 
 An agent can only `undo` its own changes, and only when nobody changed the same notes after it.
 Moving a project to another space is yours alone: agents have no tool for it (see
