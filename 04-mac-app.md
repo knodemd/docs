@@ -588,7 +588,12 @@ In the Knode app for Mac, open a space, then:
 
 - drag photos, audio files or videos onto the list of notes (or a folder: Knode adds the photos,
   recordings and videos in it and in its folders, down to three levels, as `knode import` does), or
-- choose **File > Add Photos…** or **File > Add Recording or Video…**.
+- choose **File > Add Photos…** or **File > Add Recording or Video…**;
+- choose **Knode** in the Share menu of another app, such as Finder or Photos;
+- use **Open With > Knode** in Finder, or drop the files on Knode's icon in the Dock.
+
+From another app or the Dock, Knode asks which space they go into. If Knode is not in the Share menu, turn it on
+in System Settings > General > Login Items & Extensions, under Sharing.
 
 If a project is selected, what you add belongs to it. Knode takes HEIC, JPEG and PNG photos, audio
 files (M4A, MP3, WAV, AAC, AIFF, CAF, FLAC, Voice Memos) and videos (MOV, MP4, M4V).
