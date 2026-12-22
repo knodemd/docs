@@ -107,6 +107,21 @@ them: use separate spaces when agents need different access. How to choose is in
 move or import its notes, connect an agent or change the space an agent uses. Import notes with
 `knode import`, and connect agents in Settings > Agents.
 
+### Move a project
+
+Right-click a project in the sidebar:
+
+- **Change parent…** puts it inside another project, or at the top with **No project**. For a note,
+  right-click it and choose **Change project…**.
+- **Move to space…** moves it to another space with its notes, the projects inside it, their files
+  and their history. Choose the space and Knode shows what moves, what stays and which links would
+  be lost, because links do not cross spaces. Nothing changes until you choose **Move project**.
+
+If something stops the move, such as a note the other space already has, the sheet says what. To take
+a move back, choose **Undo** in the same sheet or open the project's history later. Moving a project
+to another space needs Knode Service, which the app starts for you. In the terminal, use
+`knode projects`.
+
 ## History of a note (v0.2)
 
 Every change to a note is kept, with who made it. Press Command-Y, or click the clock in the
