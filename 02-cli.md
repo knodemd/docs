@@ -63,6 +63,10 @@ The first space you create becomes your default. Knode keeps it in `config.toml`
 folder: `~/Library/Application Support/Knode` on macOS, `~/.local/share/knode` on Linux, or the
 folder in `KNODE_HOME` if you set it.
 
+New spaces go in `~/Knode`, and `knode spaces` also lists the ones it finds there. Set
+`KNODE_SPACES_DIR` to use another folder. With `KNODE_HOME` set, they go in `$KNODE_HOME/spaces`
+instead, so a scratch `KNODE_HOME` keeps a trial apart from your own Knode.
+
 ```toml
 default_space = "/Users/you/Knode/work.knode"
 spaces = ["/Users/you/Knode/personal.knode"]
@@ -1315,6 +1319,9 @@ knode agents grant <agent> <space> none|read|write
 knode agents revoke <agent>
 ```
 
+When a space was renamed, moved or deleted outside Knode, `knode agents list` says it is missing.
+`knode agents grant <agent> <space> none` takes it off the list.
+
 | Action | What it does |
 |---|---|
 | `list` | Lists the agents of this machine, whether their key is valid, and what each may do in each space, then the agents whose conversations are captured, with the folder each is read from, or that capture is off |
@@ -1354,7 +1361,7 @@ knode service <run|start|stop|status|install|uninstall>
 | `start` | Starts it in the background if it is not running |
 | `stop` | Stops it, however it was started |
 | `status` | Shows its version, process id, open spaces, connected clients and their last-used spaces, the default space conversations are captured into, how far search by meaning has indexed the spaces, and whether it starts at login |
-| `install` | Starts it at login, and now: a launch agent on macOS, a systemd user unit on Linux |
+| `install` | Starts it at login, and now: a launch agent on macOS, a systemd user unit on Linux. It keeps `KNODE_HOME` and `KNODE_SPACES_DIR` if they are set |
 | `uninstall` | Stops starting it at login, and stops it |
 
 For each authenticated connection that has used a space, `status` lists its connection id,

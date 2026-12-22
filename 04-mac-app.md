@@ -165,6 +165,7 @@ Each agent you connect has its own key and sees only the spaces you give it. Ope
   - **No Access**: the space is invisible to it, not just empty.
   - **Read**: it can read and search the space, but not change it.
   - **Read and Write**: it can also write, and undo its own changes.
+  - **Missing**: the space was renamed, moved or deleted. **Forget** takes it off the list.
 
 A change takes effect on the agent's next call. **Revoke…** stops every key of the agent at once and
 takes away its access to every space. Its past changes keep its name. Connect it again to give it a
@@ -537,7 +538,8 @@ Settings > Privacy & Security > Calendars**, then connect again or click **Check
   addresses**. An attendee whose name matches a person note in the space links to it.
 - When an event changes, its note changes with it. A cancelled event is marked **Cancelled**, and
   an event deleted from your calendar is marked **Removed from the calendar**; neither note is
-  deleted.
+  deleted. An event whose note you delete, or move to
+  another space with its project, does not come back here.
 - Events are written by Knode itself, as the `calendar` source.
 
 ### Which days
