@@ -97,7 +97,8 @@ Agents never open a space by themselves: if Knode Service cannot start, the tool
 | `setup_guide` | Returns the step-by-step guide to set Knode up in the space the agent is connected to, the same as `knode onboard guide`, for the folder of your notes when given; see [The first time](#the-first-time) (v0.3) |
 
 Agents read and write Markdown, the same text you see in the app. A `[[Title]]` in the text links
-to the node with that title. A note imported from a file says which in `search` and `recent`, such
+to the node with that title. When several nodes have it, a project goes first, and `write_node` tells
+the agent which one the link went to and the ids of the others; `[[id|Title]]` names one exactly. A note imported from a file says which in `search` and `recent`, such
 as ``**README** (note, id `…`, from `app/README.md`)``, so notes of the same name stay apart. Every tool answers with Markdown for the agent to read and the same
 data as structured content.
 
