@@ -1181,7 +1181,9 @@ with two-step verification need one. For Gmail: Google Account > Security > 2-St
 App passwords. Knode speaks only IMAP over TLS (port 993), never unencrypted IMAP.
 
 - **When.** New mail comes in within about a minute. Knode asks the server what is new every
-  minute; it reads only the mailboxes that changed, and never marks anything as read.
+  minute; it reads only the mailboxes that changed, and never marks anything as read. With `imap`,
+  mail to your inbox comes in at once when the server supports it (`IDLE`), as Gmail, iCloud,
+  Fastmail and most others do.
 - **Every label or mailbox comes in**, new ones too, except spam, trash and the ones you exclude.
   `containers` lists them with the id `exclude` takes: Gmail's label id (`INBOX`, `Label_12`)
   for `gmail`, the mailbox name on the server for `imap`. A message with an excluded Gmail label
