@@ -644,8 +644,6 @@ Photos, recordings and videos stay on your Mac and go only into the space you pi
 transcribing and summarising all run on the device; no image, audio, video or text is sent to any
 server.
 
-# Photos library and storage (user docs draft, for knodemd/docs)
-
 ## Photos library (v0.4)
 
 Bring the photos and videos of the albums you choose in Photos into a space.
