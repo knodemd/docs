@@ -102,7 +102,8 @@ Service. Agents can still save notes through MCP when they can write to the spac
 nothing is added. Repeat for each project.
 
 One space can hold several projects, and every agent that can read the space can read all of
-them: use separate spaces when agents need different access. Adding a project folder does not
+them: use separate spaces when agents need different access. How to choose is in
+[Organise your memory](08-organise-your-memory.md). Adding a project folder does not
 move or import its notes, connect an agent or change the space an agent uses. Import notes with
 `knode import`, and connect agents in Settings > Agents.
 
@@ -189,7 +190,9 @@ sheet you are using.
 
 It lists the agents on your Mac, and any agent already connected: Claude Code first, then Codex,
 then the others. Choose the space they get (your default space, unless you pick another), then
-**Connect** one, or **Connect all detected**. Agents already connected show **Connected**. Once an
+**Connect** one, or **Connect all detected**. An agent connected with your default space follows it
+and saves to the space of the project folder it works in; one connected with another space is fixed
+to that space. Agents already connected show **Connected**. Once an
 agent is connected, the app says what to do next: open a new session of that agent, and it will set
 up your memory. If an agent could not be connected, for example because its own command is not
 installed, the app shows what `knode connect` said.
@@ -356,6 +359,342 @@ note with the path its file had, and choose, for one note or for all of them:
 The same choices are in the terminal as `knode markdown deleted` (see the
 [CLI](02-cli.md#markdown-deleted)).
 
+## Sources (v0.4)
+
+A *source* brings things into a space. **Connectors** keep running in Knode Service, on your Mac,
+and bring in what is new as it happens, such as the chats of a messaging app or a mail store.
+**Importers** run once, on an export you give them, with `knode import`. Every connector is off
+until you connect it to a space, and each space has its own.
+
+Open **Knode > Settings… > Sources** and choose a space at the top. Each connector shows:
+
+- what it reads, and what it needs: **Full Disk Access** for the ones that read another app's data
+  on this Mac, **Sign-in** for the ones that reach an account;
+- its state: **Not connected**, **On**, **Running**, **Paused**, **Failing**, **Needs attention**
+  (a permission or a sign-in is missing), **Needs an update** or **Stopped**;
+- once connected, its history, when it last ran, how many items it brought in in all and in its
+  last run, and its last error.
+
+The list updates by itself while it is open, so you see a run start, finish and what it brought in.
+
+**Needs an update** means the other app changed how it keeps its data. Knode then brings in
+nothing from it, rather than something wrong, until Knode is updated; what came in before stays.
+
+### Connect your things
+
+Knode brings in what is new from your apps, on your Mac. Open **Connect your things** from the
+welcome screen, the **Sources** button in the sidebar, or **Knode > Connect Your Things…**. Choose
+the space at the top, then click a tile. Mail, Messages and WhatsApp need Full Disk Access: Knode
+opens System Settings for you; turn on Knode and the sheet goes on by itself. For Gmail, when your
+Knode cannot sign in with Google yet, use Apple Mail (add your Google account in Mail first) or an
+app password: open **App passwords** in your Google account (2-Step Verification must be on),
+create one named Knode, and paste it with your Gmail address. Sources marked **Coming soon** are
+not available in this build yet. Change or disconnect anything later in Settings > Sources.
+
+### Connect a source
+
+**Connect** opens a sheet that goes step by step:
+
+1. **Access**, for a connector that reads another app's data: **Open Full Disk Access** opens
+   System Settings > Privacy & Security > Full Disk Access. Turn on Knode there (add it with the
+   **+** button if it is not listed), then come back and continue. Knode reads a copy of the other
+   app's data and never changes it.
+2. **Sign in**, for a connector that reaches an account, unless it is signed in already. The
+   sign-in is kept in your Keychain, never in a space or a settings file:
+   - **Telegram**: your phone number, the code Telegram sends you, then your password if the
+     account has one.
+   - **Gmail** and **Slack**: the sign-in page opens in your browser. Sign in there and allow
+     Knode to read; the sheet goes on by itself when the browser comes back to Knode.
+     **Open the page again** opens it once more, and **Cancel** stops waiting.
+   - **Mail (IMAP)**: your address, the IMAP server (not needed for Gmail, iCloud, Outlook, Yahoo
+     or Fastmail) and an app password made in your account's security settings, not your usual
+     password.
+3. **History**: **From today**, the default, brings in what is new from the start of today on;
+   **Everything** brings in everything the source has, then what is new. It is chosen once: to
+   change it, disconnect and connect again. For **Telegram**, **Largest file to download** sets
+   the biggest photo or file Knode attaches, in MB: larger ones are named in the chat as not
+   downloaded, 0 downloads none, and empty keeps Telegram's default (20 MB). Change it later on
+   Telegram's card. For **Messages**, **Names from Contacts** shows people by name instead of by
+   phone number or address; Knode asks for access to Contacts the first time. Knode Service cannot
+   read Contacts itself, so the app gives it the names: they stay on this Mac in Knode's own folder
+   and are never added to a space, and only conversations brought in after you turn it on use
+   them. Turning it off forgets them.
+4. **Chats**, **channels** or **folders**: everything comes in, new ones too, except the ones you
+   switch off. One switched off is never read again, and what came from it before stays. The
+   connector waits, paused, until you press **Start**, so nothing is read before you choose.
+   **Start later**, or closing the window, leaves it connected and paused: turn on **On in**
+   *space* on its card when you are ready.
+
+### Pause, run and disconnect
+
+- **On in** *space* is the switch of a connected source: off pauses it, and nothing new comes in
+  until you turn it on again.
+- **Run now** brings in what is new at once, without waiting for its next run.
+- **Choose chats** (or channels, or folders) changes what it leaves out. Switching one on again
+  reads it from now on; what was said while it was off is not brought in later.
+- **Signed in** shows the account a connector reads. **Sign out** asks first, ends the session
+  and removes it from your Keychain: the connector brings in nothing more, in any space, until
+  you sign in again with **Sign in**.
+- **Disconnect** asks first. The connector stops, its settings in the space are removed, and
+  everything it brought in stays in the space. Its sign-in is removed from your Keychain once no
+  space on this Mac has it connected.
+
+Connectors run in Knode Service: when it is not running, the screen offers to start it.
+`sources = false` or `capture = false` in `config.toml` stops every connector, and the screen
+shows them as **Stopped**. The same list and actions are in the terminal as `knode sources`.
+## Meetings and voice memos (v0.4)
+
+Knode can record a meeting, write down everything that was said and turn it into minutes, all on
+your Mac. Nothing is sent anywhere.
+
+### Record a meeting
+
+Use the **Record** menu, the **Record** button at the top right of the window, or the Knode menu in
+the menu bar:
+
+- **Record Meeting…** (Shift-Command-R) for a call (Meet, Zoom, Teams and others): it records the sound of your Mac,
+  everyone else on the call, and your microphone, you.
+- **Record In Person…** (Option-Shift-Command-R) for people in a room: it records only the
+  microphone.
+
+Choose the space and the project the meeting belongs to, and start. While Knode records, a red bar
+in the window shows the time with **Pause** and **Stop**, the Dock icon shows **REC**, and the menu
+bar shows a red dot; Shift-Command-R or **Stop** ends it. Nothing is ever recorded unless you start it,
+for that meeting. The first time, Knode reminds you that some places require everyone's consent
+before a meeting is recorded, and it gives you a short notice to paste in the meeting chat.
+
+The first recording asks for access to the microphone and, for calls, to the sound of other apps;
+allow both in System Settings > Privacy & Security if you said no.
+
+### What you get
+
+When the recording stops, a note of kind `meeting` appears in the project, with the audio attached:
+
+- **The transcript**, a note of its own linked to the meeting: everything that was said, with the
+  time of each part, and who said it in a call (**Me** and **Others**). It is always kept, so your
+  agents can read the whole meeting and nothing is lost.
+- **The minutes**, written into the meeting note: a summary, the key points, every decision, the
+  action items with who owns them, and the open questions. They are written by Apple's on-device
+  model, which needs Apple Intelligence turned on (System Settings > Apple Intelligence & Siri).
+  Without it you still get the transcript, and the meeting says why there are no minutes. Once the
+  model is ready (it downloads after you turn Apple Intelligence on), Knode writes the missing
+  minutes on its own.
+
+Minutes are on for every space; turn **Write minutes** off for a space where you choose the space
+and project of a recording, and its recordings get only the transcript. Transcribing and writing
+the minutes go on in the background while the app is open; if you quit in the middle, they go on
+the next time you open it. If a step fails, **Retry** appears in the menu bar menu.
+
+The transcript is in the language spoken. When your Mac has several languages in **System Settings >
+General > Language & Region**, Knode listens to a short part of the recording in each and keeps the
+one being spoken, so a Mac in English transcribes a meeting in Spanish in Spanish. Only the
+languages in that list are tried: add the ones you speak in meetings. If a transcript came out in
+the wrong language, open the meeting and choose **Record > Transcribe Again**: Knode listens for the
+language again, replaces the transcript and writes the minutes again.
+
+A recording is never thrown away. If it cannot be stored in its space (Knode Service is stopped,
+or the disk is full), it waits under **Unsaved recording** in the menu bar menu and Knode tries
+again on its own; you can also save it again, show it in the Finder or delete it. Quitting Knode
+while it records stops the recording and stores it first. After about three hours Knode warns you,
+and a little later it stores the meeting and offers to record the rest as a new one.
+
+If your microphone changes during a meeting, for example when you put in your AirPods, Knode goes
+on recording from the new one.
+
+### Voice memos
+
+Connect **Voice Memos** in Settings > Sources: every memo you record, on your iPhone or your Mac,
+comes into the space as a note of kind `voice-memo` with its audio, once iCloud has brought it to
+this Mac, and is transcribed and summarised the same way. Choose whether to bring in only new memos
+or the ones you already have, and leave out folders you do not want. Voice Memos needs Full Disk
+Access for Knode; a memo still in iCloud is waited for.
+
+## Calendar (v0.4)
+
+Knode for Mac can bring the events of your calendars into a space, so you and your agents can
+connect notes and meeting recordings to the meeting they came from. Everything stays on your
+Mac: Knode reads your calendars, never changes them, and sends nothing anywhere.
+
+### Connect your calendars
+
+1. Open **Settings > Sources** and choose the space.
+2. Under **Calendar**, click **Connect**.
+3. Click **Allow Access**. macOS asks whether Knode may read your calendars: allow full access.
+   Knode asks only now, when you connect the source.
+4. Choose the history: **From today** (the default) or **Everything**.
+5. Switch off the calendars you want to leave out, then click **Start**.
+
+If you declined access, the source shows **Needs your attention**. Allow Knode in **System
+Settings > Privacy & Security > Calendars**, then connect again or click **Check Again**.
+
+### What comes in
+
+- One note of kind `event` per event, titled with the event and its day, such as
+  `Weekly sync (2026-11-24)`. Every occurrence of a recurring event gets its own note.
+- The note says when and where it happens, the link to the call (Zoom, Google Meet, Teams and
+  others), who is invited, the calendar, and the event's notes (cut when they are long).
+- Attendees are named, never written with their mail address, unless you turn on **Attendees'
+  addresses**. An attendee whose name matches a person note in the space links to it.
+- When an event changes, its note changes with it. A cancelled event is marked **Cancelled**, and
+  an event deleted from your calendar is marked **Removed from the calendar**; neither note is
+  deleted.
+- Events are written by Knode itself, as the `calendar` source.
+
+### Which days
+
+By default Knode keeps events from 30 days back to 14 days ahead. With **From today**, it never
+goes back before the day you connected the source. Change **Days back** and **Days ahead** in the
+Calendar card in **Settings > Sources**. Knode reads your calendars again when one changes, every
+15 minutes, and when you click **Run now**.
+
+### Meetings and events
+
+When you start **Record Meeting…** during an event, the sheet offers **Link to <event>**. Leave it
+on, and the meeting takes the event's title and is linked to the event in your space. If you
+choose a project, the event becomes part of it too.
+
+### Leave a calendar out, pause or disconnect
+
+- **Choose calendars** in the Calendar card switches calendars on or off. A calendar switched off
+  is never read again; what came from it stays.
+- **On in <space>** pauses the source.
+- **Disconnect** stops it. The events it brought in stay in the space.
+
+## Photos, recordings and videos (v0.4)
+
+Add the photo of a whiteboard, a voice note from a walk or a talk filmed on your phone to a space,
+and Knode turns it into text your agents can search, on your Mac. Nothing is uploaded.
+
+### Add them
+
+In the Knode app for Mac, open a space, then:
+
+- drag photos, audio files or videos onto the list of notes (or a folder: Knode adds the photos,
+  recordings and videos in it and in its folders, down to three levels, as `knode import` does), or
+- choose **File > Add Photos…** or **File > Add Recording or Video…**.
+
+If a project is selected, what you add belongs to it. Knode takes HEIC, JPEG and PNG photos, audio
+files (M4A, MP3, WAV, AAC, AIFF, CAF, FLAC, Voice Memos) and videos (MOV, MP4, M4V).
+
+From the terminal:
+
+```sh
+knode import ~/Desktop/whiteboard.heic
+knode import ~/Movies/talk.mov
+knode import --from media ~/Pictures/Trip    # every photo, recording and video in the folder
+```
+
+The app reads and transcribes what you import this way the next time it opens the space.
+
+Each file becomes one note, with the original kept unchanged as its attachment. Adding the same
+file again finds the note it already has instead of making a second one.
+
+### Photos
+
+Knode reads each photo on your Mac with Apple's Vision:
+
+- the **text in the photo** (a whiteboard, a slide, a receipt), in any language Vision reads,
+  Spanish included;
+- **what it shows**, as a few labels such as "whiteboard" or "document".
+
+Both go into the note under *Text in the photo* and *What it shows*, so a search for "the
+whiteboard photo" or for a word written on it finds the photo. The note's first line says when
+and where the photo was taken and with which camera, from the photo's own metadata, and the same
+details are kept as properties of the note (`photo.taken_at`, `photo.latitude`,
+`photo.longitude`, `photo.camera`, `photo.width`, `photo.height`).
+
+Knode keeps the coordinates, not the name of the place: naming a place from coordinates needs the
+internet, and photos are read only on your Mac. A location a camera got wrong (coordinates that
+cannot exist) is left out. To keep no location at all for a space:
+
+```sh
+knode spaces photo-location Work off
+```
+
+Turning it off also removes the location Knode already wrote for the photos of that space: the
+coordinates in the note's properties and the place in its first line.
+
+**The attached original keeps its own EXIF data, location included.** Knode never changes the
+file you add, so a photo's GPS coordinates stay inside the attached file, and anyone or any agent
+that can open the attachment can read them. If you do not want a photo's location in the space at
+all, remove it from the file before you add it (for example, by leaving out the location when
+you export the photo from Photos).
+
+If a photo cannot be read, the Knode menu bar menu shows it with **Retry**.
+
+### Recordings and videos
+
+Audio files and videos are transcribed on your Mac the same way as meetings: Apple's on-device
+speech recognition writes a transcript note, with times, linked to the recording, and, where Apple
+Intelligence is available and the space has minutes on, Apple's on-device model writes the summary,
+decisions and action items into the recording's note. For a video, Knode transcribes its sound.
+
+A space keeps files of up to 100 MB. A recording or a video larger than that is not refused: Knode
+takes its sound on your Mac as a small audio file (about 30 MB an hour), keeps that in the space
+and transcribes it, and says in the note that the original stays where it was. The original file
+is never changed. A photo larger than 100 MB, or a recording so long that even its sound is larger
+than 100 MB, is not added, and Knode says why.
+
+Some places require everyone recorded to agree to it. Recordings of people that you add are your
+responsibility, as with meetings.
+
+### Privacy
+
+Photos, recordings and videos stay on your Mac and go only into the space you pick. Reading,
+transcribing and summarising all run on the device; no image, audio, video or text is sent to any
+server.
+
+## Photos library (v0.4)
+
+Bring the photos and videos of the albums you choose in Photos into a space.
+
+1. Open **Settings > Sources** and choose **Connect** on **Photos library**.
+2. **Access**: Knode asks for Photos access now, not before. If you said no earlier, choose
+   **Check Again** and allow Knode in **System Settings > Privacy & Security > Photos**.
+3. **History**: **From today** brings in only what you take from now on; **Everything** brings in
+   what is already in the albums too.
+4. **Albums**: switch on the albums Knode reads. Nothing is read until you pick one.
+
+What happens:
+
+- Each photo becomes a photo note with its original file (HEIC or JPEG, unchanged), the date,
+  place and camera, and the text and things your Mac finds in it.
+- Each video becomes a recording with the video attached and a transcript made on your Mac. A
+  video larger than 100 MB keeps only its audio; the video stays in Photos.
+- New photos and videos in the picked albums come in by themselves. Nothing is added twice, even
+  if your library is rebuilt or the same photo is in the library of another Mac.
+- Albums are picked on each Mac: every Mac has its own Photos library. If a space reads albums
+  picked on another Mac, this one says **No albums picked on this Mac** until you pick some here.
+- A photo you added to the space yourself stays yours: the Photos library adds its own note for
+  it, and the file is kept once.
+- A photo you delete in Photos, take out of an album, or whose album you switch off stays in the
+  space, marked as removed from the Photos library. It comes back to normal if it returns. The
+  mark is kept apart from the note's text, so it stays when the text is read again.
+- A photo or video you delete from the space is not brought back.
+- Videos that can never be added (even their audio is larger than 100 MB) are skipped from then
+  on; the source's card says how many.
+- Photos kept only in iCloud wait until your Mac has the original. To download them, turn on
+  **Download from iCloud** in the source's card.
+- Everything happens on your Mac. Knode never changes your Photos library and sends nothing
+  anywhere.
+
+## Storage (v0.4)
+
+**Settings > Spaces**, then choose a space, shows **Storage**:
+
+- The total size of the space, and how much is notes, photos, videos, audio and other files.
+  "Deleted" is files of deleted notes, freed the next time the space is purged.
+- Who added what: a source such as the Photos library, an agent, or you.
+- The largest files. **Show** opens the note; **Remove** takes the file out of the note (after
+  asking) and keeps its text, such as what was read or transcribed. You can undo it from the
+  history.
+- **Warn past**: once a space is larger than this (10 GB unless you change it), adding files asks
+  first and the Photos library stops adding new items until there is room. **Never** turns it off.
+- One file is at most 100 MB: a video larger than that keeps only its audio for the transcript,
+  and the original stays where it was.
+
+Sizes are computed on your Mac.
+
 ## Knode Service and the menu bar
 
 When Knode Service is running, the app opens your spaces through it, like your agents do, so a note
@@ -372,6 +711,9 @@ menu shows:
   connected;
 - **Open Knode**, to bring up the window;
 - **Start Knode Service** or **Stop Knode Service**;
+- when the running Knode Service is older than the app (its version is lower, or it did not know
+  something the app asked of it), a warning and **Restart Knode Service**. If the `knode` command
+  was installed apart from the app, such as with Homebrew, update it first: the app runs that one;
 - **Run at Login**, to start the service every time you log in (the same as
   `knode service install`);
 - search by meaning: the model, how far each open space is indexed, a switch to turn it on or off

@@ -17,6 +17,8 @@ Every command works without the app.
 | `knode restore <node> <version>` | Puts a node back to an earlier version, or brings back a deleted one (v0.2) |
 | `knode links <node>` | Shows the links of a node, each as it reads from the node, such as *part of* or *needed by* (v0.3) |
 | `knode link <from> <to>` | Links two nodes, with a kind of link such as `part-of` (v0.3) |
+| `knode unlink <from> <to>` | Removes a link made by hand, such as a `part-of` link, to move a note or a project to another project (v0.6) |
+| `knode projects [<action>]` | Lists the projects of the space as a tree, or moves one, with its notes, links and history, to another space (v0.6). See [projects](#projects) |
 | `knode kinds [<action>]` | Lists the kinds of link, or adds or removes one of the space's own (v0.3) |
 | `knode attach <node> <file>` | Attaches a file to a node (v0.3) |
 | `knode attachments <node>` | Lists the files attached to a node (v0.3) |
@@ -421,7 +423,10 @@ Everything `knode import` reads, with the kind `--from` takes:
   note that links, as Obsidian does. `--vault` only changes
   the wording of the summary. From v0.3, a file that is not Markdown, such as an image, is
   attached to the note that embeds it with `![[name]]` (or links to it with `[[name]]`) when it is
-  in the same folder as the note; other such files are left out. A kind of link the space does not
+  in the same folder as the note, whether the note names it by name, by a relative path such as
+  `../notes/p.png`, or by a path from the top of the vault, as Obsidian writes with "Absolute path
+  in vault"; files kept in another folder (such as `attachments/`) are left out, and the migration
+  report lists them as elsewhere in the folder. A kind of link the space does not
   have yet is added to it, so no link is lost. See [Markdown in and out](#markdown-in-and-out).
 - **A Markdown file:** one note, titled with the `title` of its frontmatter, else its first heading,
   else its file name. Its frontmatter is kept as properties. The note is known by where the file
@@ -700,6 +705,71 @@ From v0.3. Links two nodes, by id or exact title, with a kind of link: `related`
 any kind `knode kinds` lists. Linking twice does nothing more. `mentions` links come only from
 `[[links]]` in a note's text.
 
+## unlink
+
+```sh
+knode unlink <from> <to> [--kind <kind>]
+```
+
+From v0.6. Removes a link made by hand between two nodes, by id or exact title: `related` by
+default, or the kind you give. Removing a link that is not there changes nothing. A `[[link]]` in a
+note's text is removed by editing the text.
+
+With `knode link`, it moves a note or a project to another project:
+
+```sh
+knode unlink "Website" "Acme" --kind part-of
+knode link "Website" "Studio" --kind part-of
+```
+
+## projects
+
+```sh
+knode projects [list] [--json]
+knode projects move <project> --to <space> [--dry-run] [--json]
+```
+
+From v0.6. `knode projects` lists the projects of the space, each under the project it is part of,
+with how many notes it has and its id.
+
+`knode projects move` moves a project to another space, such as the team space it is shared in
+from now on: the project, every project inside it at any depth and every note that is part of any
+of them. They keep their ids, text, tags, properties, attached files, the links among them and
+their whole history, each version with who wrote it and when. The project folders that hold them
+move too, so the next conversation in those folders is captured into the new space. `<project>` is
+its id or title; `--to` is a space name or a `.knode` path.
+
+`--dry-run` shows what would move and changes nothing:
+
+```text
+$ knode projects move Acme --to Team --dry-run
+Would move "Acme" from Personal to Team:
+  2 projects (Acme, Website), 14 notes, 61 versions
+  1 attached file (48211 bytes)
+  23 links among them, kept
+  2 links to notes that stay, which do not cross spaces ([[links]] stay as text):
+    "Acme" part-of "Clients"
+    "Pricing" mentions "Brand"
+  Project folder ~/code/acme: its conversations go to Team from now on
+```
+
+Links do not cross spaces. A link between a note that moves and one that stays is listed, and
+then:
+
+- a `[[link]]` in a note's text stays as the text you wrote, and links again if the other space
+  has, or gets, a note with that title;
+- a link made by hand, such as `part-of` or `related`, is removed. Undoing the move puts it back.
+
+Canvases stay in their space, and so does a project folder the other space already has. When the
+other space already has one of the notes (the same id), nothing moves and `--dry-run` says which.
+
+The move is one change in each space. `knode undo <change>`, with the change from either space,
+undoes it in both: the notes come back with their links and folders, and are removed from the
+other space with what they brought, history included. If someone changed them after the move,
+`knode undo` stops; move the project back instead, which brings those changes too.
+
+Only a person moves a project. Agents have no tool for it, whatever they may do in each space.
+
 ## kinds
 
 ```sh
@@ -782,7 +852,8 @@ From v0.2. Without a node, lists the latest changes to the space, newest first: 
 when, what was done, to which note, and who did it, a person or an agent. With a node (its id or
 exact title, even a deleted one by id), lists the changes to that node with the **version** each one
 wrote. `--limit` (or `-n`) sets how many changes to show, 20 by default; `--json` prints them as
-JSON.
+JSON. A note moved from another space (v0.6) lists the move with every version it brought, each
+with who wrote it and when.
 
 ```text
 "Pricing decision"  01K83N6V4W5D2XQJ0Y7RZ9T1AB
@@ -827,6 +898,8 @@ was. `knode undo <change>` brings it back with the same id, its tags, its proper
 frontmatter, the Markdown file it came from, or a project's folder), its attachments and the links
 made to and from it;
 `[[Old plan]]` in other notes waits meanwhile and works again. `knode restore` brings it back too.
+From v0.6, undoing a `project.move` change undoes the move in both spaces at once (see
+[projects](#projects)); the other space must be one Knode knows.
 
 ## restore
 
@@ -963,6 +1036,8 @@ knode sources disconnect whatsapp
 | `include <source> <id>` | Reads an excluded chat, channel or folder again from now on |
 | `run <source>` | Runs the connector now instead of waiting for its next run |
 | `disconnect <source>` | Disconnects the connector. What it brought in stays in the space |
+| `media <source> [MB]` | Sets the largest photo or file the connector downloads into this space, such as Telegram's; `0` downloads none, and leaving the number out goes back to the default (20 MB for Telegram). Files left out appear in the chat as *not downloaded*, with the reason. Works with or without Knode Service |
+| `sign-in <source>`, `sign-out <source>` | Signs a connector in to the account it reads (Gmail, mail over IMAP), on this machine, or out of it, forgetting its secrets |
 
 Everything comes in once a connector is connected, new chats included, except what you exclude.
 Spam and trash stay out. The space keeps your choices (on or off, the history, what is excluded),
@@ -1052,6 +1127,74 @@ knode sources exclude imessage "iMessage;-;+15550100" --name "Ada"
 - If Messages numbers its messages again, as after its database is rebuilt or moved to a new
   Mac, the connector notices, reads everything once more and adds to each conversation only
   what it is missing.
+### Gmail and other mail accounts
+
+Two connectors bring new mail into your space as it arrives, as the same nodes as
+[importing mail](#import): one node per thread, of kind `email`, and the people of each thread.
+
+- **`gmail`** signs in with Google in your browser and reads your mail through the Gmail API. It
+  asks Google only to read mail: Knode never sends, changes or deletes anything, and mail goes
+  from Google straight to your machine.
+- **`imap`** reads any mail account over IMAP with an app password: Gmail, iCloud, Fastmail,
+  Yahoo, Outlook, or your own server. It works on macOS and Linux.
+
+```sh
+knode sources sign-in gmail
+knode sources connect gmail --history everything
+knode sources containers gmail
+knode sources exclude gmail Label_12 --name "Newsletters"
+
+knode sources sign-in imap
+knode sources connect imap
+knode sources exclude imap "Lists/Announcements"
+```
+
+`connect` signs in first when the connector is not signed in yet. The sign-in belongs to this
+machine, not to a space: one sign-in serves every space you connect the connector to.
+
+**Signing in with Google.** `knode sources sign-in gmail` asks for your Gmail address (or press
+Return to choose the account on Google's page), opens Google's sign-in page in your browser and
+waits. Allow Knode to read your email; when the browser says you are signed in, go back to the
+terminal and press Return. Knode Service has to be running (`knode service status`). The
+browser comes back to Knode on your own machine, so sign in on the machine Knode runs on.
+
+> While Knode's Google Cloud project waits for Google's verification, Sign in with Google works
+> only for the accounts added as testers, and a build of Knode without its Google client says
+> "Sign in with Google is not set up". Use `imap` with an app password for Gmail until then.
+
+**Signing in with an app password.** `knode sources sign-in imap` asks for your address, then an
+app password, and checks them by signing in once. For Gmail, iCloud, Outlook, Yahoo and Fastmail
+the address is enough; for any other server, give the server after it:
+
+```text
+Your mail address, then the IMAP server ...: you@example.com imap.example.com
+App password (an app password for you@example.com): ****
+Signed imap in as you@example.com.
+```
+
+An app password is a password for one app, made in your account's security settings; accounts
+with two-step verification need one. For Gmail: Google Account > Security > 2-Step Verification >
+App passwords. Knode speaks only IMAP over TLS (port 993), never unencrypted IMAP.
+
+- **When.** New mail comes in within about a minute. Knode asks the server what is new every
+  minute; it reads only the mailboxes that changed, and never marks anything as read.
+- **Every label or mailbox comes in**, new ones too, except spam, trash and the ones you exclude.
+  `containers` lists them with the id `exclude` takes: Gmail's label id (`INBOX`, `Label_12`)
+  for `gmail`, the mailbox name on the server for `imap`. A message with an excluded Gmail label
+  stays out even when it has other labels. On Gmail, `imap` reads All Mail once with each
+  message's labels, so a message in several labels comes in once.
+- **History.** With the default history, mail from the day you connected on comes in; with
+  `--history everything`, all of it, in batches.
+- **Nothing twice.** A message already in the space from a Google Takeout `.mbox`, Apple Mail or
+  the other connector is found by its `Message-ID` and not added again.
+- **Attachments** are named in the thread, not attached. To attach them, import an export with
+  `knode import --attachments`.
+- **Secrets** (the app password, Google's sign-in) stay in the system keychain. `knode sources
+  sign-out gmail` or `knode sources sign-out imap` forgets them (and, for Gmail, ends Knode's
+  access at Google); disconnecting the connector from the last space that has it does too. You can
+  also remove Knode's access in your Google Account under Security > Third-party access.
+- If your password changes or you remove Knode's access, `knode sources list` says the connector
+  needs you: sign in again.
 
 ## connect
 
@@ -1104,12 +1247,19 @@ on macOS and Linux.
 Running it again keeps the agent's key and access. If the key is missing or was revoked, the agent
 gets a new one and its old keys stop working.
 
+Your default space is never written into the agent's settings, even when `--space` names it: the
+agent follows your default space, and saves to the space of the project folder it works in when it
+may write there (see [Several spaces](03-mcp.md#several-spaces)). `--space` with another space
+fixes the agent to that space wherever it works, for an agent that must see only part of your
+memory. Running `knode connect <agent>` again without `--space` keeps a space the agent was fixed
+to; name your default space, `knode connect <agent> --space <default space>`, to remove it.
+
 ### Check which space an agent reaches
 
-The space an agent uses is set in its MCP settings: the `--space` that `knode connect --space`
-wrote there, or `KNODE_SPACE` in their environment, or else your default space when the agent
-starts. A project folder does not change it: project folders decide where captured conversations
-go, not which space an agent reads and writes.
+The space an agent saves to is set in its MCP settings: the `--space` that `knode connect --space`
+wrote there, or `KNODE_SPACE` in their environment, fixes it to that space wherever it works. When
+they name none, the agent follows your default space, and in a project folder saves to that
+folder's space when it may write there.
 
 `knode connect <agent> --check` reads the agent's settings and tells you, changing nothing:
 
@@ -1120,7 +1270,8 @@ go, not which space an agent reads and writes.
   `~/.claude.json`, and so does the check;
 - the space it is meant to use: the one in `--space`, else the space whose project folder holds
   `--project`, else your default space;
-- whether the agent may read or write there.
+- whether the agent may read or write there. For an agent whose settings name no space, that is
+  the project's space when it may write there, else the default space.
 
 It reports what is wrong and what to run, and fails (or, with `--json`, says `"ok": false`):
 
@@ -1130,14 +1281,14 @@ It reports what is wrong and what to run, and fails (or, with `--json`, says `"o
 | `no_key` | The settings run Knode without an agent key, from before keys. |
 | `other_agent` | The settings run Knode as another agent, with that agent's access. |
 | `no_space` | There is no default space, or the space in the settings does not exist. |
-| `wrong_space` | The agent uses another space than the one meant for it. |
+| `wrong_space` | The agent saves to another space than the one meant for it: its settings fix it to another space, or it may not write to the project's space. |
 | `unknown_agent` | Knode has no key for the agent, or its keys were revoked. |
 | `no_access` | The agent may not see the space it uses. |
 | `ambiguous_project` | The project folder is in several spaces, so there is no single space to compare with. |
 
-The check never gives access: `knode connect <agent> --space <space>` points the agent at a space,
-but gives it access there only if it has none anywhere yet; otherwise you grant it with
-`knode agents grant`. Read-only access is reported as a note. Restart the agent, or start a new
+The check never gives access. `knode connect <agent> --space <default space>` lets the agent follow
+the project folder it works in; with another space, `knode connect <agent> --space <space>` fixes it to a space, and gives it
+access there only if it has none anywhere yet. Otherwise you grant it with `knode agents grant`. Read-only access is reported as a note. Restart the agent, or start a new
 session, after changing its settings.
 
 ```text
@@ -1146,7 +1297,7 @@ $ knode connect codex --check --project ~/code/site
 Meant to use: "Work" (where the project's conversations go).
 codex uses "Personal", the default space (Codex, ~/.codex/config.toml).
 It may read and write there.
-problem: codex uses "Personal" (it follows the default space), not "Work", ...
+problem: codex follows the folder it works in, but may not write to "Work", ...
 ```
 
 ### Agents connected before keys
@@ -1258,6 +1409,7 @@ list` shows the ones on this machine.
 | Amp | `~/.local/share/amp/threads` (or `$XDG_DATA_HOME/amp/threads`) |
 | Aider | `.aider.chat.history.md` in each project, searched for under the folder named by `KNODE_AIDER_ROOT`, up to four folders down |
 | Cursor | Chats and agent sessions in Cursor's `User/globalStorage/state.vscdb` (or `$KNODE_CURSOR_ROOT`) |
+| Cursor CLI (`cursor-agent`) | `~/.cursor/chats` (or `$KNODE_CURSOR_CLI_ROOT`): one conversation per chat with its title, project, model and date, apart from the Cursor editor's; thinking and tool output are left out |
 | Windsurf | Chats kept in Windsurf's `User/workspaceStorage` (or `$KNODE_WINDSURF_ROOT`). Cascade conversations are not captured: see below |
 | Cline | The extension's `tasks` folder in VS Code, VS Code Insiders, VSCodium, Cursor or Windsurf, and `tasks` and `sessions` in Cline's data folder, `~/.cline/data` (or `$CLINE_DATA_DIR`, or `$CLINE_DIR/data`), where the Cline CLI and Cline's SDK keep them (or `$KNODE_CLINE_ROOT` instead of all of these) |
 | Roo Code | The extension's `tasks` folder in VS Code, VS Code Insiders, VSCodium, Cursor or Windsurf (or `$KNODE_ROO_CODE_ROOT`) |

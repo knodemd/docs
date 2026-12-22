@@ -14,9 +14,9 @@ knode connect claude-code
 
 See [Install](01-install.md) for every agent, and [the command line](02-cli.md#connect) for what
 `knode connect` changes. It gives the agent its own key, kept in your machine's credential store,
-and lets it read and write your default space only. The server itself is `knode mcp --agent
-<name>`, which agents start on their own; it uses your default space, or the one in
-`--space <path>` or `KNODE_SPACE`.
+and lets it read and write your default space. The server itself is `knode mcp --agent
+<name>`, which agents start on their own. With more than one space, see
+[Several spaces](#several-spaces).
 
 ### Where each agent is configured
 
@@ -84,6 +84,7 @@ Agents never open a space by themselves: if Knode Service cannot start, the tool
 | `read_excerpt` | Reads a bounded body range by node id, with a snapshot for safe continuation; omits full-note links and metadata |
 | `write_node` | Creates a node, or edits one by id or title; can append to the end of the text. From v0.3, a rewrite is merged with what others changed since the agent read the node |
 | `link_nodes` | Links two nodes, by id or title, with a kind of link: `related`, `part-of`, `derived-from`, and from v0.3 `answers`, `contradicts` or a kind of the space's own |
+| `unlink_nodes` | Removes a link made by hand, such as a `part-of` link; with `link_nodes`, moves a note or a project to another project (v0.6) |
 | `projects` | Lists the projects as a tree, with how many notes each has; given one by name or id, lists its notes, most recently changed first, and the projects inside it |
 | `recent` | Lists the nodes that changed most recently |
 | `history` | Lists the latest changes to a node or to the whole space, with who made them (v0.2) |
@@ -207,9 +208,12 @@ the ones you attached:
 ## History and undo
 
 From v0.2, every change is kept, so any of them can be undone. Agents see the changes with
-`history`, for one node or for the whole space.
+`history`, for one node or for the whole space. Each space numbers its own changes, so when an agent
+reads several, `history` names the space and the agent passes it to `undo`.
 
 An agent can only `undo` its own changes, and only when nobody changed the same notes after it.
+Moving a project to another space is yours alone: agents have no tool for it (see
+[the command line](02-cli.md#projects)).
 Anything else it leaves to you: it tells you the change number, and you decide with
 `knode history` and `knode undo` (see [the command line](02-cli.md#undo)). Like every undo, it is
 one more change, so nothing is lost.
@@ -257,6 +261,26 @@ knode agents revoke codex
 
 See [the command line](02-cli.md#agents) for every option. Grants keep each agent to the spaces you
 gave it through Knode; they are not a sandbox for programs that can read your files directly.
+
+## Several spaces
+
+An agent reads wide and writes narrow:
+
+- **It reads every space it may read.** `search`, `projects` and `recent` cover every space where
+  the agent has `read` or `write`, ranked together, and each result says which space it comes
+  from. `read_node` (and `read_excerpt`, `history`, `read_canvas`, `read_attachment`) takes an id
+  or title from any of them. A space where it has `none` never appears.
+- **It saves to one space.** `write_node` and `link_nodes` save to the space of the project folder
+  the agent works in: Claude Code and Codex start `knode mcp` in the session's folder, and the
+  nearest project folder that holds it wins, as for [capture](02-cli.md#capture), among the spaces
+  the agent may write to. When no such folder holds it, the default space. A space given with
+  `--space <path>` or `KNODE_SPACE` wins over the folder; `knode connect` and the Mac app write
+  `--space` only for a space other than your default. Their results name the space written to,
+  and the agent is told at the start which spaces it reads and where it saves.
+- A node of a space the agent only reads is not changed from a session that saves elsewhere, and
+  a link joins two nodes of the space it saves to.
+
+Give an agent access to another space with `knode agents grant <agent> <space> read` (or `write`).
 
 ## Daily project workflow
 
