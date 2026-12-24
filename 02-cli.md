@@ -28,7 +28,7 @@ Every command works without the app.
 | `knode markdown folder <folder>` | Keeps a folder of Markdown files in step with the space, both ways from v0.3 (v0.2) |
 | `knode markdown deleted` | Lists the notes whose file was deleted from the live Markdown folder, and keeps or deletes them (v0.3) |
 | `knode sources <action>` | Lists what brings things into the space, importers and connectors, and connects, pauses, excludes chats from or disconnects a connector (v0.4). See [sources](#sources) |
-| `knode connect <agent>` | Gives an agent its own key and adds Knode to it; `knode connect --list` shows every agent |
+| `knode connect <agent>` | Gives an agent its own key and adds Knode to it; `knode connect --list` shows every agent, and `knode connect --detected` connects every one on this machine |
 | `knode agents <action>` | Lists agents, sets what each may do in each space, or revokes their keys |
 | `knode mcp` | Runs the MCP server; agents start it themselves |
 | `knode spaces [<action>]` | Lists the spaces Knode knows, with their icons; renames one, sets its icon, makes it the default or turns capture into it on or off (v0.2) |
@@ -90,7 +90,8 @@ knode init <name> [--dir <folder>] [--default]
 ```
 
 Creates `<name>.knode` in `~/Knode`, or in `--dir`. It becomes your default space if you have none
-yet, or if you pass `--default`.
+yet, or if you pass `--default`. A default space on a disk that is not connected now stays the
+default.
 
 ## spaces
 
@@ -141,6 +142,7 @@ knode folders list [--json]
 knode folders add <path> [--kind project|notes|agent] [--capture on|off] [--exclude <pattern>]... [--agent <agent>]
 knode folders remove <path or id>
 knode folders overlaps [--json]
+knode folders check [<folder>] [--json]
 ```
 
 From v0.2. The folders that feed a space, given with `--space` or your default space:
@@ -193,7 +195,9 @@ the other. Both can be what you want, but they change where conversations go (se
 [Spaces and folders](#spaces-and-folders)):
 
 - **The same folder in two spaces:** its conversations are captured into both, or only into the
-  spaces where capture is on for the folder and for the space.
+  spaces where capture is on for the folder and for the space. If each space writes the folder in its
+  own way, through a link or with other capitals, a conversation goes to one of them at most: keep
+  the folder in one space.
 - **A folder inside another:** conversations held in the inner folder go to its space only, not to
   the space of the folder around it. When capture is off for the inner folder or its space, they
   are not captured at all.
@@ -216,6 +220,21 @@ See what a folder would overlap before you add it:
 knode folders overlaps --adding ~/code/site   # what it would overlap, before adding it
 knode folders overlaps --adding ~/code/site --no-capture  # if its conversations are not captured
 ```
+
+### Check your projects
+
+```sh
+knode folders check              # every project folder of your spaces
+knode folders check ~/code/site  # only this one
+```
+
+`knode folders check` shows, for each project folder, the spaces its conversations go to, what it
+overlaps, what each connected agent may do in those spaces, whether the agent reaches them from the
+folder, and whether the folder holds Knode's instructions. When something is wrong, it gives the
+command that solves it. It changes nothing.
+
+A project folder decides where its conversations go. It does not change the space an agent's
+settings fix it to, or what the agent may do.
 
 ## Spaces and folders
 
@@ -517,6 +536,10 @@ knode import --from apple-notes
 knode import --from claude-code-memory
 knode import ~/Downloads/Export-notion.zip --json
 ```
+
+`knode onboard found` lists the notes already on this machine that Knode can bring in, Obsidian's
+vaults and Claude Code's memory, with the command for each. It imports nothing; `--json` prints
+the list for scripts.
 
 A path that is none of these fails and says what `knode import` takes.
 
@@ -1042,15 +1065,15 @@ you connect it to a space.
 
 ```sh
 knode sources list
-knode sources connect whatsapp
+knode sources connect whatsapp-mac
 knode sources connect telegram --history everything
-knode sources containers whatsapp
-knode sources exclude whatsapp 34600000000-1600000000@g.us --name "Family"
-knode sources include whatsapp 34600000000-1600000000@g.us
-knode sources pause whatsapp
-knode sources resume whatsapp
-knode sources run whatsapp
-knode sources disconnect whatsapp
+knode sources containers whatsapp-mac
+knode sources exclude whatsapp-mac 34600000000-1600000000@g.us --name "Family"
+knode sources include whatsapp-mac 34600000000-1600000000@g.us
+knode sources pause whatsapp-mac
+knode sources resume whatsapp-mac
+knode sources run whatsapp-mac
+knode sources disconnect whatsapp-mac
 ```
 
 | Action | What it does |
@@ -1064,7 +1087,7 @@ knode sources disconnect whatsapp
 | `run <source>` | Runs the connector now instead of waiting for its next run |
 | `disconnect <source>` | Disconnects the connector. What it brought in stays in the space |
 | `media <source> [MB]` | Sets the largest photo or file the connector downloads into this space, such as Telegram's; `0` downloads none, and leaving the number out goes back to the default (20 MB for Telegram). Files left out appear in the chat as *not downloaded*, with the reason. Works with or without Knode Service |
-| `sign-in <source>`, `sign-out <source>` | Signs a connector in to the account it reads (Gmail, mail over IMAP), on this machine, or out of it, forgetting its secrets |
+| `sign-in <source>`, `sign-out <source>` | Signs a connector in to the account it reads (Telegram, Slack, Gmail, mail over IMAP), on this machine, or out of it, forgetting its secrets |
 
 Everything comes in once a connector is connected, new chats included, except what you exclude.
 Spam and trash stay out. The space keeps your choices (on or off, the history, what is excluded),
@@ -1154,6 +1177,90 @@ knode sources exclude imessage "iMessage;-;+15550100" --name "Ada"
 - If Messages numbers its messages again, as after its database is rebuilt or moved to a new
   Mac, the connector notices, reads everything once more and adds to each conversation only
   what it is missing.
+
+### WhatsApp
+
+On macOS, the `whatsapp-mac` connector brings in the chats of WhatsApp for Mac.
+
+```sh
+knode sources connect whatsapp-mac
+knode sources containers whatsapp-mac
+knode sources exclude whatsapp-mac 34600000000-1600000000@g.us --name "Family"
+```
+
+- **Full Disk Access.** macOS lets only apps with Full Disk Access read another app's chats. Turn it
+  on for Knode in System Settings > Privacy & Security > Full Disk Access; until then
+  `knode sources list` shows the connector's error asking for it.
+- **WhatsApp for Mac has to be installed and linked to your phone.** Only what the phone sent to the
+  Mac is there. Disappearing messages that are gone from the Mac do not come in.
+- **When.** New messages are in your space within about a minute of WhatsApp for Mac receiving them.
+- **What it reads.** A copy of the app's database, made when it changed, read and then deleted. The
+  app's own database is never changed. If an update of WhatsApp changed how it stores things, the
+  connector writes nothing and says it needs an update.
+- **One node per chat**, of kind `chat`, the same as a [chat import](#import), with the messages
+  grouped by day. A chat you imported from an export before is found by its name, and the connector
+  goes on in the same node.
+- **Files** sent in a chat are attached to its node when they are on the Mac.
+
+### Telegram
+
+The `telegram` connector signs in to your account through Telegram's official API, as one more of your
+devices, and brings in your chats, groups and channels. It works on macOS and Linux, and does not need
+Telegram Desktop.
+
+```sh
+knode sources sign-in telegram
+knode sources connect telegram
+knode sources containers telegram
+knode sources media telegram 50
+```
+
+- **Signing in.** It asks for your phone number in international format, then for the code Telegram
+  sends you, then for your password if the account has two-step verification.
+- **When.** Messages come in as Telegram delivers them, while Knode Service runs. After it was stopped,
+  it reads what it missed.
+- **It only reads**: Knode never sends a message. Secret chats never reach Telegram's API, so they do
+  not come in.
+- **The same nodes as an export** of Telegram Desktop, one per chat: a chat you imported before goes on
+  in its node, and no message is there twice.
+- **Files** up to 20 MB are downloaded and attached; `knode sources media telegram <MB>` changes the
+  limit, and `0` downloads none.
+- **Later edits are not applied.** A message edited or deleted in Telegram after it came in keeps, in
+  Knode, the text it had then.
+- **The session** stays in the system keychain. `knode sources sign-out telegram` ends it.
+
+> A build of Knode without Telegram's app id lists the connector, but says so when you sign in or
+> connect. Use an export of Telegram Desktop with it.
+
+### Slack
+
+The `slack` connector reads the conversations you are in through Slack's API: public and private
+channels, group messages and direct messages.
+
+```sh
+knode sources sign-in slack
+knode sources connect slack
+knode sources containers slack
+knode sources exclude slack C0123456789 --name "random"
+```
+
+- **Signing in.** `sign-in` opens Slack's page in your browser. Choose the workspace and allow Knode to
+  read. When the browser says you are signed in, go back to the terminal and press Return.
+- **It only reads.** The permission it asks for cannot write.
+- **The same nodes as a workspace export**: one node per conversation, one per thread, which is part of
+  its channel, and one of kind `person` for each member who wrote or was mentioned. An export and the
+  connector write to the same nodes, and no message is there twice.
+- **When.** Slack limits how often an app may ask, and more so for apps that are not in its
+  Marketplace: one page of 15 messages a minute. Until Knode is in the Marketplace, a busy workspace
+  takes a while and a long history takes many hours. Each conversation goes on where it stopped.
+- **Threads.** A thread is checked for new replies until a week after its last one; a later reply comes
+  in only if it is also sent to the channel.
+- **Secrets.** The sign-in stays in the system keychain. `knode sources sign-out slack` ends it with
+  Slack and forgets it.
+
+> A build of Knode without its Slack app says so when you sign in. Use an export of the workspace with
+> it.
+
 ### Gmail and other mail accounts
 
 Two connectors bring new mail into your space as it arrives, as the same nodes as
@@ -1231,14 +1338,23 @@ App passwords. Knode speaks only IMAP over TLS (port 993), never unencrypted IMA
 knode connect <agent> [--space <space>] [--print]
 knode connect <agent> --check [--project <folder>] [--space <space>] [--json]
 knode connect --list [--json]
+knode connect --detected [<agent>] [--space <space>] [--print]
 ```
+
+`--detected` connects every agent found on this machine that is not connected yet, and gives the
+default space to one that was connected before you had a space. An agent whose access you took away,
+or whose key you revoked, stays as you left it. So does one whose access cannot be read because its
+space is on a disk that is not here. With the name of an agent, it does this for that one only. If
+one cannot be connected, it says why and goes on with the rest. `--print` shows what it would do
+first.
 
 `--list` shows every agent Knode can be added to, whether it is on this machine, and the file it
 would change. With `--json` it prints them as JSON, for apps and scripts: for each agent, what to
 type after `knode connect` (`agent`), its name in Knode (`name`), its `title`, whether it is on this
-machine (`detected`), whether its settings already run Knode as that agent (`connected`), and
-whether Knode can be added to it at all (`can_connect`; Aider has no MCP client). Listing changes
-nothing.
+machine (`detected`), whether its settings already run Knode as that agent (`connected`), whether
+Knode can be added to it at all (`can_connect`; Aider has no MCP client), and whether you took its
+access away or revoked its key, so that `--detected` leaves it alone (`taken_away`; `null` when
+Knode Service is not running). Listing changes nothing.
 
 Connecting an agent does two things:
 
@@ -1273,8 +1389,9 @@ and does nothing if Knode is already there. A file the agent could not read is l
 command to run later. [Agents and MCP](03-mcp.md#where-each-agent-is-configured) lists every file
 on macOS and Linux.
 
-Running it again keeps the agent's key and access. If the key is missing or was revoked, the agent
-gets a new one and its old keys stop working.
+Running it again keeps the agent's key and access: a space you set to `none` for it stays closed. If
+the key is missing or was revoked, the agent gets a new one and its old keys stop working. After
+`knode agents revoke`, connecting it again gives it the default space again.
 
 Your default space is never written into the agent's settings, even when `--space` names it: the
 agent follows your default space, and saves to the space of the project folder it works in when it
@@ -1317,7 +1434,7 @@ It reports what is wrong and what to run, and fails (or, with `--json`, says `"o
 
 The check never gives access. `knode connect <agent> --space <default space>` lets the agent follow
 the project folder it works in; with another space, `knode connect <agent> --space <space>` fixes it to a space, and gives it
-access there only if it has none anywhere yet. Otherwise you grant it with `knode agents grant`. Read-only access is reported as a note. Restart the agent, or start a new
+access there only if it has none anywhere yet and you did not set that space to `none` for it. Otherwise you grant it with `knode agents grant`. Read-only access is reported as a note. Restart the agent, or start a new
 session, after changing its settings.
 
 ```text

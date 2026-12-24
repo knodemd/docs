@@ -28,6 +28,8 @@ Check the result before relying on it:
 ```sh
 # Project folders in two spaces, or inside another folder, with the space of each.
 knode folders overlaps
+# The same, with what each connected agent may do there and how to solve what is wrong.
+knode folders check
 # Which space the agent's settings make it use, and whether it is the project's space.
 knode connect codex --check --project /path/to/project
 ```
@@ -64,7 +66,9 @@ knode instructions codex --project /path/to/project --remove
 intend to use. Restart the agent in the project and ask which instruction files it loaded.
 Codex's `AGENTS.override.md` can take precedence: the command refuses to install alongside one
 in the target directory. Ancestor/global rules and client settings can also affect loading.
-The command refuses malformed/repeated markers, symlink targets and non-UTF-8 files. Backups
+The command refuses malformed/repeated markers, links to files outside the project and
+non-UTF-8 files. When `CLAUDE.md` is a link to `AGENTS.md` in the project, it edits `AGENTS.md` and keeps
+the link. Backups
 are numbered `AGENTS.md.knode-backup.0`, `.1`, and so on (or `CLAUDE.md...`) and never overwritten.
 There is no global instruction installation. Connecting may succeed even if a later instruction
 write fails; the error is reported and the standalone command can be retried.
