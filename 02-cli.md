@@ -19,6 +19,9 @@ Every command works without the app.
 | `knode link <from> <to>` | Links two nodes, with a kind of link such as `part-of` (v0.3) |
 | `knode unlink <from> <to>` | Removes a link made by hand, such as a `part-of` link, to move a note or a project to another project (v0.6) |
 | `knode projects [<action>]` | Lists the projects of the space as a tree, or moves one, with its notes, links and history, to another space (v0.6). See [projects](#projects) |
+| `knode sync <action>` | Keeps spaces the same on your devices, through a folder or a server. See [Sync and teams](11-sync-and-teams.md) |
+| `knode team <action>` | Shares a space with other people: invitations, roles and who is in it. See [Sync and teams](11-sync-and-teams.md) |
+| `knode share <action>` | Makes a link that shows one note to anyone who has it, and stops it. See [Sync and teams](11-sync-and-teams.md) |
 | `knode kinds [<action>]` | Lists the kinds of link, or adds or removes one of the space's own (v0.3) |
 | `knode attach <node> <file>` | Attaches a file to a node (v0.3) |
 | `knode attachments <node>` | Lists the files attached to a node (v0.3) |

@@ -4,7 +4,7 @@
 
 Read, search and write your spaces on an iPhone or iPad with iOS 26 or later, save into them from any app, and record voice notes and meetings that become text on the device. The app is in English and Spanish, with one interface that follows light and dark and the size of text you set in iOS.
 
-> For now a space lives on the device it was made on, and in its backups. It does not reach your Mac or your other devices yet: that comes with sync. **Settings > Sync** says how each space stands.
+A space stays on its device until you turn on sync in **Settings > Sync and people**: through iCloud, or through a server, which also lets you share a space. See [Sync and teams](11-sync-and-teams.md).
 
 ## Start
 
@@ -28,9 +28,37 @@ If something else wrote to the note while you were typing, such as the transcrip
 
 ## Find
 
-Search looks at titles and text in the whole space. Accents and capitals don't matter, and the last word can be half typed. Search is by words; search by meaning is not on iPhone and iPad yet.
+Search looks at titles and text in the whole space. Accents and capitals don't matter, and the last word can be half typed. Search by meaning is off until you turn it on.
 
 Recent groups notes by day. Projects and tags are in the sidebar: on an iPhone, go back from the list to reach it.
+
+### Search by meaning
+
+Search finds notes by their words from the first moment. Turn on search by meaning and it also finds
+notes by what they are about: look for "dinner ideas" and find a recipe that never says dinner, also
+when the note is in another language. Both searches are ranked together, as on the Mac.
+
+It works on the device. What you write and what you search never leave it.
+
+**Turn it on** in **Settings > Search by meaning > Turn On and Download**. Knode downloads a search
+model once, 488 MB, from huggingface.co: the same one the Mac app uses, checked before it is used. It
+takes about 250 MB on the device and is not in your backups.
+
+- The download waits for Wi-Fi unless you turn on **Use mobile data too**.
+- It goes on with Knode closed. You can stop it and continue later from where it was.
+
+**Your notes are indexed** while Knode is open, and now and then while the device charges, when iOS
+allows it. Until a note is indexed it is found by its words, and the results say how many still wait.
+**Settings > Search by meaning** shows how far each space is. Indexing pauses in Low Power Mode, when
+the device is hot or short of memory, and while you record.
+
+Each device indexes its own copy: sync does not carry the index, so a new device starts from zero.
+
+**Turn it off** with **Turn Off and Delete the Model**. It frees the space of the model; your notes
+stay as they are and search is by words again.
+
+Saving from other apps with Share does not use the model: what you save is indexed the next time
+Knode opens.
 
 ## Save from any app
 
@@ -78,4 +106,4 @@ Swipe a note to delete it, and tap **Undo** to take it back. **Recently Deleted*
 
 ## Privacy
 
-Knode for iPhone and iPad has no account and sends nothing anywhere. Pictures in a note that point to a web address are shown as links and never loaded. Agents, capture and Knode Service are not on iPhone and iPad.
+Knode for iPhone and iPad needs no account and sends nothing anywhere by itself. With sync, your spaces leave the device encrypted. Search by meaning only downloads its model. Pictures in a note that point to a web address are shown as links and never loaded. Agents, capture and Knode Service are not on iPhone and iPad.

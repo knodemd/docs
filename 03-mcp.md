@@ -279,9 +279,26 @@ An agent reads wide and writes narrow:
   `--space` only for a space other than your default. Their results name the space written to,
   and the agent is told at the start which spaces it reads and where it saves.
 - A node of a space the agent only reads is not changed from a session that saves elsewhere, and
-  a link joins two nodes of the space it saves to.
+  a link joins two nodes of the space it saves to. A note can still refer to one of another space.
 
 Give an agent access to another space with `knode agents grant <agent> <space> read` (or `write`).
+
+### Notes of other spaces
+
+- `write_node`: an agent refers to a note of another space it can read with `[[Space name:Title]]`, or
+  `[[Space name:Title|words]]`.
+- `read_node`: `references` lists the notes of other spaces the text refers to, those the agent can
+  read, each with `space`, `space_id`, `node`, `title`, `text` and the kind `refers-to`. Pass `node` to
+  `read_node` to follow one.
+- `link_nodes`: `to` may be a note of another space the agent reads, as `Space name:Title` or an id. The
+  reference is added at the end of the first note. `text` sets the words it shows; it is required when
+  `to` is an id, since Knode never adds the title of a note of another space by itself.
+- `unlink_nodes`: takes the reference out. Within a sentence, its words stay.
+
+The agent needs `write` in the space of the first note, and only `read` in the other.
+
+An agent without access to the other space gets the words alone, in every answer. It is not told that
+there was a reference. If it rewrites the note and leaves those words in place, the reference stays.
 
 ## Daily project workflow
 

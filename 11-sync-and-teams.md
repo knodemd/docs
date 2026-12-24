@@ -1,0 +1,270 @@
+# 11 - Sync and teams
+
+> Not released yet: this page describes sync as it is in the code.
+
+Knode can keep the same spaces on all your devices, and share a space with other people. Everything
+is encrypted on your device before it leaves. Knode works without any of this: a space that does not
+sync stays only on your device.
+
+## Choose what carries your spaces
+
+| | Good for | With other people |
+|---|---|---|
+| A folder | An external disk, a NAS, or a folder another program syncs | No |
+| A server | Changes in seconds, your own server or Knode Cloud | Yes |
+| iCloud | Your Mac, iPhone and iPad with the same Apple Account, in the apps | No |
+
+In the Mac app, use **Settings > Spaces**; on iPhone and iPad, **Settings > Sync and people**. The commands below do
+the same from the terminal, except for iCloud, which only the apps can use.
+
+A device can use several at once, such as a disk for your own spaces and the server of your team. Each
+space goes through one of them. If one does not answer, the others go on.
+
+```sh
+knode sync setup --folder /Volumes/Disk/Knode
+knode sync setup --server https://cloud.example.com --name Ada
+knode sync add Journal --carrier /Volumes/Disk/Knode
+knode sync add Work --carrier https://cloud.example.com
+```
+
+`knode sync status` lists them. With only one you never need `--carrier`. They all use the same recovery
+phrase, so whoever runs two servers you use can tell that it is you on both.
+
+To change what carries a space, wait until every device is up to date, stop it on all of them with
+`knode sync remove`, and add it again on each with the new `--carrier`.
+
+### A folder
+
+```sh
+knode sync setup --folder /Volumes/Disk/Knode
+knode sync add Work
+```
+
+### A server
+
+You need the address of a server. To run your own, see the guide of Knode Cloud. The address starts
+with `https`.
+
+```sh
+knode sync setup --server https://cloud.example.com --name Ada
+knode sync add Work
+```
+
+Others see you with the name you give. If the server asks for a code, add `--invite`:
+it asks for the code and does not show it.
+
+## Your recovery phrase
+
+`knode sync setup` shows 24 words. They are your account. They are only shown in a terminal: when another
+program runs the command, use `knode sync phrase` in a terminal afterwards.
+
+- Write them on paper and keep them safe. You need them on each new device.
+- Whoever has them can read everything you sync.
+- Nobody can give them back to you, not even whoever runs the server. While you still have a device
+  that syncs, `knode sync phrase` shows them again.
+- They stay on this device when you remove your last carrier. `knode sync stop` is the only thing that
+  forgets them, so write them down before.
+- If sync is off and an old phrase is still here, `knode sync setup` uses it. To use another one, run
+  `knode sync stop` first.
+
+## Another device
+
+```sh
+knode sync join --server https://cloud.example.com
+knode sync spaces
+knode sync get Work
+```
+
+`join` asks for the 24 words, only the first time. Two people can edit the same note, also without a connection: both edits
+are kept.
+
+`get` does not change your default space. To write there by default, use `knode spaces default Work`.
+
+Attached files come when they are needed. `knode sync status` says how many are not on this device
+yet, and whether everything is up to date.
+
+### If you lose a device
+
+```sh
+knode sync devices
+knode sync sign-out <device>
+```
+
+It is signed out of the server. What it already had stays on it, and so does the key of your account: whoever
+can unlock that device can come back as you. If that may happen, make a new account, bring your spaces to
+it and stop using the old one.
+
+## A space with other people
+
+This needs a server.
+
+### Invite someone
+
+```sh
+knode team invite Work --role editor
+```
+
+It prints a link that lets in one person, once, for a week. Send it only to that person. It is not
+shown again, but you can make another.
+
+They run this and paste the link:
+
+```sh
+knode team accept --name Grace
+```
+
+If they never used that server, this also opens their account there, and what they already sync goes on as
+before. If they never used sync at all, it shows their own recovery phrase. One of
+your devices lets them in by itself when it is on. Then they bring the space:
+
+```sh
+knode sync get Work
+```
+
+Sometimes Knode cannot be sure that someone came with a link of yours, for example if it ended before your
+device was on. Then `knode team people Work` says they wait, and you decide what they may do:
+
+```sh
+knode team let-in Work Grace --role editor
+```
+
+It shows the code of their account, such as `abcd-efgh-ijkl-mnop`, and asks if it is the right one. Ask them,
+outside Knode, for the code that `knode sync status` shows them. The server says the names, so a name is not
+proof of who someone is. Knode asks the same before you make someone an admin or pass a space on, and tells
+you when someone you know has another name. In a script, give the code they told you with `--code`.
+
+If you do not want them in, say no. They see it, and can only try again with another invitation:
+
+```sh
+knode team refuse Work Grace
+```
+
+### Your conversations in a shared space
+
+Knode can capture your conversations with agents into a space. In a space with other people it does
+that only if you say so, on each device:
+
+```sh
+knode spaces capture Work on
+```
+
+- Bringing a space someone shares with you sends them nothing.
+- When you invite the first person to a space of yours, Knode stops capturing into it and pauses its
+  connectors. The invitation says so. Turn on again what you want others to read.
+- Folders of projects are asked for one by one, also when someone else changes them.
+- Only conversations started after you say yes go in.
+
+### What each person can do
+
+| | Read | Write | Invite and remove editors and readers | Make and remove admins, pass the space on |
+|---|---|---|---|---|
+| Reader | Yes | | | |
+| Editor | Yes | Yes | | |
+| Admin | Yes | Yes | Yes | |
+| Owner | Yes | Yes | Yes | Yes |
+
+An editor can delete notes, which can be undone. Only the owner and admins can erase one for good. If
+someone erases a note you were changing and had not seen your changes, you keep them as a new note. The same
+happens when two copies of a note were written apart and they only saw the other one.
+
+An agent never does more than its person. If you can only read a space, so can your agents.
+
+```sh
+knode team people Work
+knode team role Work Grace reader
+knode team invites Work
+knode team cancel Work <invitation>
+```
+
+Cancel an invitation on the device that made it if you can: that one is sure to know.
+
+`knode history` says who made each change.
+
+### Take someone out, or leave
+
+```sh
+knode team remove Work Grace
+knode team leave Work
+knode team pass Work Grace
+```
+
+- Someone you remove keeps what they already had. Everything after that is locked with a new key they do
+  not have.
+- When you leave, your copy stays on your device and is only yours.
+- A space always has an owner. Pass it on before you leave.
+
+### Delete a space or your account
+
+```sh
+knode sync delete-space Work
+knode sync delete-account --carrier https://cloud.example.com
+```
+
+- An owner can delete a space from the server, for everyone and for good. Knode asks for its name.
+  Everyone keeps the copy they have, and it stops syncing.
+- Knode brings every file that is missing on this device before it deletes anything. If one cannot come, it
+  deletes nothing and says how many. Files the others never downloaded are lost for them.
+- Deleting your account deletes the spaces only you are in from that server, and takes you out of the
+  others. While you own a space with other people, Knode refuses and says which: pass it on and leave it, or
+  delete it.
+- Knode also refuses while one of your spaces is only on the server. Bring it with `knode sync get` first.
+- `--anyway` deletes even if something would be lost.
+- If deleting your account stops half way, run it again.
+- Your devices keep all their spaces.
+
+## Show one note to someone
+
+```sh
+knode share note "Harvest plan" --days 7
+```
+
+The link opens in any browser, with nothing to install. It shows the title and the text of the note as
+it is now: later changes and attached files are not in it. Whoever has the link can read it.
+
+```sh
+knode share list
+knode share stop <link>
+```
+
+## What the server can see
+
+It cannot read your notes, titles, files or the names of your spaces, nor change them without your
+devices noticing.
+
+It can see:
+
+- The name you chose, and which people share a space with you and with what role.
+- When your devices connect, from which address, and how much they send.
+- When each space was made and how many changes and files it has.
+
+A dishonest server could keep changes back, show a false name for someone, or hide from your other devices
+that you cancelled an invitation. It cannot let in anyone without a link, or give someone another role than
+the one you chose.
+
+If the server loses data or is put back from an old backup, your devices send it again what they
+have.
+
+## When something is wrong
+
+`knode sync status` says it in words. The most common:
+
+| It says | What to do |
+|---|---|
+| Offline | Nothing. Your changes wait and go when there is a connection. |
+| This device was signed out | `knode sync stop`, and then `knode sync join` with your phrase. |
+| The space is not on the server, or you were taken out | Ask its owner. Your copy stays; `knode sync remove` stops trying. |
+| A key of this space is missing or wrong | What is locked with it waits. Ask who made it. An owner or an admin can put a new one with `knode team new-key <space>`. |
+| `sync.json` cannot be read | `knode sync phrase` shows your words. Write them down, then `knode sync stop` and `knode sync join`. |
+| An owner deleted this space | It does not come back on that server. Your copy stays. |
+| You can read it, not change it | Ask its owner to make you an editor. |
+| Updates gone from the carrier | The folder was emptied or put back from an old copy. Knode sends them again by itself. |
+| Update Knode to go on | Another device has a newer Knode and changed the space with it. Update Knode here. What you write meanwhile stays on this device and goes out after. |
+| Notes kept only here | Someone erased a note for good without having seen your changes. Change the note to share it again, or delete it. |
+| A note is too large for the server | Shorten the title or property it names. Everything else goes on. |
+| The server does not take a snapshot | Nothing is lost. Tell whoever runs the server: its disk may be full. |
+| Another log of the space | The server shows something else than before. Ask whoever runs it, and do not start again until you know why. |
+
+## Stop
+
+`knode sync remove <space>` stops one space, and `knode sync remove-carrier <carrier>` stops a folder or a
+server with its spaces. `knode sync stop` stops all of them and forgets your recovery phrase on this device: it is the only command that does. Your spaces stay as they are.
