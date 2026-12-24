@@ -1039,15 +1039,15 @@ you connect it to a space.
 
 ```sh
 knode sources list
-knode sources connect whatsapp
+knode sources connect whatsapp-mac
 knode sources connect telegram --history everything
-knode sources containers whatsapp
-knode sources exclude whatsapp 34600000000-1600000000@g.us --name "Family"
-knode sources include whatsapp 34600000000-1600000000@g.us
-knode sources pause whatsapp
-knode sources resume whatsapp
-knode sources run whatsapp
-knode sources disconnect whatsapp
+knode sources containers whatsapp-mac
+knode sources exclude whatsapp-mac 34600000000-1600000000@g.us --name "Family"
+knode sources include whatsapp-mac 34600000000-1600000000@g.us
+knode sources pause whatsapp-mac
+knode sources resume whatsapp-mac
+knode sources run whatsapp-mac
+knode sources disconnect whatsapp-mac
 ```
 
 | Action | What it does |
@@ -1061,7 +1061,7 @@ knode sources disconnect whatsapp
 | `run <source>` | Runs the connector now instead of waiting for its next run |
 | `disconnect <source>` | Disconnects the connector. What it brought in stays in the space |
 | `media <source> [MB]` | Sets the largest photo or file the connector downloads into this space, such as Telegram's; `0` downloads none, and leaving the number out goes back to the default (20 MB for Telegram). Files left out appear in the chat as *not downloaded*, with the reason. Works with or without Knode Service |
-| `sign-in <source>`, `sign-out <source>` | Signs a connector in to the account it reads (Gmail, mail over IMAP), on this machine, or out of it, forgetting its secrets |
+| `sign-in <source>`, `sign-out <source>` | Signs a connector in to the account it reads (Telegram, Slack, Gmail, mail over IMAP), on this machine, or out of it, forgetting its secrets |
 
 Everything comes in once a connector is connected, new chats included, except what you exclude.
 Spam and trash stay out. The space keeps your choices (on or off, the history, what is excluded),
@@ -1151,6 +1151,89 @@ knode sources exclude imessage "iMessage;-;+15550100" --name "Ada"
 - If Messages numbers its messages again, as after its database is rebuilt or moved to a new
   Mac, the connector notices, reads everything once more and adds to each conversation only
   what it is missing.
+
+### WhatsApp
+
+On macOS, the `whatsapp-mac` connector brings in the chats of WhatsApp for Mac.
+
+```sh
+knode sources connect whatsapp-mac
+knode sources containers whatsapp-mac
+knode sources exclude whatsapp-mac 34600000000-1600000000@g.us --name "Family"
+```
+
+- **Full Disk Access.** macOS lets only apps with Full Disk Access read another app's chats. Turn it
+  on for Knode in System Settings > Privacy & Security > Full Disk Access; until then
+  `knode sources list` shows the connector's error asking for it.
+- **WhatsApp for Mac has to be installed and linked to your phone.** Only what the phone sent to the
+  Mac is there. Disappearing messages that are gone from the Mac do not come in.
+- **When.** New messages are in your space within about a minute of WhatsApp for Mac receiving them.
+- **What it reads.** A copy of the app's database, made when it changed, read and then deleted. The
+  app's own database is never changed. If an update of WhatsApp changed how it stores things, the
+  connector writes nothing and says it needs an update.
+- **One node per chat**, of kind `chat`, the same as a [chat import](#import), with the messages
+  grouped by day. A chat you imported from an export before is found by its name, and the connector
+  goes on in the same node.
+- **Files** sent in a chat are attached to its node when they are on the Mac.
+
+### Telegram
+
+The `telegram` connector signs in to your account through Telegram's official API, as one more of your
+devices, and brings in your chats, groups and channels. It works on macOS and Linux, and does not need
+Telegram Desktop.
+
+```sh
+knode sources sign-in telegram
+knode sources connect telegram
+knode sources containers telegram
+knode sources media telegram 50
+```
+
+- **Signing in.** It asks for your phone number in international format, then for the code Telegram
+  sends you, then for your password if the account has two-step verification.
+- **When.** Messages come in as Telegram delivers them, while Knode Service runs. After it was stopped,
+  it reads what it missed.
+- **It only reads**: Knode never sends a message. Secret chats never reach Telegram's API, so they do
+  not come in.
+- **The same nodes as an export** of Telegram Desktop, one per chat: a chat you imported before goes on
+  in its node, and no message is there twice.
+- **Files** up to 20 MB are downloaded and attached; `knode sources media telegram <MB>` changes the
+  limit, and `0` downloads none.
+- **Later edits are not applied.** A message edited or deleted in Telegram after it came in keeps, in
+  Knode, the text it had then.
+- **The session** stays in the system keychain. `knode sources sign-out telegram` ends it.
+
+> A build of Knode without Telegram's app id lists the connector and says so. Use an export of
+> Telegram Desktop with it.
+
+### Slack
+
+The `slack` connector reads the conversations you are in through Slack's API: public and private
+channels, group messages and direct messages.
+
+```sh
+knode sources sign-in slack
+knode sources connect slack
+knode sources containers slack
+knode sources exclude slack C0123456789 --name "random"
+```
+
+- **Signing in.** `sign-in` opens Slack's page in your browser. Choose the workspace and allow Knode to
+  read. When the browser says you are signed in, go back to the terminal and press Return.
+- **It only reads.** The permission it asks for cannot write.
+- **The same nodes as a workspace export**: one node per conversation, one per thread, which is part of
+  its channel, and one of kind `person` per member. An export and the connector write to the same
+  nodes, and no message is there twice.
+- **When.** Slack limits how often an app may ask, and more so for apps that are not in its
+  Marketplace: one page of 15 messages a minute. Until Knode is in the Marketplace, a busy workspace
+  takes a while and a long history takes many hours. Nothing is lost meanwhile: each conversation goes
+  on where it stopped.
+- **Secrets.** The sign-in stays in the system keychain. `knode sources sign-out slack` ends it with
+  Slack and forgets it.
+
+> A build of Knode without its Slack app says so when you sign in. Use an export of the workspace with
+> it.
+
 ### Gmail and other mail accounts
 
 Two connectors bring new mail into your space as it arrives, as the same nodes as
