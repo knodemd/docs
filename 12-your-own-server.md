@@ -25,11 +25,17 @@ with `https`:
 | A computer that is always on, such as a Mac mini, a Raspberry Pi or a NAS | The same | Your own devices, at any time |
 | A small rented server, with Docker | Your own domain | A team |
 
-The [guide in its repository](https://github.com/knodemd/cloud#readme) has the steps for each. Then tell
-the server its address, and make a code for each person who will have an account:
+The [guide in its repository](https://github.com/knodemd/cloud#readme) has the steps for each. Then put the
+address in `knode-cloud.toml`, in the [data folder](#commands):
+
+```toml
+public_url = "https://my-mac.tail1234.ts.net"
+```
+
+Start the server with `knode-cloud serve`. In another window, make a code for each person who will have an
+account:
 
 ```sh
-knode-cloud serve --public-url https://my-mac.tail1234.ts.net
 knode-cloud invite
 ```
 
@@ -81,8 +87,13 @@ Stop the server, move its old data folder away, and fill a new one:
 
 ```sh
 knode-cloud restore ~/Backups/knode-cloud
-knode-cloud serve --public-url https://my-mac.tail1234.ts.net
 ```
+
+The settings are not in the backup. If you had a `knode-cloud.toml`, copy it from the old folder before you
+start the server, and keep the same address. Then run `knode-cloud serve`.
+
+Choose the backup before you start it. If you put back one and later another, text written between the two may
+be there twice.
 
 - If the backup has a damaged file, restoring stops and names it. Copy that file from another backup, or go
   on without it with `--skip-damaged`: a device that has it sends it again.
@@ -91,6 +102,9 @@ knode-cloud serve --public-url https://my-mac.tail1234.ts.net
 - Let an owner's device sync first, before you change who is in a space. Until it does, someone you took
   out after the backup is in again.
 - Make the codes, the invitations and the links again: a restore ends them on purpose.
+- Sign out again any device you signed out after the backup, such as one you lost.
+- Accounts and spaces that were deleted after the backup are back: delete them again.
+- Someone who opened an account after the backup needs a new code, and uses the same recovery phrase.
 - What only the server had does not come back, such as a change from a phone lost before any other device
   got it.
 

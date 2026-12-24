@@ -14,7 +14,7 @@ sync stays only on your device.
 | A server | Changes in seconds, your own server or Knode Cloud | Yes |
 | iCloud | Your Mac, iPhone and iPad with the same Apple Account, in the apps | No |
 
-In the Mac app, use **Settings > Spaces**; on iPhone and iPad, **Settings > Sync and people**. The commands below do
+In the Mac app, use **Settings > Sync**, or **Settings > Spaces** for one space; on iPhone and iPad, **Settings > Sync and people**. The commands below do
 the same from the terminal, except for iCloud, which only the apps can use.
 
 A device can use several at once, such as a disk for your own spaces and the server of your team. Each
@@ -64,6 +64,8 @@ program runs the command, use `knode sync phrase` in a terminal afterwards.
   that syncs, `knode sync phrase` shows them again.
 - They stay on this device when you remove your last carrier. `knode sync stop` is the only thing that
   forgets them, so write them down before.
+- If you sync through iCloud, the apps also keep them in your iCloud Keychain, so your other Apple devices need
+  not ask for them. Keep them somewhere else too, in case you lose all your devices.
 - If sync is off and an old phrase is still here, `knode sync setup` uses it. To use another one, run
   `knode sync stop` first.
 
@@ -91,8 +93,19 @@ knode sync sign-out <device>
 ```
 
 It is signed out of the server. What it already had stays on it, and so does the key of your account: whoever
-can unlock that device can come back as you. If that may happen, make a new account, bring your spaces to
-it and stop using the old one.
+can unlock that device can come back as you. If that may happen, move your spaces to a new account.
+You need two devices: the one you still have, and another where sync is off (`knode sync stop` turns it off).
+
+1. On the one you have, `knode team invite Work --role admin`.
+2. On the other, `knode team accept --name Ada`. It makes a new account with its own recovery phrase. Then
+   `knode sync get Work`.
+3. On the first, `knode team pass Work <new account> --code <its code>`. `knode sync status` on the other shows
+   both.
+4. On the other, `knode team remove Work <old account>`. From then on the space has a new key, and the lost
+   device does not get it.
+
+Do it for each space. Do not delete a space from the server to add it again: it can't come back there. What
+the lost device already had stays on it.
 
 ## A space with other people
 
@@ -235,7 +248,7 @@ knode sync delete-account --carrier https://cloud.example.com
 knode share note <note> [--days <n>] [--carrier <server>]
 knode share space [--project <project>] [--everything] [--days <n>] [--yes] [--carrier <server>]
 knode share list [--carrier <server>]
-knode share stop <link>
+knode share stop <id>
 ```
 
 Links that anyone can open in a browser, without an account and without Knode. They need a server:
@@ -299,9 +312,10 @@ devices noticing.
 
 It can see:
 
-- The name you chose, and which people share a space with you and with what role.
-- When your devices connect, from which address, and how much they send.
-- When each space was made and how many changes and files it has.
+- The names you chose for yourself and your devices, who shares a space with you and with what role, and who
+  invited whom.
+- When your devices connect, from which address, and how much each one sends and when.
+- When each space was made, how many changes and files it has, and how large they are.
 
 A dishonest server could keep changes back, show a false name for someone, or hide from your other devices
 that you cancelled an invitation. It cannot let in anyone without a link, or give someone another role than
