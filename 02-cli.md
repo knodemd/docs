@@ -482,6 +482,9 @@ Everything `knode import` reads, with the kind `--from` takes:
   inside. Each conversation becomes a node of kind `conversation`, with its title, model and dates;
   Claude projects become notes, and their conversations link to them as `part-of`. A newer export
   of the same account updates the conversations instead of copying them.
+  A Google Takeout works in the language of your account. Google writes a few words before each
+  prompt, such as "Prompted"; Knode takes them out when it knows them, and otherwise leaves them in
+  the prompt, so that nothing you wrote is lost.
 - **A PDF:** one node of kind `source` with its text, page by page, its title and author, and the
   PDF attached. A PDF with no text, such as a scan, still becomes a node, and the report says so.
 - **A web page:** one node of kind `source` with the readable article as Markdown, its canonical
@@ -1459,7 +1462,10 @@ knode agents revoke <agent>
 ```
 
 When a space was renamed, moved or deleted outside Knode, `knode agents list` says it is missing.
-`knode agents grant <agent> <space> none` takes it off the list.
+`knode agents grant <agent> <space> none` takes it off the list, and the access away: if the space comes
+back, as one on a disk you connect again does, the agent sees nothing in it until you give it a level
+there. The same goes for a copy of the space, or the place it moved to: give the agent a level there again
+if you want it to read it. Revoking an agent does the same with the spaces that are missing then.
 
 | Action | What it does |
 |---|---|
