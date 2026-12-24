@@ -25,7 +25,7 @@ Every command works without the app.
 | `knode markdown folder <folder>` | Keeps a folder of Markdown files in step with the space, both ways from v0.3 (v0.2) |
 | `knode markdown deleted` | Lists the notes whose file was deleted from the live Markdown folder, and keeps or deletes them (v0.3) |
 | `knode sources <action>` | Lists what brings things into the space, importers and connectors, and connects, pauses, excludes chats from or disconnects a connector (v0.4). See [sources](#sources) |
-| `knode connect <agent>` | Gives an agent its own key and adds Knode to it; `knode connect --list` shows every agent |
+| `knode connect <agent>` | Gives an agent its own key and adds Knode to it; `knode connect --list` shows every agent, and `knode connect --detected` connects every one on this machine |
 | `knode agents <action>` | Lists agents, sets what each may do in each space, or revokes their keys |
 | `knode mcp` | Runs the MCP server; agents start it themselves |
 | `knode spaces [<action>]` | Lists the spaces Knode knows, with their icons; renames one, sets its icon, makes it the default or turns capture into it on or off (v0.2) |
@@ -138,6 +138,7 @@ knode folders list [--json]
 knode folders add <path> [--kind project|notes|agent] [--capture on|off] [--exclude <pattern>]... [--agent <agent>]
 knode folders remove <path or id>
 knode folders overlaps [--json]
+knode folders check [<folder>] [--json]
 ```
 
 From v0.2. The folders that feed a space, given with `--space` or your default space:
@@ -213,6 +214,21 @@ See what a folder would overlap before you add it:
 knode folders overlaps --adding ~/code/site   # what it would overlap, before adding it
 knode folders overlaps --adding ~/code/site --no-capture  # if its conversations are not captured
 ```
+
+### Check your projects
+
+```sh
+knode folders check              # every project folder of your spaces
+knode folders check ~/code/site  # only this one
+```
+
+`knode folders check` shows, for each project folder, the spaces its conversations go to, what it
+overlaps, what each connected agent may do in those spaces, whether the agent reaches them from the
+folder, and whether the folder holds Knode's instructions. When something is wrong, it gives the
+command that solves it. It changes nothing.
+
+A project folder decides where its conversations go. It does not change the space an agent's
+settings fix it to, or what the agent may do.
 
 ## Spaces and folders
 
@@ -514,6 +530,10 @@ knode import --from apple-notes
 knode import --from claude-code-memory
 knode import ~/Downloads/Export-notion.zip --json
 ```
+
+`knode onboard found` lists the notes already on this machine that Knode can bring in, Obsidian's
+vaults and Claude Code's memory, with the command for each. It imports nothing; `--json` prints
+the list for scripts.
 
 A path that is none of these fails and says what `knode import` takes.
 
@@ -1312,7 +1332,11 @@ App passwords. Knode speaks only IMAP over TLS (port 993), never unencrypted IMA
 knode connect <agent> [--space <space>] [--print]
 knode connect <agent> --check [--project <folder>] [--space <space>] [--json]
 knode connect --list [--json]
+knode connect --detected [--space <space>] [--print]
 ```
+
+`--detected` connects every agent found on this machine that is not connected yet. If one cannot be
+connected, it says why and goes on with the rest. `--print` shows what it would do first.
 
 `--list` shows every agent Knode can be added to, whether it is on this machine, and the file it
 would change. With `--json` it prints them as JSON, for apps and scripts: for each agent, what to

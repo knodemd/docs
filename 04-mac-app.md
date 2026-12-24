@@ -82,6 +82,11 @@ right-click menu of a space, or open Settings > Spaces. There you can:
 Each folder shows its kind and its path, and **Not on this Mac** when it does not exist here: it
 is kept, and used again on a Mac where it exists.
 
+**Projects and agents**, under the folders in Settings > Spaces, shows what each connected agent may
+do in every project folder: whether it can read and write the space, whether it saves there or is
+fixed to another space, which folders overlap, and whether the folder holds Knode's instructions.
+Each problem has a button that solves it, and it says what it will change before doing it.
+
 How a captured conversation finds its space: a conversation an agent holds in a project folder
 goes to every space that lists the folder with capture on; one held anywhere else goes to your
 default space. Turn capture off for a project and nothing of it is kept, in any space. The same
@@ -208,10 +213,11 @@ Agents are managed through Knode Service. If it is not running, the screen offer
 ### Connect your agents
 
 The first time you open Knode, it opens **Get started** on **Let your agent do it**, which starts
-with **Connect your agents**. If Get started is not open when the `knode` command is installed on
-the first run (or found already installed), the app shows Connect your agents on its own. It is also
-in **Knode > Connect Your Agents…**, whenever no other sheet is open; the menu item never replaces a
-sheet you are using.
+with **Connect your agents**. When you have no space yet, Get started offers to create the first
+one, and it lists the vaults found in Obsidian so you can add them to the import. If Get started is
+not open when the `knode` command is installed on the first run (or found already installed), the
+app shows Connect your agents on its own. It is also in **Knode > Connect Your Agents…**, whenever
+no other sheet is open; the menu item never replaces a sheet you are using.
 
 It lists the agents on your Mac, and any agent already connected: Claude Code first, then Codex,
 then the others. Choose the space they get (your default space, unless you pick another), then
@@ -415,6 +421,9 @@ Knode cannot sign in with Google yet, use Apple Mail (add your Google account in
 app password: open **App passwords** in your Google account (2-Step Verification must be on),
 create one named Knode, and paste it with your Gmail address. Sources marked **Coming soon** are
 not available in this build yet. Change or disconnect anything later in Settings > Sources.
+
+When Claude Code keeps memory on this Mac, the sheet offers it too: **Import** brings a copy of
+those notes into the space, once.
 
 ### Connect a source
 

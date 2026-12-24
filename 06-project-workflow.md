@@ -28,6 +28,8 @@ Check the result before relying on it:
 ```sh
 # Project folders in two spaces, or inside another folder, with the space of each.
 knode folders overlaps
+# The same, with what each connected agent may do there and how to solve what is wrong.
+knode folders check
 # Which space the agent's settings make it use, and whether it is the project's space.
 knode connect codex --check --project /path/to/project
 ```
