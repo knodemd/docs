@@ -22,7 +22,7 @@ Every command works without the app.
 | `knode projects [<action>]` | Lists the projects of the space as a tree, or moves one, with its notes, links and history, to another space (v0.6). See [projects](#projects) |
 | `knode sync <action>` | Keeps spaces the same on your devices, through a folder or a server. See [Sync and teams](11-sync-and-teams.md) |
 | `knode team <action>` | Shares a space with other people: invitations, roles and who is in it. See [Sync and teams](11-sync-and-teams.md) |
-| `knode share <action>` | Makes a link that shows one note to anyone who has it, and stops it. See [Sync and teams](11-sync-and-teams.md) |
+| `knode share <action>` | Makes a link that shows a note, a project or a space to anyone who has it, and stops it. See [Sync and teams](11-sync-and-teams.md) |
 | `knode kinds [<action>]` | Lists the kinds of link, or adds or removes one of the space's own (v0.3) |
 | `knode attach <node> <file>` | Attaches a file to a node (v0.3) |
 | `knode attachments <node>` | Lists the files attached to a node (v0.3) |
@@ -135,6 +135,21 @@ knode spaces storage Work --json
 
 `knode import` checks the size first. When the space would go past its limit it asks; `--yes` skips
 the question.
+
+When the space syncs through a server, it also asks the server how much the space takes there and
+how much you have left:
+
+```text
+On https://notes.example.com it takes 1.2 GB, encrypted.
+All your spaces and links there use 4.6 GB of the 5 GB you may.
+It is almost full. When it is, what is new stays on this device.
+```
+
+A space counts for the account of whoever made it. In a space of someone else, the last lines are
+about what you sent to it. Whoever runs the server sets the limits, and a server may have none.
+
+`knode import` does not start when what it brings would not fit on the server. Run it again with
+`--yes` to import it anyway: what does not fit stays on this device only.
 
 ## folders
 

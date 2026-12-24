@@ -228,19 +228,68 @@ knode sync delete-account --carrier https://cloud.example.com
 - If deleting your account stops half way, run it again.
 - Your devices keep all their spaces.
 
-## Show one note to someone
+## Links anyone can open
 
 ```sh
-knode share note "Harvest plan" --days 7
-```
-
-The link opens in any browser, with nothing to install. It shows the title and the text of the note as
-it is now: later changes and attached files are not in it. Whoever has the link can read it.
-
-```sh
-knode share list
+knode share note <note> [--days <n>] [--carrier <server>]
+knode share space [--project <project>] [--everything] [--days <n>] [--yes] [--carrier <server>]
+knode share list [--carrier <server>]
 knode share stop <link>
 ```
+
+Links that anyone can open in a browser, without an account and without Knode. They need a server:
+set one up with `knode sync setup --server <address>`. The space itself does not have to sync.
+
+A link shows a **copy of that moment**: the title and the text, as they are when you make it. What
+you change later does not show, and attached files, history, properties and dates never go. The copy
+is kept encrypted on the server, and its key is only in the link, after the `#`. The page decrypts
+it in the browser and does not send the key. A server changed on purpose could serve another page,
+so share from a server you trust. The link is printed once and kept nowhere: copy it then. `--days`
+ends it by itself; without it, it works until you end it.
+
+`knode share note` shows one note. `knode share space` lists the notes of the space given with
+`--space`, or of one `--project` with the projects inside it. Before making the link it says exactly
+what goes, and asks:
+
+```text
+$ knode share space --space Garden --days 7
+The link shows the title and the text of 12 notes of "Garden", without attached files. 340 more stay out: imported documents, web pages and books, conversations, messages, events, people, photos and recordings. --everything adds their text.
+Make the link? [y/N]
+```
+
+- Notes, decisions, ideas and projects go in.
+- What you imported or captured stays out: the text of PDFs, web pages and books, projects from
+  claude.ai (they have the text of their files), conversations with agents, messages, events,
+  people, photos and recordings. With `--everything` their text goes too, and Knode counts them
+  apart and names the first five documents.
+- Notes you brought from another app, such as Obsidian or Apple Notes, go in: they are notes.
+- If anything the link would show changes while you decide, also a word of a note, no link is made:
+  look at it again.
+- `--yes` makes it without asking. Without a terminal it is needed.
+- A link shows up to 5000 notes and 8 MB of text. For more, share one project. A note of more than
+  1,000,000 characters does not fit in a link: Knode names it and makes none.
+
+`knode share list` lists the links that work, by space. Only the device that made a link knows what
+it shows; the rest are under "Made on another device". If the server does not answer, it says so and
+lists the links made on this device, as it knows them: one may have ended since. `knode share stop`
+ends one, and needs the server. Whoever opened it before may have kept the text.
+
+**When you delete a note**, its links go on, because you can bring the note back. `knode delete`
+prints the links made on this device that still show it, and the command that ends each one. **When
+you erase a note for good**, every link made on this device that shows it ends, also a link to its
+whole space, and also if you had moved the note to another space on this device. If the server does
+not answer, Knode keeps trying, and `knode share list` says so. Your other devices end the links
+they made when they learn of it.
+
+**When you stop sync or remove a server** on this device, the links made on it go on working, and
+this device can't end them any more. `knode sync stop` and `knode sync remove-carrier` say how many
+there are before and after, and offer to end them first; in a script, `--end-links` does. If one
+can't be ended, sync stays as it was. Joining the same server again with your recovery phrase lists
+them. Deleting your account on a server deletes its links.
+
+**In a space with other people**, anyone in it, also with the role of reader, can make a link that
+shows all of it. Its owners do not see those links and cannot end them. Invite only people you would
+trust with a copy.
 
 ## What the server can see
 
