@@ -58,7 +58,8 @@ Acme (with Ana and Luis)
 └── acme-app
 ```
 
-The day you share it, that whole branch is what goes to the team space.
+The day you share it, that whole branch is what goes to the team space. [Sync and teams](11-sync-and-teams.md)
+says how to invite people to it.
 
 ## Work across spaces
 
@@ -73,20 +74,33 @@ With a space of your own and team spaces, your agents work like this:
 - **Your view of team work** goes in your space. Link it to the team's note so you can follow it;
   people without access to your space never see that link.
 
-This is how Knode will work once agents read across spaces ([knode#398](https://github.com/knodemd/knode/issues/398))
-and notes can refer to other spaces ([knode#403](https://github.com/knodemd/knode/issues/403)).
+### Refer to a note of another space
 
-## Know the current limits
+Links join notes of one space. To point at a note of another space, write the name of the space, a
+colon and the title:
 
-- **An agent reads one space.** `knode mcp` serves your default space, or the one in `--space`. An
-  agent connected to a second space does not see your first one, so a second space costs context.
-- **Notes follow the agent, not the folder.** Conversations are captured into the space of the
-  project folder they were held in, but notes an agent saves go to its own space. With two spaces
-  they can end up apart.
+    See [[Personal:Pricing thoughts]] before the meeting.
+    See [[Personal:Pricing thoughts|my take]] before the meeting.
 
-Both are tracked in [knode#398](https://github.com/knodemd/knode/issues/398): agents will read every
-space they are allowed to and save to the space of the folder they work in. Until then, split only
-when access really requires it.
+When you save, Knode stores the reference by id, so it keeps working when the note is renamed. In the
+text you see `[[knode:...|my take]]`; when the note is read, it is a link with a small arrow, ↗. Click
+or tap it to open the note in its space.
+
+Only who can read both spaces sees a link. Everyone else sees the words you wrote, as plain text, and
+nothing else: not the title, the space, or that there is a note at all. So you can cite your personal
+notes in a team note. The words are yours to choose: write `|my take` when the title says too much.
+Without it, the title you typed is what everyone reads.
+
+It stays as you typed it when:
+
+- no note, or more than one, has that title in a space of that name on this device;
+- a note of this same space has the whole text as its title, colon and all.
+
+The other note does not show that you refer to it.
+
+`knode links <note>` lists the references you can follow after the links of the note, as `refers to`.
+
+An export to Markdown keeps the references you can follow, and writes the others as plain words.
 
 ## Examples
 

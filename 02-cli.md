@@ -14,11 +14,15 @@ Every command works without the app.
 | `knode history [<node>]` | Shows the latest changes to the space, or to one node, and who made them (v0.2) |
 | `knode undo <change>` | Undoes a change (v0.2) |
 | `knode delete <node>` | Deletes a note with its links, after asking; `knode undo` brings it back (v0.4) |
-| `knode restore <node> <version>` | Puts a node back to an earlier version, or brings back a deleted one (v0.2) |
+| `knode deleted` | Lists the notes in Recently Deleted (v0.5) |
+| `knode restore <node> [<version>]` | Puts a node back to an earlier version (v0.2), or brings back a deleted one |
 | `knode links <node>` | Shows the links of a node, each as it reads from the node, such as *part of* or *needed by* (v0.3) |
 | `knode link <from> <to>` | Links two nodes, with a kind of link such as `part-of` (v0.3) |
 | `knode unlink <from> <to>` | Removes a link made by hand, such as a `part-of` link, to move a note or a project to another project (v0.6) |
 | `knode projects [<action>]` | Lists the projects of the space as a tree, or moves one, with its notes, links and history, to another space (v0.6). See [projects](#projects) |
+| `knode sync <action>` | Keeps spaces the same on your devices, through a folder or a server. See [Sync and teams](11-sync-and-teams.md) |
+| `knode team <action>` | Shares a space with other people: invitations, roles and who is in it. See [Sync and teams](11-sync-and-teams.md) |
+| `knode share <action>` | Makes a link that shows a note, a project or a space to anyone who has it, and stops it. See [Sync and teams](11-sync-and-teams.md) |
 | `knode kinds [<action>]` | Lists the kinds of link, or adds or removes one of the space's own (v0.3) |
 | `knode attach <node> <file>` | Attaches a file to a node (v0.3) |
 | `knode attachments <node>` | Lists the files attached to a node (v0.3) |
@@ -131,6 +135,21 @@ knode spaces storage Work --json
 
 `knode import` checks the size first. When the space would go past its limit it asks; `--yes` skips
 the question.
+
+When the space syncs through a server, it also asks the server how much the space takes there and
+how much you have left:
+
+```text
+On https://notes.example.com it takes 1.2 GB, encrypted.
+All your spaces and links there use 4.6 GB of the 5 GB you may.
+It is almost full. When it is, what is new stays on this device.
+```
+
+A space counts for the account of whoever made it. In a space of someone else, the last lines are
+about what you sent to it. Whoever runs the server sets the limits, and a server may have none.
+
+`knode import` does not start when what it brings would not fit on the server. Run it again with
+`--yes` to import it anyway: what does not fit stays on this device only.
 
 ## folders
 
@@ -813,10 +832,18 @@ then:
 Canvases stay in their space, and so does a project folder the other space already has. When the
 other space already has one of the notes (the same id), nothing moves and `--dry-run` says which.
 
+If the other space had [erased one of the notes for good](11-sync-and-teams.md), the note arrives with a
+new id, so the old one stays erased there. Its links and references follow it, and `--json` lists both
+ids under `renamed`.
+
 The move is one change in each space. `knode undo <change>`, with the change from either space,
 undoes it in both: the notes come back with their links and folders, and are removed from the
 other space with what they brought, history included. If someone changed them after the move,
 `knode undo` stops; move the project back instead, which brings those changes too.
+
+If the space it leaves syncs, the project leaves it on your other devices too, and for the people in
+that space. There its notes are in Recently Deleted, where they can be restored. Nobody else is told
+which space the project went to, or where it came from. The move is undone on the device that made it.
 
 Only a person moves a project. Agents have no tool for it, whatever they may do in each space.
 
@@ -951,15 +978,29 @@ made to and from it;
 From v0.6, undoing a `project.move` change undoes the move in both spaces at once (see
 [projects](#projects)); the other space must be one Knode knows.
 
+## deleted
+
+```sh
+knode deleted [-n <number>] [--json]
+```
+
+From v0.5. Lists the notes in Recently Deleted, the last one first: 50 at most, or as many as `-n`
+says. A deleted note stays there until you bring it back with `knode restore <node>`, or erase it for
+good in the [Mac app](04-mac-app.md#recently-deleted-v05) or on the iPhone.
+
+A note that someone erased for good on another device, and that you had changed on this one, is there
+for 30 days. The list says until when.
+
 ## restore
 
 ```sh
-knode restore <node> <version>
+knode restore <node> [<version>]
 ```
 
 From v0.2. Puts a note back to one of its versions from `knode history <node>`, as a new change.
-To bring back a deleted note, restore it to the version its delete kept: it comes back with the
-same id, so links to it work again.
+
+From v0.5, `knode restore <node>` without a version brings back a deleted note as it was, by its id or
+title. It has the same id, so links to it work again. Before v0.5, give the version its delete kept.
 
 ## markdown folder
 

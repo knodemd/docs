@@ -183,6 +183,21 @@ attachments and links, and opens it, and the
 delete stays in the space's history, so `knode undo` or `knode restore` can bring it back later.
 While you type in a note, Command-Delete deletes text as usual.
 
+### Recently Deleted (v0.5)
+
+Choose **Space > Recently Deleted…**, or right-click a space and choose **Recently Deleted**, to see
+the notes you deleted in it. Read one there, bring it back, or erase it for good. A deleted note stays
+until you do one of the two.
+
+**Erase for good** asks first, and can't be undone: the text of the note, its earlier versions and its
+files go from this Mac at once. If the space syncs, the note moves to Recently Deleted on the other
+devices, yours and those of the people in the space, and stays there for 30 days. In a space with
+other people, only its owners and admins can erase for good. If the note came back while the list was
+open, nothing is erased.
+
+When someone erases a note that you had changed, Knode tells you and keeps your copy in Recently
+Deleted for 30 days, on this Mac only.
+
 ## Agents and permissions (v0.2)
 
 Each agent you connect has its own key and sees only the spaces you give it. Open
@@ -753,6 +768,41 @@ What happens:
 - Everything happens on your Mac. Knode never changes your Photos library and sends nothing
   anywhere.
 
+## Links anyone can open (v0.5)
+
+A link that opens in a browser, without an account and without Knode. It needs a server, in
+**Settings > Sync**.
+
+- **One note**: right-click it and choose **Link to share…**.
+- **A whole space, or one project**: **Settings > Spaces**, choose the space, and click **Make a
+  link…** under **Links anyone can open**.
+
+The link shows a copy of the titles and the text as they are now. Later changes do not show, and
+attached files never go. Before you make the link of a space, Knode says how many notes it shows and
+how many things stay out. Imported documents, web pages and books, projects from claude.ai,
+conversations, messages, events, people, photos and recordings stay out unless you turn on **What
+was imported or captured too**; then it counts them and names the first documents. The link is made
+only of what you saw: if a word of it changed meanwhile, Knode asks you to look again. A note that
+is too long for a link is named, and no link is made.
+
+The link is shown once. Choose whether it works for 1, 7 or 30 days, or until you stop it. **Stop**
+ends it, and whoever opened it before may have kept the text.
+
+If you delete a note that a link made on this Mac still shows, Knode tells you and offers to **End
+the links**. Ending a link ends all it shows. If you choose **Keep them**, the list says that
+something the link shows is not here any more. When a note is **erased for good**, on this Mac or on
+another of your devices, the links made on this Mac that show it end by themselves, as soon as the
+server answers, also if you had moved it to another space on this Mac. The list says why for 30
+days, or until you remove them. Links made on your other devices end when those devices learn of it.
+
+If the server does not answer, the list still has the links made on this Mac, and says that one may
+have ended since. When you stop syncing or stop using a server, the links made on this Mac go on
+working and can't be ended from here any more. Knode says how many before and after, and you can
+choose **End the links and stop** or **End the links first**. If one can't be ended, nothing stops.
+
+In a space with other people, **anyone in it, also who can only read, can make a link that shows all
+of it**. Its owners do not see those links and cannot stop them.
+
 ## Storage (v0.4)
 
 **Settings > Spaces**, then choose a space, shows **Storage**:
@@ -769,6 +819,13 @@ What happens:
   and the original stays where it was.
 
 Sizes are computed on your Mac.
+
+### Storage on the server
+
+**Settings > Spaces > Storage** also shows what a space takes on its server, encrypted, and how much
+of your limit there is used. When it is almost full, Knode says so; when it is full, what is new
+stays on this Mac until there is room. Adding files to a space asks first when they would not fit on
+its server. The import of the Photos library does not check that yet.
 
 ### Choose what a space keeps
 

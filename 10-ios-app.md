@@ -4,13 +4,21 @@
 
 Read, search and write your spaces on an iPhone or iPad with iOS 26 or later, save into them from any app, and record voice notes and meetings that become text on the device. The app is in English and Spanish, with one interface that follows light and dark and the size of text you set in iOS.
 
-> For now a space lives on the device it was made on, and in its backups. It does not reach your Mac or your other devices yet: that comes with sync. **Settings > Sync** says how each space stands.
+A space stays on its device until you turn on sync in **Settings > Sync and people**: through iCloud, or through a server, which also lets you share a space. See [Sync and teams](11-sync-and-teams.md).
 
 ## Start
 
 The first time, Knode explains what it does and asks for your name. It is optional, and it is written in the history of every note you change. You can change it later in Settings.
 
-You start with one space, **Personal**. The name of the space at the top is a menu: change space, make a new one, or open Settings.
+Then you choose where your notes start:
+
+- **Start a new space**: give it a name. It is on this device.
+- **Bring mine from my Mac**: for a space you already have on another device.
+- **Someone invited me**: for a link to a space of someone else.
+
+Knode makes an empty space, **Personal**, on a new device. If you bring another one where you can write, the empty one goes, unless you wrote in it or changed its name or icon.
+
+The name of the space at the top is a menu: change space, make a new one, or open Settings.
 
 ## Write
 
@@ -28,9 +36,37 @@ If something else wrote to the note while you were typing, such as the transcrip
 
 ## Find
 
-Search looks at titles and text in the whole space. Accents and capitals don't matter, and the last word can be half typed. Search is by words; search by meaning is not on iPhone and iPad yet.
+Search looks at titles and text in the whole space. Accents and capitals don't matter, and the last word can be half typed. Search by meaning is off until you turn it on.
 
 Recent groups notes by day. Projects and tags are in the sidebar: on an iPhone, go back from the list to reach it.
+
+### Search by meaning
+
+Search finds notes by their words from the first moment. Turn on search by meaning and it also finds
+notes by what they are about: look for "dinner ideas" and find a recipe that never says dinner, also
+when the note is in another language. Both searches are ranked together, as on the Mac.
+
+It works on the device. What you write and what you search never leave it.
+
+**Turn it on** in **Settings > Search by meaning > Turn On and Download**. Knode downloads a search
+model once, 488 MB, from huggingface.co: the same one the Mac app uses, checked before it is used. It
+takes about 250 MB on the device and is not in your backups.
+
+- The download waits for Wi-Fi unless you turn on **Use mobile data too**.
+- It goes on with Knode closed. You can stop it and continue later from where it was.
+
+**Your notes are indexed** while Knode is open, and now and then while the device charges, when iOS
+allows it. Until a note is indexed it is found by its words, and the results say how many still wait.
+**Settings > Search by meaning** shows how far each space is. Indexing pauses in Low Power Mode, when
+the device is hot or short of memory, and while you record.
+
+Each device indexes its own copy: sync does not carry the index, so a new device starts from zero.
+
+**Turn it off** with **Turn Off and Delete the Model**. It frees the space of the model; your notes
+stay as they are and search is by words again.
+
+Saving from other apps with Share does not use the model: what you save is indexed the next time
+Knode opens.
 
 ## Save from any app
 
@@ -62,7 +98,7 @@ Where the device can't turn a recording into text, the note stays with its sound
 
 ## Undo and history
 
-Swipe a note to delete it, and tap **Undo** to take it back. **Recently Deleted** keeps the others. In a note, **More > History** shows every version, who wrote it and when, and brings any of them back.
+Swipe a note to delete it, and tap **Undo** to take it back. **Recently Deleted** keeps the others: tap one to read it, and **Bring Back** to have it again. To erase one for good, swipe it, or open it and tap **Erase for good**; Knode asks first, because nothing brings it back. On your other devices, and on those of the people in the space, it moves to Recently Deleted for 30 days. In a space with other people, only its owners and admins can erase for good. In a note, **More > History** shows every version, who wrote it and when, and brings any of them back.
 
 ## With a keyboard on iPad
 
@@ -78,4 +114,4 @@ Swipe a note to delete it, and tap **Undo** to take it back. **Recently Deleted*
 
 ## Privacy
 
-Knode for iPhone and iPad has no account and sends nothing anywhere. Pictures in a note that point to a web address are shown as links and never loaded. Agents, capture and Knode Service are not on iPhone and iPad.
+Knode for iPhone and iPad needs no account and sends nothing anywhere by itself. With sync, your spaces leave the device encrypted. Search by meaning only downloads its model. Pictures in a note that point to a web address are shown as links and never loaded. Agents, capture and Knode Service are not on iPhone and iPad.

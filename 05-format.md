@@ -7,7 +7,7 @@ work.knode/
 ├── manifest.json   version, id and name
 ├── knode.db        SQLite: nodes, links, history, permissions, search
 ├── blobs/          attachments
-└── sync/           changes for syncing
+└── sync/           edits of notes, to merge them
 ```
 
 - **Every node is Markdown**: CommonMark with GitHub Flavored Markdown and `[[links]]`.
