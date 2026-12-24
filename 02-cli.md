@@ -1335,21 +1335,23 @@ App passwords. Knode speaks only IMAP over TLS (port 993), never unencrypted IMA
 knode connect <agent> [--space <space>] [--print]
 knode connect <agent> --check [--project <folder>] [--space <space>] [--json]
 knode connect --list [--json]
-knode connect --detected [--space <space>] [--print]
+knode connect --detected [<agent>] [--space <space>] [--print]
 ```
 
 `--detected` connects every agent found on this machine that is not connected yet, and gives the
 default space to one that was connected before you had a space. An agent whose access you took away,
-or whose key you revoked, stays as you left it. If one cannot be connected, it says why and goes on
-with the rest. `--print` shows what it would do first.
+or whose key you revoked, stays as you left it. So does one whose access cannot be read because its
+space is on a disk that is not here. With the name of an agent, it does this for that one only. If
+one cannot be connected, it says why and goes on with the rest. `--print` shows what it would do
+first.
 
 `--list` shows every agent Knode can be added to, whether it is on this machine, and the file it
 would change. With `--json` it prints them as JSON, for apps and scripts: for each agent, what to
 type after `knode connect` (`agent`), its name in Knode (`name`), its `title`, whether it is on this
-machine (`detected`), whether its settings already run Knode as that agent (`connected`),
-whether Knode can be added to it at all (`can_connect`; Aider has no MCP client), and whether you
-took its access away or revoked its key, so that `--detected` leaves it alone (`taken_away`; `null` when Knode Service is not running).
-Listing changes nothing.
+machine (`detected`), whether its settings already run Knode as that agent (`connected`), whether
+Knode can be added to it at all (`can_connect`; Aider has no MCP client), and whether you took its
+access away or revoked its key, so that `--detected` leaves it alone (`taken_away`; `null` when
+Knode Service is not running). Listing changes nothing.
 
 Connecting an agent does two things:
 
