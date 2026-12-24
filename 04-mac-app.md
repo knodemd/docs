@@ -16,6 +16,15 @@ The Mac app shows your spaces and lets you read, write and organise them.
 - Try the example space to see how it works. Its notes stay in memory and are never saved.
 - See what your agents write as they write it, through Knode Service.
 
+## Language (v0.5)
+
+The app is in English and Spanish. It follows the language of your Mac, and is in English in any
+other. To choose one for Knode only, open **System Settings > General > Language & Region >
+Applications**, add Knode and choose the language, then open Knode again.
+
+Your notes are never translated. What the `knode` command prints and the text you paste to an agent
+are in English; agents answer in your language.
+
 ## Projects
 
 When a space has projects, such as those an import makes from your folders, the sidebar switches
