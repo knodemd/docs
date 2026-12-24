@@ -185,7 +185,9 @@ until you do one of the two.
 
 **Erase for good** asks first, and can't be undone: the text of the note, its earlier versions and its
 files go from this Mac at once. If the space syncs, the note moves to Recently Deleted on the other
-devices, yours and those of the people in the space, and stays there for 30 days.
+devices, yours and those of the people in the space, and stays there for 30 days. In a space with
+other people, only its owners and admins can erase for good. If the note came back while the list was
+open, nothing is erased.
 
 When someone erases a note that you had changed, Knode tells you and keeps your copy in Recently
 Deleted for 30 days, on this Mac only.

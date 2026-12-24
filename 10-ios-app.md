@@ -16,6 +16,8 @@ Then you choose where your notes start:
 - **Bring mine from my Mac**: for a space you already have on another device.
 - **Someone invited me**: for a link to a space of someone else.
 
+Knode makes an empty space, **Personal**, on a new device. If you bring another one where you can write, the empty one goes, unless you wrote in it or changed its name or icon.
+
 The name of the space at the top is a menu: change space, make a new one, or open Settings.
 
 ## Write
@@ -68,7 +70,7 @@ Where the device can't turn a recording into text, the note stays with its sound
 
 ## Undo and history
 
-Swipe a note to delete it, and tap **Undo** to take it back. **Recently Deleted** keeps the others: tap one to read it, and **Bring Back** to have it again. To erase one for good, swipe it, or open it and tap **Erase for good**; Knode asks first, because nothing brings it back. In a note, **More > History** shows every version, who wrote it and when, and brings any of them back.
+Swipe a note to delete it, and tap **Undo** to take it back. **Recently Deleted** keeps the others: tap one to read it, and **Bring Back** to have it again. To erase one for good, swipe it, or open it and tap **Erase for good**; Knode asks first, because nothing brings it back. On your other devices, and on those of the people in the space, it moves to Recently Deleted for 30 days. In a space with other people, only its owners and admins can erase for good. In a note, **More > History** shows every version, who wrote it and when, and brings any of them back.
 
 ## With a keyboard on iPad
 
