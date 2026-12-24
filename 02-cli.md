@@ -119,6 +119,18 @@ From v0.2. Without an action, lists every space Knode knows: those in `config.to
 The name, the icon and the capture setting are kept inside the space, so they travel with it to
 your other devices. Only you can change them, from the command line or the app; agents cannot.
 
+### Storage
+
+```sh
+knode spaces storage Work              # sizes by kind and source, and the largest files
+knode spaces storage Work --top 20     # how many files to list
+knode spaces storage Work --warn-at 5  # from now on, imports past 5 GB ask first
+knode spaces storage Work --json
+```
+
+`knode import` checks the size first. When the space would go past its limit it asks; `--yes` skips
+the question.
+
 ## folders
 
 ```sh
@@ -193,6 +205,13 @@ changed: `knode folders remove` removes a folder you did not mean to have in a s
 ```text
 $ knode folders overlaps
 ~/code/site/docs (project "docs", "Personal") is inside ~/code/site (project "site", "Work"): conversations held in it are captured into "Personal" only, not into "Work".
+```
+
+See what a folder would overlap before you add it:
+
+```sh
+knode folders overlaps --adding ~/code/site   # what it would overlap, before adding it
+knode folders overlaps --adding ~/code/site --no-capture  # if its conversations are not captured
 ```
 
 ## Spaces and folders
@@ -1456,3 +1475,9 @@ spaces, permissions or capture. `knode connect <agent> --instructions <folder>` 
 with installation; `--print` previews both. After installing, it says when the agent reads the file and which other files it reads with it;
 start a new agent session to load it. See [When the agent picks up a change](06-project-workflow.md#when-the-agent-picks-up-a-change)
 and [Which instructions win](06-project-workflow.md#which-instructions-win).
+
+`--json` prints the file, the block Knode manages, and the whole file before and after:
+
+```sh
+knode instructions codex --project ~/code/site --json
+```
