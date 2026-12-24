@@ -310,9 +310,8 @@ the one you chose.
 If the server loses data or is put back from an old backup, your devices send it again what they
 have.
 
-In a shared space, only an owner or an admin can send back what other people wrote. If only editors
-have it, their devices wait a day for one of them, and then send what is still missing as written by
-the editor. Meanwhile it stays on the devices that have it.
+In a shared space anyone who can write sends back what they have, also what other people wrote. It is there
+once, however many of you have it.
 
 If you set up a new iPhone from the backup of another, your spaces are on it but do not sync yet. Turn
 sync on again with your recovery phrase: what the backup had and what the server has are put together.
