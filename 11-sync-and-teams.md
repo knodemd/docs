@@ -42,8 +42,8 @@ knode sync add Work
 
 ### A server
 
-You need the address of a server. To run your own, see the guide of Knode Cloud. The address starts
-with `https`.
+You need the address of a server. To run one, see
+[Your own server](12-your-own-server.md). The address starts with `https`.
 
 ```sh
 knode sync setup --server https://cloud.example.com --name Ada

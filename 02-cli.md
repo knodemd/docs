@@ -832,6 +832,10 @@ then:
 Canvases stay in their space, and so does a project folder the other space already has. When the
 other space already has one of the notes (the same id), nothing moves and `--dry-run` says which.
 
+If the other space had [erased one of the notes for good](11-sync-and-teams.md), the note arrives with a
+new id, so the old one stays erased there. Its links and references follow it, and `--json` lists both
+ids under `renamed`.
+
 The move is one change in each space. `knode undo <change>`, with the change from either space,
 undoes it in both: the notes come back with their links and folders, and are removed from the
 other space with what they brought, history included. If someone changed them after the move,

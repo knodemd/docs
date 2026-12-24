@@ -146,9 +146,11 @@ claude mcp add knode -- knode mcp --agent claude-code
 | What | Where |
 |---|---|
 | iPhone and iPad app | App Store, from v0.5 |
+| Your own sync server | [Your own server](12-your-own-server.md), from v0.5 |
 | Web app | [app.knode.md](https://app.knode.md), from v0.6 |
-| Rust libraries | `cargo add knode-format` and `cargo add knode-md` |
-| Swift package | Add `https://github.com/knodemd/knode` in Xcode |
+
+To build on Knode from your own program, see [Developers](https://knode.md/developers): the format, the
+MCP server, and the Rust and Swift libraries, which you use from the repository for now.
 
 ## Requirements
 

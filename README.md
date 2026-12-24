@@ -23,6 +23,7 @@ Read them at [knode.md/docs](https://knode.md/docs).
 | 9 | [Remote access](09-remote-access.md): use Knode from claude.ai, your phone and ChatGPT |
 | 10 | [iPhone and iPad app](10-ios-app.md): read, search, write, save from any app and record |
 | 11 | [Sync and teams](11-sync-and-teams.md): the same spaces on all your devices, and spaces shared with other people |
+| 12 | [Your own server](12-your-own-server.md): run Knode Cloud, back it up and restore it |
 
 How the project works is in the [handbook](https://knode.md/handbook). Found something wrong or
 missing? [Open an issue](https://github.com/knodemd/docs/issues).
