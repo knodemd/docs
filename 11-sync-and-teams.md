@@ -174,7 +174,8 @@ had written in the note, Knode tells you.
 On the device where you erase it, the note is also taken out of the database file. If another program is
 reading the space then, the last of it goes when all of them close. Knode does not clean your backups or
 copies of the disk. The server or the shared folder keeps the encrypted updates and files of the note. They
-cannot be read without the key of the space, but whoever is or was in the space may have that key. To take
+cannot be read without the key of the space, but whoever is or was in the space may have that key,
+and so may someone you invite later. Knode never shows them the note; a changed program could. To take
 them out of a server too, its owner has to [delete the space](#delete-a-space-or-your-account) from it.
 
 If you erase a note without a connection and stop being an admin before it is sent, nobody takes it: the note
