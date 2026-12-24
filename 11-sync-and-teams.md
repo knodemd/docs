@@ -153,6 +153,8 @@ knode spaces capture Work on
   connectors. The invitation says so. Turn on again what you want others to read.
 - Folders of projects are asked for one by one, also when someone else changes them.
 - Only conversations started after you say yes go in.
+- When you turn it off, it is off on all your devices. To capture again, turn it on again on each device you
+  want: nobody else, and no other device, can do it for you. What you said while it was off stays out.
 
 ### What each person can do
 
@@ -163,11 +165,25 @@ knode spaces capture Work on
 | Admin | Yes | Yes | Yes | |
 | Owner | Yes | Yes | Yes | Yes |
 
-An editor can delete notes, which can be undone. Only the owner and admins can erase one for good. If
-someone erases a note you were changing and had not seen your changes, you keep them as a new note. The same
-happens when two copies of a note were written apart and they only saw the other one.
+An editor can delete notes, which can be undone. Only the owner and admins can erase one for good.
+Erasing it takes it away at once on their device. On every other device, yours or of someone else, what it had of
+the note moves to Recently Deleted and stays there for 30 days, with its history and its files, also what was not
+sent yet. That copy is only on that device. If you restore it, it is a new note, for everyone in the space. If you
+had written in the note, Knode tells you.
+
+On the device where you erase it, the note is also taken out of the database file. If another program is
+reading the space then, the last of it goes when all of them close. Knode does not clean your backups or
+copies of the disk. The server or the shared folder keeps the encrypted updates and files of the note. They
+cannot be read without the key of the space, but whoever is or was in the space may have that key. To take
+them out of a server too, its owner has to [delete the space](#delete-a-space-or-your-account) from it.
+
+If you erase a note without a connection and stop being an admin before it is sent, nobody takes it: the note
+comes back to your device.
 
 An agent never does more than its person. If you can only read a space, so can your agents.
+
+Make someone an admin only if you trust them. A new device starts from a copy of the space that another device
+sent, and one from an owner or an admin is taken as complete: with a changed program they could leave notes out.
 
 ```sh
 knode team people Work
@@ -259,7 +275,7 @@ have.
 | You can read it, not change it | Ask its owner to make you an editor. |
 | Updates gone from the carrier | The folder was emptied or put back from an old copy. Knode sends them again by itself. |
 | Update Knode to go on | Another device has a newer Knode and changed the space with it. Update Knode here. What you write meanwhile stays on this device and goes out after. |
-| Notes kept only here | Someone erased a note for good without having seen your changes. Change the note to share it again, or delete it. |
+| A note was erased for good on another device | What this device had of it is in Recently Deleted for 30 days. `knode restore` makes it a new note; `knode history` shows its versions. |
 | A note is too large for the server | Shorten the title or property it names. Everything else goes on. |
 | The server does not take a snapshot | Nothing is lost. Tell whoever runs the server: its disk may be full. |
 | Another log of the space | The server shows something else than before. Ask whoever runs it, and do not start again until you know why. |
