@@ -87,7 +87,8 @@ knode init <name> [--dir <folder>] [--default]
 ```
 
 Creates `<name>.knode` in `~/Knode`, or in `--dir`. It becomes your default space if you have none
-yet, or if you pass `--default`.
+yet, or if you pass `--default`. A default space on a disk that is not connected now stays the
+default.
 
 ## spaces
 
@@ -1345,9 +1346,10 @@ with the rest. `--print` shows what it would do first.
 `--list` shows every agent Knode can be added to, whether it is on this machine, and the file it
 would change. With `--json` it prints them as JSON, for apps and scripts: for each agent, what to
 type after `knode connect` (`agent`), its name in Knode (`name`), its `title`, whether it is on this
-machine (`detected`), whether its settings already run Knode as that agent (`connected`), and
-whether Knode can be added to it at all (`can_connect`; Aider has no MCP client). Listing changes
-nothing.
+machine (`detected`), whether its settings already run Knode as that agent (`connected`),
+whether Knode can be added to it at all (`can_connect`; Aider has no MCP client), and whether you
+took its access away or revoked its key, so that `--detected` leaves it alone (`taken_away`; `null` when Knode Service is not running).
+Listing changes nothing.
 
 Connecting an agent does two things:
 
