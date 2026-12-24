@@ -1459,7 +1459,9 @@ knode agents revoke <agent>
 ```
 
 When a space was renamed, moved or deleted outside Knode, `knode agents list` says it is missing.
-`knode agents grant <agent> <space> none` takes it off the list.
+`knode agents grant <agent> <space> none` takes it off the list, and the access away: if the space comes
+back, as one on a disk you connect again does, the agent sees nothing in it until you give it a level
+there. Revoking an agent does the same with the spaces that are missing then.
 
 | Action | What it does |
 |---|---|

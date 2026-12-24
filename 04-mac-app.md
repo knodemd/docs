@@ -195,7 +195,9 @@ Each agent you connect has its own key and sees only the spaces you give it. Ope
   - **No Access**: the space is invisible to it, not just empty.
   - **Read**: it can read and search the space, but not change it.
   - **Read and Write**: it can also write, and undo its own changes.
-  - **Missing**: the space was renamed, moved or deleted. **Forget** takes it off the list.
+  - **Missing**: the space was renamed, moved or deleted, or its disk is not connected. **Forget**
+    takes it off the list and takes the access away: if the space comes back, the agent sees nothing
+    in it until you give it a level there again.
 
 A change takes effect on the agent's next call. **Revoke…** stops every key of the agent at once and
 takes away its access to every space. Its past changes keep its name. Connect it again to give it a
