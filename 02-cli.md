@@ -1203,8 +1203,8 @@ knode sources media telegram 50
   Knode, the text it had then.
 - **The session** stays in the system keychain. `knode sources sign-out telegram` ends it.
 
-> A build of Knode without Telegram's app id lists the connector and says so. Use an export of
-> Telegram Desktop with it.
+> A build of Knode without Telegram's app id lists the connector, but says so when you sign in or
+> connect. Use an export of Telegram Desktop with it.
 
 ### Slack
 
@@ -1222,12 +1222,13 @@ knode sources exclude slack C0123456789 --name "random"
   read. When the browser says you are signed in, go back to the terminal and press Return.
 - **It only reads.** The permission it asks for cannot write.
 - **The same nodes as a workspace export**: one node per conversation, one per thread, which is part of
-  its channel, and one of kind `person` per member. An export and the connector write to the same
-  nodes, and no message is there twice.
+  its channel, and one of kind `person` for each member who wrote or was mentioned. An export and the
+  connector write to the same nodes, and no message is there twice.
 - **When.** Slack limits how often an app may ask, and more so for apps that are not in its
   Marketplace: one page of 15 messages a minute. Until Knode is in the Marketplace, a busy workspace
-  takes a while and a long history takes many hours. Nothing is lost meanwhile: each conversation goes
-  on where it stopped.
+  takes a while and a long history takes many hours. Each conversation goes on where it stopped.
+- **Threads.** A thread is checked for new replies until a week after its last one; a later reply comes
+  in only if it is also sent to the channel.
 - **Secrets.** The sign-in stays in the system keychain. `knode sources sign-out slack` ends it with
   Slack and forgets it.
 
