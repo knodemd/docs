@@ -191,7 +191,9 @@ the other. Both can be what you want, but they change where conversations go (se
 [Spaces and folders](#spaces-and-folders)):
 
 - **The same folder in two spaces:** its conversations are captured into both, or only into the
-  spaces where capture is on for the folder and for the space.
+  spaces where capture is on for the folder and for the space. If each space writes the folder in its
+  own way, through a link or with other capitals, a conversation goes to one of them at most: keep
+  the folder in one space.
 - **A folder inside another:** conversations held in the inner folder go to its space only, not to
   the space of the folder around it. When capture is off for the inner folder or its space, they
   are not captured at all.
@@ -1335,8 +1337,10 @@ knode connect --list [--json]
 knode connect --detected [--space <space>] [--print]
 ```
 
-`--detected` connects every agent found on this machine that is not connected yet. If one cannot be
-connected, it says why and goes on with the rest. `--print` shows what it would do first.
+`--detected` connects every agent found on this machine that is not connected yet, and gives the
+default space to one that was connected before you had a space. An agent whose access you took away,
+or whose key you revoked, stays as you left it. If one cannot be connected, it says why and goes on
+with the rest. `--print` shows what it would do first.
 
 `--list` shows every agent Knode can be added to, whether it is on this machine, and the file it
 would change. With `--json` it prints them as JSON, for apps and scripts: for each agent, what to
@@ -1378,8 +1382,9 @@ and does nothing if Knode is already there. A file the agent could not read is l
 command to run later. [Agents and MCP](03-mcp.md#where-each-agent-is-configured) lists every file
 on macOS and Linux.
 
-Running it again keeps the agent's key and access. If the key is missing or was revoked, the agent
-gets a new one and its old keys stop working.
+Running it again keeps the agent's key and access: a space you set to `none` for it stays closed. If
+the key is missing or was revoked, the agent gets a new one and its old keys stop working. After
+`knode agents revoke`, connecting it again gives it the default space again.
 
 Your default space is never written into the agent's settings, even when `--space` names it: the
 agent follows your default space, and saves to the space of the project folder it works in when it
@@ -1422,7 +1427,7 @@ It reports what is wrong and what to run, and fails (or, with `--json`, says `"o
 
 The check never gives access. `knode connect <agent> --space <default space>` lets the agent follow
 the project folder it works in; with another space, `knode connect <agent> --space <space>` fixes it to a space, and gives it
-access there only if it has none anywhere yet. Otherwise you grant it with `knode agents grant`. Read-only access is reported as a note. Restart the agent, or start a new
+access there only if it has none anywhere yet and you did not set that space to `none` for it. Otherwise you grant it with `knode agents grant`. Read-only access is reported as a note. Restart the agent, or start a new
 session, after changing its settings.
 
 ```text

@@ -85,7 +85,8 @@ is kept, and used again on a Mac where it exists.
 **Projects and agents**, under the folders in Settings > Spaces, shows what each connected agent may
 do in every project folder: whether it can read and write the space, whether it saves there or is
 fixed to another space, which folders overlap, and whether the folder holds Knode's instructions.
-Each problem has a button that solves it, and it says what it will change before doing it.
+When one step solves a problem, there is a button for it. It says first what it will change,
+including any access it gives the agent, and does nothing until you confirm.
 
 How a captured conversation finds its space: a conversation an agent holds in a project folder
 goes to every space that lists the folder with capture on; one held anywhere else goes to your
@@ -214,7 +215,8 @@ Agents are managed through Knode Service. If it is not running, the screen offer
 
 The first time you open Knode, it opens **Get started** on **Let your agent do it**, which starts
 with **Connect your agents**. When you have no space yet, Get started offers to create the first
-one, and it lists the vaults found in Obsidian so you can add them to the import. If Get started is
+one; agents can be connected once it exists. If your only space is on a disk that is not connected,
+it says so and does not replace it. It also lists the vaults found in Obsidian so you can add them to the import. If Get started is
 not open when the `knode` command is installed on the first run (or found already installed), the
 app shows Connect your agents on its own. It is also in **Knode > Connect Your Agents…**, whenever
 no other sheet is open; the menu item never replaces a sheet you are using.
@@ -226,7 +228,8 @@ and saves to the space of the project folder it works in; one connected with ano
 to that space. Agents already connected show **Connected**. Once an
 agent is connected, the app says what to do next: open a new session of that agent, and it will set
 up your memory. If an agent could not be connected, for example because its own command is not
-installed, the app shows what `knode connect` said.
+installed, the app shows what `knode connect` said. If a connected agent does not reach the space,
+for example because it has no access, a button solves it after you confirm.
 
 The app runs `knode connect` with the `PATH` of your login shell and the variables that say where
 agents keep their settings (`CLAUDE_CONFIG_DIR`, `CODEX_HOME`, `COPILOT_HOME`, `CLINE_DIR`,
