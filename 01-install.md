@@ -107,6 +107,13 @@ To see every agent Knode can be added to, and which of them are on this machine:
 knode connect --list
 ```
 
+To connect all the ones on this machine in one step, and to see the notes you could bring in:
+
+```sh
+knode connect --detected
+knode onboard found
+```
+
 | Agent | Command |
 |---|---|
 | Claude Code | `knode connect claude-code` |

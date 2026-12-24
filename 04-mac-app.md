@@ -82,6 +82,12 @@ right-click menu of a space, or open Settings > Spaces. There you can:
 Each folder shows its kind and its path, and **Not on this Mac** when it does not exist here: it
 is kept, and used again on a Mac where it exists.
 
+**Projects and agents**, under the folders in Settings > Spaces, shows what each connected agent may
+do in every project folder: whether it can read and write the space, whether it saves there or is
+fixed to another space, which folders overlap, and whether the folder holds Knode's instructions.
+When one step solves a problem, there is a button for it. It says first what it will change,
+including any access it gives the agent, and does nothing until you confirm.
+
 How a captured conversation finds its space: a conversation an agent holds in a project folder
 goes to every space that lists the folder with capture on; one held anywhere else goes to your
 default space. Turn capture off for a project and nothing of it is kept, in any space. The same
@@ -208,10 +214,12 @@ Agents are managed through Knode Service. If it is not running, the screen offer
 ### Connect your agents
 
 The first time you open Knode, it opens **Get started** on **Let your agent do it**, which starts
-with **Connect your agents**. If Get started is not open when the `knode` command is installed on
-the first run (or found already installed), the app shows Connect your agents on its own. It is also
-in **Knode > Connect Your Agents…**, whenever no other sheet is open; the menu item never replaces a
-sheet you are using.
+with **Connect your agents**. When you have no space yet, Get started offers to create the first
+one; agents can be connected once it exists. If your only space is on a disk that is not connected,
+it says so and does not replace it. It also lists the vaults found in Obsidian so you can add them to the import. If Get started is
+not open when the `knode` command is installed on the first run (or found already installed), the
+app shows Connect your agents on its own. It is also in **Knode > Connect Your Agents…**, whenever
+no other sheet is open; the menu item never replaces a sheet you are using.
 
 It lists the agents on your Mac, and any agent already connected: Claude Code first, then Codex,
 then the others. Choose the space they get (your default space, unless you pick another), then
@@ -220,7 +228,8 @@ and saves to the space of the project folder it works in; one connected with ano
 to that space. Agents already connected show **Connected**. Once an
 agent is connected, the app says what to do next: open a new session of that agent, and it will set
 up your memory. If an agent could not be connected, for example because its own command is not
-installed, the app shows what `knode connect` said.
+installed, the app shows what `knode connect` said. If a connected agent does not reach the space,
+for example because it has no access, a button solves it after you confirm.
 
 The app runs `knode connect` with the `PATH` of your login shell and the variables that say where
 agents keep their settings (`CLAUDE_CONFIG_DIR`, `CODEX_HOME`, `COPILOT_HOME`, `CLINE_DIR`,
@@ -415,6 +424,9 @@ Knode cannot sign in with Google yet, use Apple Mail (add your Google account in
 app password: open **App passwords** in your Google account (2-Step Verification must be on),
 create one named Knode, and paste it with your Gmail address. Sources marked **Coming soon** are
 not available in this build yet. Change or disconnect anything later in Settings > Sources.
+
+When Claude Code keeps memory on this Mac, the sheet offers it too: **Import** brings a copy of
+those notes into the space, once.
 
 ### Connect a source
 
