@@ -834,6 +834,10 @@ undoes it in both: the notes come back with their links and folders, and are rem
 other space with what they brought, history included. If someone changed them after the move,
 `knode undo` stops; move the project back instead, which brings those changes too.
 
+If the space it leaves syncs, the project leaves it on your other devices too, and for the people in
+that space. There its notes are in Recently Deleted, where they can be restored. Nobody else is told
+which space the project went to, or where it came from. The move is undone on the device that made it.
+
 Only a person moves a project. Agents have no tool for it, whatever they may do in each space.
 
 ## kinds

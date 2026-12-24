@@ -310,6 +310,9 @@ the one you chose.
 If the server loses data or is put back from an old backup, your devices send it again what they
 have.
 
+If you set up a new iPhone from the backup of another, your spaces are on it but do not sync yet. Turn
+sync on again with your recovery phrase: what the backup had and what the server has are put together.
+
 ## When something is wrong
 
 `knode sync status` says it in words. The most common:
