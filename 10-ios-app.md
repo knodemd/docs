@@ -10,7 +10,13 @@ Read, search and write your spaces on an iPhone or iPad with iOS 26 or later, sa
 
 The first time, Knode explains what it does and asks for your name. It is optional, and it is written in the history of every note you change. You can change it later in Settings.
 
-You start with one space, **Personal**. The name of the space at the top is a menu: change space, make a new one, or open Settings.
+Then you choose where your notes start:
+
+- **Start a new space**: give it a name. It is on this device.
+- **Bring mine from my Mac**: for a space you already have on another device.
+- **Someone invited me**: for a link to a space of someone else.
+
+The name of the space at the top is a menu: change space, make a new one, or open Settings.
 
 ## Write
 
@@ -62,7 +68,7 @@ Where the device can't turn a recording into text, the note stays with its sound
 
 ## Undo and history
 
-Swipe a note to delete it, and tap **Undo** to take it back. **Recently Deleted** keeps the others. In a note, **More > History** shows every version, who wrote it and when, and brings any of them back.
+Swipe a note to delete it, and tap **Undo** to take it back. **Recently Deleted** keeps the others: tap one to read it, and **Bring Back** to have it again. To erase one for good, swipe it, or open it and tap **Erase for good**; Knode asks first, because nothing brings it back. In a note, **More > History** shows every version, who wrote it and when, and brings any of them back.
 
 ## With a keyboard on iPad
 

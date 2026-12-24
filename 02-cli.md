@@ -14,7 +14,8 @@ Every command works without the app.
 | `knode history [<node>]` | Shows the latest changes to the space, or to one node, and who made them (v0.2) |
 | `knode undo <change>` | Undoes a change (v0.2) |
 | `knode delete <node>` | Deletes a note with its links, after asking; `knode undo` brings it back (v0.4) |
-| `knode restore <node> <version>` | Puts a node back to an earlier version, or brings back a deleted one (v0.2) |
+| `knode deleted` | Lists the notes in Recently Deleted (v0.5) |
+| `knode restore <node> [<version>]` | Puts a node back to an earlier version (v0.2), or brings back a deleted one |
 | `knode links <node>` | Shows the links of a node, each as it reads from the node, such as *part of* or *needed by* (v0.3) |
 | `knode link <from> <to>` | Links two nodes, with a kind of link such as `part-of` (v0.3) |
 | `knode unlink <from> <to>` | Removes a link made by hand, such as a `part-of` link, to move a note or a project to another project (v0.6) |
@@ -925,15 +926,29 @@ made to and from it;
 From v0.6, undoing a `project.move` change undoes the move in both spaces at once (see
 [projects](#projects)); the other space must be one Knode knows.
 
+## deleted
+
+```sh
+knode deleted [-n <number>] [--json]
+```
+
+From v0.5. Lists the notes in Recently Deleted, the last one first: 50 at most, or as many as `-n`
+says. A deleted note stays there until you bring it back with `knode restore <node>`, or erase it for
+good in the [Mac app](04-mac-app.md#recently-deleted-v05) or on the iPhone.
+
+A note that someone erased for good on another device, and that you had changed on this one, is there
+for 30 days. The list says until when.
+
 ## restore
 
 ```sh
-knode restore <node> <version>
+knode restore <node> [<version>]
 ```
 
 From v0.2. Puts a note back to one of its versions from `knode history <node>`, as a new change.
-To bring back a deleted note, restore it to the version its delete kept: it comes back with the
-same id, so links to it work again.
+
+From v0.5, `knode restore <node>` without a version brings back a deleted note as it was, by its id or
+title. It has the same id, so links to it work again. Before v0.5, give the version its delete kept.
 
 ## markdown folder
 

@@ -177,6 +177,19 @@ attachments and links, and opens it, and the
 delete stays in the space's history, so `knode undo` or `knode restore` can bring it back later.
 While you type in a note, Command-Delete deletes text as usual.
 
+### Recently Deleted (v0.5)
+
+Choose **Space > Recently Deleted…**, or right-click a space and choose **Recently Deleted**, to see
+the notes you deleted in it. Read one there, bring it back, or erase it for good. A deleted note stays
+until you do one of the two.
+
+**Erase for good** asks first, and can't be undone: the text of the note, its earlier versions and its
+files go from this Mac at once. If the space syncs, the note moves to Recently Deleted on the other
+devices, yours and those of the people in the space, and stays there for 30 days.
+
+When someone erases a note that you had changed, Knode tells you and keeps your copy in Recently
+Deleted for 30 days, on this Mac only.
+
 ## Agents and permissions (v0.2)
 
 Each agent you connect has its own key and sees only the spaces you give it. Open
