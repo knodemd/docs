@@ -1,0 +1,81 @@
+# 10 - iPhone and iPad app
+
+> Not released yet: this page describes the app as it is in the code.
+
+Read, search and write your spaces on an iPhone or iPad with iOS 26 or later, save into them from any app, and record voice notes and meetings that become text on the device. The app is in English and Spanish, with one interface that follows light and dark and the size of text you set in iOS.
+
+> For now a space lives on the device it was made on, and in its backups. It does not reach your Mac or your other devices yet: that comes with sync. **Settings > Sync** says how each space stands.
+
+## Start
+
+The first time, Knode explains what it does and asks for your name. It is optional, and it is written in the history of every note you change. You can change it later in Settings.
+
+You start with one space, **Personal**. The name of the space at the top is a menu: change space, make a new one, or open Settings.
+
+## Write
+
+- Tap the pencil for a new note, or tap the text of a note to start writing there.
+- Notes are Markdown. The bar over the keyboard has headings, bold, lists, tasks, links and attachments. The marks of the lines you are not in turn quiet, and pictures show under the line that names them.
+- Type `[[` to link another note: Knode offers titles as you write.
+- Without a title, a note takes one from its first line, and it follows the line until you leave the note or write a title.
+- Notes save by themselves.
+
+### If a note can't be saved
+
+When the space can't take a change, for example because the device is full, Knode tells you, keeps your text on the device and tries again by itself, also after you close the app. A bar at the top shows how many notes are waiting, with **Try Again**.
+
+If something else wrote to the note while you were typing, such as the transcript of a recording, both are kept.
+
+## Find
+
+Search looks at titles and text in the whole space. Accents and capitals don't matter, and the last word can be half typed. Search is by words; search by meaning is not on iPhone and iPad yet.
+
+Recent groups notes by day. Projects and tags are in the sidebar: on an iPhone, go back from the list to reach it.
+
+## Save from any app
+
+Tap Share in any app and choose **Knode**. Pick the space and the project, and add a note if you like.
+
+| What you share | What it becomes |
+|---|---|
+| Text or a link | One note, with where it came from |
+| A photo | A photo of its own, with its date and place; the text in it is read on the device |
+| Audio or video | A recording of its own, turned into text on the device |
+| Any other file | An attachment in a note |
+
+Files over 100 MB are not kept, except video and audio, of which Knode keeps the sound. If some of the items can't be saved, the form says how many were, for example "3 of 4 saved", and offers only the others again.
+
+If Knode is not in the list, tap **More** at the end of the row of apps and turn it on.
+
+## Record
+
+Tap the microphone and choose a voice note or a meeting. The first time, Knode explains that you must ask everyone before recording them. Nothing is recorded until you start it, and a red bar shows for as long as it records, over every screen.
+
+- Recording goes on with the screen locked or another app in front.
+- A call pauses it. It goes on afterwards when iOS allows it; if not, a notification tells you it is paused.
+- The sound and the text stay on the device. The first time, Knode may need to download the language from Apple.
+- You can't play audio in a note while you record.
+- If a recording can't go into its space, its sound stays on the device. It is listed under **Record**, where you can share it, try again or delete it.
+- If the app ends in the middle, what was recorded is saved the next time you open it.
+
+Where the device can't turn a recording into text, the note stays with its sound.
+
+## Undo and history
+
+Swipe a note to delete it, and tap **Undo** to take it back. **Recently Deleted** keeps the others. In a note, **More > History** shows every version, who wrote it and when, and brings any of them back.
+
+## With a keyboard on iPad
+
+| Keys | |
+|---|---|
+| Command-N | New note |
+| Shift-Command-N | New space |
+| Shift-Command-R | Record |
+| Command-F | Search |
+| Command-E | Read or edit |
+| Command-1, 2, 3 | Recent, All Notes, Recently Deleted |
+| Command-, | Settings |
+
+## Privacy
+
+Knode for iPhone and iPad has no account and sends nothing anywhere. Pictures in a note that point to a web address are shown as links and never loaded. Agents, capture and Knode Service are not on iPhone and iPad.

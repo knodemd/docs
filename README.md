@@ -21,6 +21,7 @@ Read them at [knode.md/docs](https://knode.md/docs).
 | 7 | [Moving from Obsidian](07-migrate-from-obsidian.md): preview, pilot, validate and switch, reversibly |
 | 8 | [Organise your memory](08-organise-your-memory.md): one space per audience, projects inside |
 | 9 | [Remote access](09-remote-access.md): use Knode from claude.ai, your phone and ChatGPT |
+| 10 | [iPhone and iPad app](10-ios-app.md): read, search, write, save from any app and record |
 
 How the project works is in the [handbook](https://knode.md/handbook). Found something wrong or
 missing? [Open an issue](https://github.com/knodemd/docs/issues).
