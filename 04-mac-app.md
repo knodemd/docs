@@ -517,6 +517,36 @@ and a little later it stores the meeting and offers to record the rest as a new 
 If your microphone changes during a meeting, for example when you put in your AirPods, Knode goes
 on recording from the new one.
 
+### Go to the moment
+
+A meeting note has a player at the top. Click a time in the transcript to hear the recording from
+there. **Copy a link to this moment**, in the player, gives a link such as
+`[[Weekly review#00:12:30]]`: it opens the note and the audio at that point.
+
+### Pause and try again
+
+- **Pause Transcribing**, in the menu bar, stops the transcription under way. When you resume, that
+  recording starts from its beginning.
+- **Retry** runs a failed one again.
+- **Transcribe Again In** runs it again in the language you choose. It needs all the audio: if you kept
+  only the text of a track, put the track back first.
+
+### Names and terms
+
+In **Settings > Recordings**, write the names and terms Knode should know, one per line, up to 100.
+Knode uses them the next time it transcribes. They stay on this Mac.
+
+### More languages
+
+Apple's on-device transcription is used first. For a language it does not know, you can download a
+Whisper model in **Settings > Recordings**. Knode shows its size first (574 MB), checks the file
+after the download and only downloads it when you ask. It runs on your Mac. **Remove** deletes it.
+
+### Who speaks
+
+In an online meeting Knode tells **Me** and **Others** apart, because it records them on separate
+tracks. It does not tell several people on the other side apart.
+
 ### Voice memos
 
 Connect **Voice Memos** in Settings > Sources: every memo you record, on your iPhone or your Mac,
@@ -717,6 +747,22 @@ What happens:
 
 Sizes are computed on your Mac.
 
+### Choose what a space keeps
+
+**Settings > Spaces > Storage > Choose…** says what the space keeps of its photos, videos and audio.
+Choose one file, or everything a source has added so far. The choice covers the files there now: those
+the source adds later come with their originals.
+
+- **Original**: the file as it came.
+- **Smaller copy**: it takes less room and has less quality. Pictures that are animated, have several
+  pages or have transparent parts keep their original.
+- **Only the text**: for photos already read and recordings already transcribed.
+
+Knode asks before each change. The original can be put back for 30 days, and takes room until then.
+Knode counts those days while it runs, so a file can stay longer, never less. Moving a project to
+another space takes along what can still be put back. An import or an agent cannot free a file.
+**Free now** frees it at once and cannot be undone. Your files outside Knode are never touched.
+
 ## Knode Service and the menu bar
 
 When Knode Service is running, the app opens your spaces through it, like your agents do, so a note
@@ -764,3 +810,20 @@ The completion screen offers explicit Codex setup and optional instruction-file 
 Use **Review import / archive** in the imported space's sidebar menu to recoverably archive a
 trial and start again. See [the guided import tutorial](06-project-workflow.md#guided-import-in-the-mac-app)
 for supported content, recovery behavior and the limits of folder-based organization.
+
+### Several folders
+
+Add as many folders as you need: they all go into one new space. In the terminal, repeat `--source`:
+
+```sh
+knode onboard analyze --mode vault --source ~/Notes --source ~/code/site > plan.json
+knode onboard destinations --plan plan.json
+```
+
+`destinations` lists the spaces that already have each folder as a project folder. New conversations
+keep going there. Plans made before still work. A folder called `project` or `shared` is named
+`project 2` or `shared 2` in the plan; you can change the name in the review.
+
+After the import you can read the text Knode adds to `AGENTS.md` or `CLAUDE.md` before installing it.
+Installing it does not connect the agent or give it access. When you connect Codex, the app checks
+that it reaches the new space.
