@@ -104,6 +104,18 @@ The first time you record, Knode offers to download its transcription models, ab
 - A long meeting takes a while. Keep Knode open, or leave the device charging: it goes on where it was.
 - **Settings > Better transcripts** turns it on or off and deletes the models.
 
+### From an Apple Watch
+
+Knode on an Apple Watch with watchOS 26 or later records without taking out the iPhone. It comes with the iPhone app: if it is not on the watch, install it from the **Watch** app.
+
+Tap **Voice note** or **Conversation** to start. The first time, Knode reminds you to ask everyone. Recording goes on with your wrist down, and **Stop** saves it. If the space has projects, choose one before you start.
+
+- **It goes to your iPhone by itself**, and there it becomes text like any other recording. With the iPhone far away or off, it waits on the watch and goes when they meet again. The watch deletes it only once the iPhone has it.
+- **Where it goes**: choose the space on the iPhone in **Settings > Apple Watch**.
+- **Faster**: add Knode to your watch face to open it, or its control to Control Center to start a voice note at once. In Shortcuts it is **Record a voice note**.
+- A long recording takes some minutes to arrive over Bluetooth, and iOS decides when it is turned into text with Knode closed. Open Knode on the iPhone to have it sooner.
+- It records what the microphone of the watch hears. It cannot record phone calls.
+
 ## Undo and history
 
 Swipe a note to delete it, and tap **Undo** to take it back. **Recently Deleted** keeps the others: tap one to read it, and **Bring Back** to have it again. To erase one for good, swipe it, or open it and tap **Erase for good**; Knode asks first, because nothing brings it back. On your other devices, and on those of the people in the space, it moves to Recently Deleted for 30 days. In a space with other people, only its owners and admins can erase for good. In a note, **More > History** shows every version, who wrote it and when, and brings any of them back.
