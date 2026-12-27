@@ -379,9 +379,9 @@ about ignored hidden paths/symlinks, canvases not converted by Markdown import, 
 files and possible plugin-dependent queries/templates. Plugin detection is heuristic, not an
 exhaustive compatibility audit. Preview does not expose temporary node IDs as final IDs.
 
-Review all unused files, especially shared attachment folders: current attachment import covers
-files referenced by name next to a note and attachment mappings in Knode exports, not every
-Obsidian layout. Do not treat source-text preservation as plugin execution support.
+Review all unused files, especially shared attachment folders: attachment import covers files next
+to a note, files of any folder referenced by a name only one file has, and attachment mappings in
+Knode exports, not every Obsidian layout. Do not treat source-text preservation as plugin execution support.
 
 Keep the source stable during preview and import: this is not a filesystem snapshot. The
 rehearsal uses ordinary temporary disk proportional to the imported data; deletion is not secure
@@ -487,8 +487,10 @@ Everything `knode import` reads, with the kind `--from` takes:
   attached to the note that embeds it with `![[name]]` (or links to it with `[[name]]`) when it is
   in the same folder as the note, whether the note names it by name, by a relative path such as
   `../notes/p.png`, or by a path from the top of the vault, as Obsidian writes with "Absolute path
-  in vault"; files kept in another folder (such as `attachments/`) are left out, and the migration
-  report lists them as elsewhere in the folder. A kind of link the space does not
+  in vault". A name with no path, as Obsidian writes when it keeps every attachment in one folder
+  (such as `attachments/`), is found in any folder when only one file has that name. A file of
+  another folder named by its path, or one of several with the same name, is left out, and the
+  migration report lists it as elsewhere in the folder. A kind of link the space does not
   have yet is added to it, so no link is lost. See [Markdown in and out](#markdown-in-and-out).
 - **A Markdown file:** one note, titled with the `title` of its frontmatter, else its first heading,
   else its file name. Its frontmatter is kept as properties. The note is known by where the file
@@ -500,7 +502,8 @@ Everything `knode import` reads, with the kind `--from` takes:
 - **A data export:** Knode tells Claude, ChatGPT and Google Takeout (Gemini Apps) apart by what is
   inside. Each conversation becomes a node of kind `conversation`, with its title, model and dates;
   Claude projects become notes, and their conversations link to them as `part-of`. A newer export
-  of the same account updates the conversations instead of copying them.
+  of the same account updates the conversations instead of copying them. The text Claude keeps of
+  the files you attached to a conversation comes with it, up to 20,000 characters of each.
   A Google Takeout works in the language of your account. Google writes a few words before each
   prompt, such as "Prompted"; Knode takes them out when it knows them, and otherwise leaves them in
   the prompt, so that nothing you wrote is lost.

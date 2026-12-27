@@ -31,7 +31,7 @@ This runs the real importer into a temporary space, prints what it would do and 
 Look at what it says before going on:
 
 - notes whose `[[links]]` find no note, and titles several notes share;
-- files that are skipped or not attached, such as images in a shared `attachments/` folder;
+- files that are skipped or not attached, such as images of another folder named by their path;
 - warnings about canvases, plugin queries (Dataview, Tasks, Templater) and hidden paths.
 
 Fix in the vault what you want fixed (or accept it), and preview again.
@@ -99,11 +99,13 @@ was never imported. What to expect after a clean import:
 - every note with **only frontmatter changes**, the key being `id` (Knode adds the note's id as the
   first line of the frontmatter). The text after the frontmatter is the same;
 - images and other files next to the note that embeds them **identical**;
-- files in shared attachment folders, canvases and files no note uses **missing**: they were not
-  imported (the report says why);
+- images of a shared attachment folder that a note embeds by name **moved**: Knode writes them next
+  to the note;
+- images of another folder named by their path, canvases and files no note uses **missing**: they
+  were not imported (the report says why);
 - `.obsidian/`, `.trash/` and other hidden paths **not imported**: listed, never counted as lost.
 
-Anything **changed** or **moved** that you did not do in Knode deserves a look. `--json` gives the
+Anything **changed**, or any other file **moved**, that you did not do in Knode deserves a look. `--json` gives the
 whole comparison for scripts or an agent to check.
 
 ## 5. Choose the source of truth
