@@ -803,7 +803,7 @@ From v0.6. `knode projects` lists the projects of the space, each under the proj
 with how many notes it has and its id. From v0.5 it also says how many notes are in no project.
 
 `knode projects unfiled` lists those notes, the ones changed last first. Conversations, mail, chats,
-events, photos, people, transcripts and canvases are not counted. Put one in its project with `knode link
+events, photos, voice memos, people, transcripts and canvases are not counted. Put one in its project with `knode link
 <note> <project> --kind part-of`.
 
 `knode projects move` moves a project to another space, such as the team space it is shared in

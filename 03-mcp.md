@@ -290,12 +290,13 @@ From v0.5, what an agent saves goes in a project without anyone tidying up later
 - The agent passes `project` to `write_node`: a title or an id. A project that does not exist saves
   nothing and answers with the ones there are, so a typing mistake never makes a second project.
 - Without it, a new note goes in the project of the
-  [folder](02-cli.md#folders) the agent works in. A git worktree kept somewhere else counts as the
-  checkout it belongs to.
+  [folder](02-cli.md#folders) the agent works in. A git worktree counts as the checkout it
+  belongs to, wherever it is kept, unless you added the worktree as a project folder of its own.
 - When neither says a project, the note is saved and the agent is told that it is in none, with the
   projects of the space, so it can put it in one.
 - `project: "none"` is for what is about you or about everything, such as how you like to work.
-- On a note that exists, `project` moves it to that project, out of the one it was in.
+- With the id of a note, `project` moves it to that project, out of the one it was in. By title,
+  `Status` of one project and `Status` of another are two notes, and each stays its own.
 
 Writing "part of [[Website]]" in the text only mentions the project: it does not put the note there.
 
