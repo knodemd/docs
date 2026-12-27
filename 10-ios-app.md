@@ -26,7 +26,9 @@ The name of the space at the top is a menu: change space, make a new one, or ope
 - Notes are Markdown. The bar over the keyboard has headings, bold, lists, tasks, links and attachments. The marks of the lines you are not in turn quiet, and pictures show under the line that names them.
 - Type `[[` to link another note: Knode offers titles as you write.
 - Without a title, a note takes one from its first line, and it follows the line until you leave the note or write a title.
-- Notes save by themselves.
+- Notes save by themselves, also while you type without a pause.
+- A short line stays a line when you read the note; text wrapped by hand flows again. Lists inside lists keep their level.
+- Tapping a link to a note that does not exist starts it. It is kept once you write something in it.
 
 ### If a note can't be saved
 
