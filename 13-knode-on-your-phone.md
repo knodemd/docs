@@ -74,7 +74,14 @@ use another name, change it in Tailscale before this step.
 
 Do this on the computer. The phone gets it by itself.
 
-1. On [claude.ai](https://claude.ai), open **Settings > Connectors**, choose **Add custom connector** and paste
+You only need this for Claude on the web and on your phone. Claude Code, Codex, Cursor and the others on
+your Mac connect with one click in Knode, in **Connect Your Agents…**, without an address.
+
+**Use your personal account.** In an account of a company or a team, **Add custom connector** is grey: only its
+owner can add one. Click your name on claude.ai to change account. A free account can have one custom
+connector.
+
+1. On [claude.ai](https://claude.ai), open the connectors page, choose **Add > Add custom connector** and paste
    the address.
 2. Choose **Connect**. A page shows a code such as `K7F-3QX`.
 3. Type it in Knode, in **Settings > Remote access**.
@@ -108,6 +115,7 @@ adapter when the display is off**. A laptop with the lid closed sleeps all the s
 | The space is not on the iPhone | Check that both use the same Apple Account, and that you turned on that space on the Mac. Open Knode on both |
 | Knode asks for 24 words | It is your recovery phrase. On the Mac, **Settings > Sync** shows it |
 | "Tailscale cannot be used now" | Open Tailscale and check that it is on, and with your own account |
+| **Add custom connector** is grey | You are in an account of a company or a team. Change to your own |
 | Claude cannot reach Knode | Is the Mac awake? A new address can also take a few minutes to work |
 | The code is not valid | It lasts ten minutes. Start again from Claude or ChatGPT |
 | It connects, and finds nothing | In **Settings > Agents and access**, check which spaces it may read |
