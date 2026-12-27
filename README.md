@@ -24,6 +24,7 @@ Read them at [knode.md/docs](https://knode.md/docs).
 | 10 | [iPhone and iPad app](10-ios-app.md): read, search, write, save from any app and record |
 | 11 | [Sync and teams](11-sync-and-teams.md): the same spaces on all your devices, and spaces shared with other people |
 | 12 | [Your own server](12-your-own-server.md): run Knode Cloud, back it up and restore it |
+| 13 | [Knode on your phone](13-knode-on-your-phone.md): your notes on your iPhone, and Claude or ChatGPT reading them, step by step |
 
 How the project works is in the [handbook](https://knode.md/handbook). Found something wrong or
 missing? [Open an issue](https://github.com/knodemd/docs/issues).

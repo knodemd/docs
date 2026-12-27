@@ -4,6 +4,9 @@ Agents that run on your computer, such as Claude Code, use Knode directly. Agent
 such as claude.ai, Claude on your phone and ChatGPT, need an address on the internet. Remote access
 gives your Knode one. It is off until you turn it on, and it is free.
 
+For the whole way from nothing, one step at a time, see
+[Knode on your phone](13-knode-on-your-phone.md).
+
 ## What becomes reachable
 
 - One address, such as `https://your-mac.your-tailnet.ts.net/mcp`. Anyone can open it, and it shows
@@ -31,7 +34,8 @@ it again, run `knode service stop`, which also removes the public port, or
 ## Turn it on
 
 1. Install [Tailscale](https://tailscale.com/download) 1.98.9 or later, open it and sign in. It is
-   free for personal use.
+   free for personal use. Use your own account, not the network of your work, and not one run with
+   Headscale, which has no Funnel.
 2. In the Mac app, open **Settings > Remote access** and choose **Set up**. Or run
    `knode remote setup`.
 3. Read what becomes reachable and choose **Turn on**.
