@@ -85,6 +85,10 @@ of it: it will set up your memory. Agents already connected show **Connected**. 
 not open when the command is installed on the first run, the app shows Connect your agents on its
 own. It is also in **Knode > Connect Your Agents…**, whenever no other sheet is open.
 
+After that, once you have a space, **Connect your things** opens, once: your mail, your chats and
+your meetings. For meetings you can record with Knode or, if you already use Granola, keep using it
+and connect it: see [Knode or Granola](04-mac-app.md#knode-or-granola).
+
 When released, the Mac app is downloaded as `Knode-<version>.dmg`: open it and drag Knode to
 Applications: drag the Knode app inside the image, not the `.dmg` file. If you open Knode from the
 disk image, Downloads or any other folder, it offers to move itself to Applications and opens from
