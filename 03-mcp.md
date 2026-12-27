@@ -82,10 +82,10 @@ Agents never open a space by themselves: if Knode Service cannot start, the tool
 | `search` | Finds nodes by words and meaning together, best match first, with a snippet of each. A `mode` picks words or meaning only (v0.3) |
 | `read_node` | Reads a node in full, by id or title: its Markdown, kind, tags, links and backlinks (each as it reads from the node, from v0.3), attached files (v0.3) and the version of the text it read (v0.3) |
 | `read_excerpt` | Reads a bounded body range by node id, with a snapshot for safe continuation; omits full-note links and metadata |
-| `write_node` | Creates a node, or edits one by id or title; can append to the end of the text. From v0.3, a rewrite is merged with what others changed since the agent read the node |
+| `write_node` | Creates a node, or edits one by id or title; can append to the end of the text. From v0.3, a rewrite is merged with what others changed since the agent read the node. From v0.5, `project` says which project it is part of (see [Every note in its project](#every-note-in-its-project)) |
 | `link_nodes` | Links two nodes, by id or title, with a kind of link: `related`, `part-of`, `derived-from`, and from v0.3 `answers`, `contradicts` or a kind of the space's own |
 | `unlink_nodes` | Removes a link made by hand, such as a `part-of` link; with `link_nodes`, moves a note or a project to another project (v0.6) |
-| `projects` | Lists the projects as a tree, with how many notes each has; given one by name or id, lists its notes, most recently changed first, and the projects inside it |
+| `projects` | Lists the projects as a tree, with how many notes each has; given one by name or id, lists its notes, most recently changed first, and the projects inside it. From v0.5, says how many notes are in no project, and lists them with `project: "none"` |
 | `recent` | Lists the nodes that changed most recently |
 | `history` | Lists the latest changes to a node or to the whole space, with who made them (v0.2) |
 | `undo` | Undoes a change the same agent made (v0.2) |
@@ -287,6 +287,27 @@ An agent reads wide and writes narrow:
   would make a note part of itself, directly or through others.
 
 Give an agent access to another space with `knode agents grant <agent> <space> read` (or `write`).
+
+### Every note in its project
+
+From v0.5, what an agent saves goes in a project without anyone tidying up later:
+
+- The agent passes `project` to `write_node`: a title or an id. A project that does not exist saves
+  nothing and answers with the ones there are, so a typing mistake never makes a second project.
+- Without it, a new note goes in the project of the
+  [folder](02-cli.md#folders) the agent works in. A git worktree counts as the checkout it
+  belongs to, wherever it is kept, unless you added the worktree as a project folder of its own.
+- When neither says a project, the note is saved and the agent is told that it is in none, with the
+  projects of the space, so it can put it in one.
+- `project: "none"` is for what is about you or about everything, such as how you like to work.
+- With the id of a note, `project` moves it to that project, out of the one it was in. By title,
+  `Status` of one project and `Status` of another are two notes, and each stays its own.
+
+Writing "part of [[Website]]" in the text only mentions the project: it does not put the note there.
+
+To tidy what you have, ask your agent to "put the notes without a project where they belong", or run
+`knode projects unfiled`. Agents that work outside your computer, such as Claude on your phone, have no
+folder, so they choose the project by its name.
 
 ### Notes of other spaces
 

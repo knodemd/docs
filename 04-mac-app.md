@@ -435,7 +435,9 @@ nothing from it, rather than something wrong, until Knode is updated; what came 
 
 Knode brings in what is new from your apps, on your Mac. Open **Connect your things** from the
 welcome screen, the **Sources** button in the sidebar, or **Knode > Connect Your Things…**. Choose
-the space at the top, then click a tile. Mail, Messages and WhatsApp need Full Disk Access: Knode
+the space at the top, then click a tile. From v0.5 it says which agents read that space, since they
+will read your mail and chats there too: **Use a private space** goes to one that no agent reads, and
+makes it when you have none. Mail, Messages and WhatsApp need Full Disk Access: Knode
 opens System Settings for you; turn on Knode and the sheet goes on by itself. For Gmail, when your
 Knode cannot sign in with Google yet, use Apple Mail (add your Google account in Mail first) or an
 app password: open **App passwords** in your Google account (2-Step Verification must be on),

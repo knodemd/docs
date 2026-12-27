@@ -798,11 +798,16 @@ knode link "Website" "Studio" --kind part-of
 
 ```sh
 knode projects [list] [--json]
+knode projects unfiled [--limit <n>] [--json]
 knode projects move <project> --to <space> [--dry-run] [--json]
 ```
 
 From v0.6. `knode projects` lists the projects of the space, each under the project it is part of,
-with how many notes it has and its id.
+with how many notes it has and its id. From v0.5 it also says how many notes are in no project.
+
+`knode projects unfiled` lists those notes, the ones changed last first. Conversations, mail, chats,
+events, photos, voice memos, people, transcripts and canvases are not counted. Put one in its project with `knode link
+<note> <project> --kind part-of`.
 
 `knode projects move` moves a project to another space, such as the team space it is shared in
 from now on: the project, every project inside it at any depth and every note that is part of any
