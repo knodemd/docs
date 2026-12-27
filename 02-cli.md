@@ -1563,6 +1563,22 @@ machine's credential store. Agents start it themselves once you run `knode conne
 credential store, the key itself can be in `KNODE_AGENT_KEY`. Never pass a key on the command line.
 See [Agents and MCP](03-mcp.md).
 
+## setup
+
+```sh
+knode setup
+knode setup --json
+knode setup guide connectors
+```
+
+Lists everything there is to set up: your space, Knode running from login, your agents, your projects, search
+by meaning, connectors, a space no agent reads, your devices, and agents elsewhere. For each one it says how it
+stands (`done`, `missing`, `look` when something stopped, or `optional`), what comes next, and whether an agent can
+do it or only you. It changes nothing. (v0.5)
+
+`knode setup guide <topic>` prints the guide an agent follows: `start`, `connectors`, `devices`, `remote` or
+`tidy`. Agents get the same with the `setup_guide` tool.
+
 ## service
 
 ```sh
