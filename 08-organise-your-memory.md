@@ -24,6 +24,9 @@ knode folders add ~/code/site --kind project
 knode folders add ~/code/app --kind project
 ```
 
+Add the folder of every project you work in. It is what lets your agents save each note
+[in its project](03-mcp.md#every-note-in-its-project) without being told.
+
 Your agents then see your preferences, the people you work with and every decision, whichever
 project they are in. Search, the project list and the graph keep a large space easy to move
 around: 50 projects in one space are fine.
@@ -37,7 +40,7 @@ Only when someone, or some agent, must not see the rest:
 | Reason | Example | What to do |
 |---|---|---|
 | You share it with other people | A company or a side project with partners | A team space (v0.6), one per group of people |
-| No agent should read it | Finances, health | A private space where every agent has `none` |
+| No agent should read it | Finances, health, your mail and messages | A private space where every agent has `none` |
 | An agent must see only part | A client's agent, an agent on a machine you do not trust | A space with only what that agent may read |
 
 Not reasons to split: a project is big, you have many projects, or you want things tidy. Projects
