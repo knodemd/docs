@@ -1310,6 +1310,26 @@ knode sources exclude slack C0123456789 --name "random"
 > A build of Knode without its Slack app says so when you sign in. Use an export of the workspace with
 > it.
 
+### Granola
+
+**`granola`** brings in the meetings recorded with Granola, with their summary and transcript, as the
+same nodes as a meeting Knode records. It needs an API key, which Granola gives on its Business and
+Enterprise plans under **Connect > Personal API keys**.
+
+```sh
+knode sources sign-in granola
+knode sources connect granola --history everything
+knode sources containers granola
+knode sources exclude granola fol_4y6LduVdwSKC27 --name "Private"
+knode sources exclude granola none --name "Not in a folder"
+```
+
+`sign-in` asks for the key and checks it; it stays in the system keychain, and `knode sources sign-out
+granola` forgets it. A meeting in a folder with the name of a project of the space goes into that
+project. Excluding a folder leaves out the folders inside it too, and `none` stands for the meetings in
+no folder. Knode asks for new meetings every five minutes. See
+[Meetings from Granola](04-mac-app.md#meetings-from-granola).
+
 ### Gmail and other mail accounts
 
 Two connectors bring new mail into your space as it arrives, as the same nodes as

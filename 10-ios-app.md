@@ -93,6 +93,7 @@ Tap the microphone and choose a voice note or a meeting. The first time, Knode e
 - A call pauses it. It goes on afterwards when iOS allows it; if not, a notification tells you it is paused.
 - The sound and the text stay on the device. The first time, Knode may need to download the language from Apple.
 - You can't play audio in a note while you record.
+- If you record with Granola on your phone, you can keep doing it: [connect Granola on your Mac](04-mac-app.md#meetings-from-granola), and with [sync](11-sync-and-teams.md) its meetings are on your iPhone too.
 - If a recording can't go into its space, its sound stays on the device. It is listed under **Record**, where you can share it, try again or delete it.
 - If the app ends in the middle, what was recorded is saved the next time you open it.
 

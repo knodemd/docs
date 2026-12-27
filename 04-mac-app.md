@@ -444,6 +444,9 @@ app password: open **App passwords** in your Google account (2-Step Verification
 create one named Knode, and paste it with your Gmail address. Sources marked **Coming soon** are
 not available in this build yet. Change or disconnect anything later in Settings > Sources.
 
+**Your meetings**, above the tiles, has the two ways to have your meetings in Knode: **Record with
+Knode**, or **Keep using Granola** and connect it. See [Knode or Granola](#knode-or-granola).
+
 When Claude Code keeps memory on this Mac, the sheet offers it too: **Import** brings a copy of
 those notes into the space, once.
 
@@ -465,6 +468,7 @@ those notes into the space, once.
    - **Mail (IMAP)**: your address, the IMAP server (not needed for Gmail, iCloud, Outlook, Yahoo
      or Fastmail) and an app password made in your account's security settings, not your usual
      password.
+   - **Granola**: an API key made in Granola. The sheet has a button that opens the page.
 3. **History**: **From today**, the default, brings in what is new from the start of today on;
    **Everything** brings in everything the source has, then what is new. It is chosen once: to
    change it, disconnect and connect again. For **Telegram**, **Largest file to download** sets
@@ -498,10 +502,32 @@ those notes into the space, once.
 Connectors run in Knode Service: when it is not running, the screen offers to start it.
 `sources = false` or `capture = false` in `config.toml` stops every connector, and the screen
 shows them as **Stopped**. The same list and actions are in the terminal as `knode sources`.
+
 ## Meetings and voice memos (v0.4)
 
 Knode can record a meeting, write down everything that was said and turn it into minutes, all on
-your Mac. Nothing is sent anywhere.
+your Mac. Nothing is sent anywhere. If you already record with Granola, you can keep using it and
+have its meetings in Knode too.
+
+### Knode or Granola
+
+You need only one of the two, and you can change later or use both. Either way a meeting becomes the
+same kind of note, in its project, and the agents you let into the space can read it.
+
+| | Record with Knode | Keep using Granola |
+|---|---|---|
+| Best when | You do not use Granola, or want everything to stay on your devices | You already record with Granola and like it |
+| You need | Nothing else | A Granola Business or Enterprise plan |
+| Records | Calls and conversations in person on the Mac; conversations in person on the iPhone | Whatever you record with Granola, on any device |
+| Written down | On your device | On Granola's servers |
+| Audio | Kept in the note, with a player | Not given by Granola: summary and transcript only |
+| Start | **Record** in the window or the menu bar | **Connect Granola** in Connect your things |
+
+Without a Business or Enterprise plan, Granola gives other apps no key to read your meetings, so
+record with Knode. If you use both, record each meeting with one of them: recorded with
+both, it comes in twice.
+
+See [Record a meeting](#record-a-meeting) and [Meetings from Granola](#meetings-from-granola).
 
 ### Record a meeting
 
@@ -599,6 +625,32 @@ comes into the space as a note of kind `voice-memo` with its audio, once iCloud 
 this Mac, and is transcribed and summarised the same way. Choose whether to bring in only new memos
 or the ones you already have, and leave out folders you do not want. Voice Memos needs Full Disk
 Access for Knode; a memo still in iCloud is waited for.
+
+### Meetings from Granola
+
+If you record with [Granola](https://www.granola.ai), connect it in **Connect your things** or in
+Settings > Sources, and its meetings come into the space like the ones Knode records: a note of kind `meeting` with the
+summary and who was there, and its transcript in a note of its own. What you
+record with Granola on an iPhone or an Apple Watch comes in too.
+
+1. Click **Connect Granola** (**Connect** in Settings), then **Open API keys**. Granola needs a Business or Enterprise plan for this.
+2. Create a key with access to your personal notes, and paste it in Knode. It is kept in your
+   Keychain.
+3. Choose whether to bring in only new meetings or all of them, and leave out the folders you do
+   not want. **Not in a folder** leaves out the rest.
+
+**Projects.** Meetings in a Granola folder with the name of one of your projects go into that
+project, also when you put them in the folder up to a day after the meeting. If a meeting is in
+folders of two projects, or in none, you choose its project in Knode.
+
+- New meetings come in within about five minutes of Granola finishing the summary.
+- When a meeting changes in Granola, only that part changes here. What you write outside the
+  summary stays, and a meeting you delete here does not come back.
+- Your private notes in Granola are left out, since a space can be shared.
+- Granola gives no audio, so there is no player and the transcript cannot be done again. When it
+  gives no times, as with some recordings of a phone or a watch, the transcript shows none.
+- Granola makes the transcript and the summary on its servers. Knode only reads them, and never
+  changes anything in Granola.
 
 ## Calendar (v0.4)
 
