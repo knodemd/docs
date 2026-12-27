@@ -96,6 +96,14 @@ Tap the microphone and choose a voice note or a meeting. The first time, Knode e
 
 Where the device can't turn a recording into text, the note stays with its sound.
 
+### Better transcripts
+
+The first time you record, Knode offers to download its transcription models, about 600 MB, once, from huggingface.co. They write what is said with far fewer mistakes, know about 100 languages and tell the voices of a meeting apart, as **Speaker 1**, **Speaker 2** and so on. They run on the device: what is said never leaves it. Without them, Apple's speech recognition writes your recordings.
+
+- The download goes on with the app closed, over Wi-Fi unless you turn on **Use mobile data too**. What you record meanwhile is written down when it is ready.
+- A long meeting takes a while. Keep Knode open, or leave the device charging: it goes on where it was.
+- **Settings > Better transcripts** turns it on or off and deletes the models.
+
 ## Undo and history
 
 Swipe a note to delete it, and tap **Undo** to take it back. **Recently Deleted** keeps the others: tap one to read it, and **Bring Back** to have it again. To erase one for good, swipe it, or open it and tap **Erase for good**; Knode asks first, because nothing brings it back. On your other devices, and on those of the people in the space, it moves to Recently Deleted for 30 days. In a space with other people, only its owners and admins can erase for good. In a note, **More > History** shows every version, who wrote it and when, and brings any of them back.

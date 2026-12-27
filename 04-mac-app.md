@@ -525,7 +525,7 @@ allow both in System Settings > Privacy & Security if you said no.
 When the recording stops, a note of kind `meeting` appears in the project, with the audio attached:
 
 - **The transcript**, a note of its own linked to the meeting: everything that was said, with the
-  time of each part, and who said it in a call (**Me** and **Others**). It is always kept, so your
+  time of each part, and who said it (see [Who speaks](#who-speaks)). It is always kept, so your
   agents can read the whole meeting and nothing is lost.
 - **The minutes**, written into the meeting note: a summary, the key points, every decision, the
   action items with who owns them, and the open questions. They are written by Apple's on-device
@@ -539,12 +539,9 @@ and project of a recording, and its recordings get only the transcript. Transcri
 the minutes go on in the background while the app is open; if you quit in the middle, they go on
 the next time you open it. If a step fails, **Retry** appears in the menu bar menu.
 
-The transcript is in the language spoken. When your Mac has several languages in **System Settings >
-General > Language & Region**, Knode listens to a short part of the recording in each and keeps the
-one being spoken, so a Mac in English transcribes a meeting in Spanish in Spanish. Only the
-languages in that list are tried: add the ones you speak in meetings. If a transcript came out in
-the wrong language, open the meeting and choose **Record > Transcribe Again**: Knode listens for the
-language again, replaces the transcript and writes the minutes again.
+The transcript is in the language spoken: Knode listens to several parts of the recording, on both
+sides of the call, to know which one it is. If a transcript came out in the wrong language, open the
+meeting and choose **Record > Transcribe Again In**, which also writes the minutes again.
 
 A recording is never thrown away. If it cannot be stored in its space (Knode Service is stopped,
 or the disk is full), it waits under **Unsaved recording** in the menu bar menu and Knode tries
@@ -563,8 +560,8 @@ there. **Copy a link to this moment**, in the player, gives a link such as
 
 ### Pause and try again
 
-- **Pause Transcribing**, in the menu bar, stops the transcription under way. When you resume, that
-  recording starts from its beginning.
+- **Pause Transcribing**, in the menu bar, stops the transcription under way. When you resume, it goes
+  on where it was.
 - **Retry** runs a failed one again.
 - **Transcribe Again In** runs it again in the language you choose. It needs all the audio: if you kept
   only the text of a track, put the track back first.
@@ -574,16 +571,24 @@ there. **Copy a link to this moment**, in the player, gives a link such as
 In **Settings > Recordings**, write the names and terms Knode should know, one per line, up to 100.
 Knode uses them the next time it transcribes. They stay on this Mac.
 
-### More languages
+### Better transcripts
 
-Apple's on-device transcription is used first. For a language it does not know, you can download a
-Whisper model in **Settings > Recordings**. Knode shows its size first (574 MB), checks the file
-after the download and only downloads it when you ask. It runs on your Mac. **Remove** deletes it.
+The first time you record, Knode offers to download its transcription models, about 600 MB, once,
+from huggingface.co. They write what is said with far fewer mistakes, know about 100 languages and
+tell the voices apart. **Settings > Recordings** shows them, and **Remove** deletes them. What was
+recorded while they download is transcribed when they are ready.
+
+The models run on your Mac: the audio never leaves it. Without them, Knode uses Apple's on-device
+speech recognition, which knows fewer languages and does not tell voices apart.
+
+To write an old recording again with the models, open it and choose **Record > Transcribe Again**.
 
 ### Who speaks
 
-In an online meeting Knode tells **Me** and **Others** apart, because it records them on separate
-tracks. It does not tell several people on the other side apart.
+In an online meeting Knode records you and the others on separate tracks, so what you say is always
+under **Me**, also when you use the speakers of your Mac. With the transcription models, the voices
+on the other side are told apart too, as **Speaker 1**, **Speaker 2** and so on, in the order they
+talk. Someone who says very little, or two voices that sound alike, may end up under the same name.
 
 ### Voice memos
 
