@@ -274,8 +274,9 @@ An agent reads wide and writes narrow:
 - **It saves to one space.** `write_node` and `link_nodes` save to the space of the project folder
   the agent works in: Claude Code and Codex start `knode mcp` in the session's folder, and the
   nearest project folder that holds it wins, as for [capture](02-cli.md#capture), among the spaces
-  the agent may write to. When no such folder holds it, the default space, or, when the agent may
-  not write to the default space, the only one it may write to. A space given with
+  the agent may write to. When no such folder holds it, the default space. If the agent
+  may not write to that one, it saves nothing elsewhere by itself: it says so, with the spaces it may
+  write to and how to choose one. A space given with
   `--space <path>` or `KNODE_SPACE` wins over the folder; `knode connect` and the Mac app write
   `--space` only for a space other than your default. Their results name the space written to,
   and the agent is told at the start which spaces it reads and where it saves.
