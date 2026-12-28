@@ -274,7 +274,7 @@ Agents are managed through Knode Service. If it is not running, the screen offer
 
 ### Connect your AIs
 
-The first time you open Knode, it opens **Get started** on **Let your agent do it**, which starts
+The first time you open Knode, it opens **Get started** on **Let your AI do it**, which starts
 with **Connect your AIs**. When you have no space yet, Get started offers to create the first
 one; agents can be connected once it exists. If your only space is on a disk that is not connected,
 it says so and does not replace it. It also lists the vaults found in Obsidian so you can add them to the import. If Get started is
@@ -284,7 +284,7 @@ no other sheet is open; the menu item never replaces a sheet you are using.
 
 It lists the agents on your Mac, and any agent already connected: Claude Code first, then Codex,
 then the others. Choose the space they get (your default space, unless you pick another), then
-**Connect** one, or **Connect all detected**. An agent connected with your default space follows it
+**Connect** one, or **Connect all**. An agent connected with your default space follows it
 and saves to the space of the project folder it works in; one connected with another space is fixed
 to that space. Agents already connected show **Connected**. Once an
 agent is connected, the app says what to do next: open a new session of that agent, and it will set
@@ -461,7 +461,8 @@ and bring in what is new as it happens, such as the chats of a messaging app or 
 **Importers** run once, on an export you give them, with `knode import`. Every connector is off
 until you connect it to a space, and each space has its own.
 
-Open **Knode > Settings… > Sources** and choose a space at the top. Each connector shows:
+Open **Knode > Settings… > Sources** and choose a space at the top. The connected ones come first, and
+the rest wait below as tiles. Each connected one shows:
 
 - what it reads, and what it needs: **Full Disk Access** for the ones that read another app's data
   on this Mac, **Sign-in** for the ones that reach an account;
@@ -987,9 +988,11 @@ See the [roadmap](https://knode.md/plan) for the rest.
 
 ## Guided project and vault import
 
-Use **Get started** or **Import projects** to analyze an existing vault/project or start empty,
-review and edit groupings, and create a separate Knode copy. The source is not moved or replaced.
-The completion screen offers explicit Codex setup and optional instruction-file installation.
+Use **Get started** or **Bring in projects and notes** in the sidebar and choose **Do it yourself**: say
+what you have (notes, projects or nothing yet), drop or choose the folders, check what comes in and
+choose **Create my memory**. The source is not moved or replaced, and the new space saves no chats until
+you turn that on. The last step connects Codex, adds Knode's instructions to a folder if you want, and
+gives you a first question to try.
 Use **Review import / archive** in the imported space's sidebar menu to recoverably archive a
 trial and start again. See [the guided import tutorial](06-project-workflow.md#guided-import-in-the-mac-app)
 for supported content, recovery behavior and the limits of folder-based organization.
