@@ -78,12 +78,12 @@ installed, for example with Homebrew, the app uses that one, says so and install
 from somewhere else, the app says which copy and offers to point it to itself, since your agents
 would otherwise keep running the other copy's version; it asks once for each other copy.
 
-The first time you open Knode, it also opens **Get started**, on **Let your agent do it**, which
-starts with **Connect your agents**: the agents it found on your Mac, Claude Code first, with a
-**Connect** button each and **Connect all detected**. Once an agent is connected, open a new session
+The first time you open Knode, it also opens **Get started**, on **Let your AI do it**, which
+starts with **Connect your AIs**: the agents it found on your Mac, Claude Code first, with a
+**Connect** button each and **Connect all**. Once an agent is connected, open a new session
 of it: it will set up your memory. Agents already connected show **Connected**. If Get started is
-not open when the command is installed on the first run, the app shows Connect your agents on its
-own. It is also in **Knode > Connect Your Agents…**, whenever no other sheet is open.
+not open when the command is installed on the first run, the app shows Connect your AIs on its
+own. It is also in **Knode > Connect Your AIs…**, whenever no other sheet is open.
 
 After that, once you have a space, **Connect your things** opens, once: your mail, your chats and
 your meetings. For meetings you can record with Knode or, if you already use Granola, keep using it
@@ -99,7 +99,7 @@ released, the app and the disk image are signed with Developer ID and notarised 
 release lists a checksum for every download. The download is available once the first release is
 published.
 
-## Connect your agents
+## Connect your AIs
 
 ```sh
 knode connect claude-code

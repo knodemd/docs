@@ -16,6 +16,49 @@ The Mac app shows your spaces and lets you read, write and organise them.
 - Try the example space to see how it works. Its notes stay in memory and are never saved.
 - See what your agents write as they write it, through Knode Service.
 
+## Search everything (v0.5)
+
+Press **Command-K** anywhere in the main window. One field finds:
+
+- **notes** in every open space, by their words and by their meaning, those of the space you are in
+  first;
+- **projects** of the space you are in, and your other **spaces**;
+- **commands**, such as *New note*, *Record a meeting* or *Who can read Personal*, with their keys
+  beside them;
+- **settings**, by their name or by another word for them: *dark* finds **Light or dark**.
+
+Up and Down move, Return opens and Escape closes. Before you type it shows the notes you changed
+last. Start with `>` to see only commands.
+
+## Home of a space (v0.5)
+
+With no note open, a space shows its home: what you can do, the notes to pick up again and the
+projects with the most notes. An empty space shows its first three steps instead. Go back to it with
+**Home** in the sidebar or Shift-Command-H.
+
+In **Recent**, the sidebar groups notes by when they last changed: today, yesterday, the last 7 days,
+the last 30, and then by month.
+
+## Settings (v0.5)
+
+Open **Knode > Settings…** (Command-Comma). Press Command-F there to search every setting; choosing
+one takes you to it.
+
+### Appearance
+
+- **Light or dark:** as the Mac, or always one of them.
+- **Palette:** **Knode**, violet as this site, or **Ink and paper**, near black and warm white.
+- **Open notes in:** the source, the preview, or both side by side.
+- **Text size** and **Text width** of notes. Command-Plus and Command-Minus change the size too.
+
+An arrow beside a setting takes it back to its default.
+
+### Shortcuts
+
+**Settings > Shortcuts** lists the keys of every command. Click some keys and press the new ones, or
+Escape to leave them. Knode says when another command has them, and keeps those of macOS and of
+the text free. **Reset all** goes back to the standard keys.
+
 ## Language (v0.5)
 
 The app is in English and Spanish. It follows the language of your Mac, and is in English in any
@@ -48,7 +91,7 @@ spaces Knode knows, the spaces you opened recently and the spaces in `~/Knode`.
 Every space you create or open in the app is added to the spaces Knode knows (`spaces` in
 `config.toml`), so Knode Service captures conversations into it by its folders (see below).
 
-- **New space:** File > New Space… (Shift-Command-N), or **New Space…** at the bottom of the
+- **New space:** File > New Space… (Shift-Command-N), or **New space** at the bottom of the
   sidebar. Give it a name and choose where it goes (`~/Knode` by default). Turn on **Use for agents
   and capture** to make it the space your agents and captured conversations write to.
 - **Switch:** click a space, or press Command-1 to Command-9 for the first nine.
@@ -178,7 +221,8 @@ the list has the keys, choose **Edit > Delete Note…**, or click the trash butt
 note. Knode asks
 first, then deletes the note with its links; edits you have not saved are saved before.
 
-Nothing is lost: **Edit > Undo Delete Note** brings it back as it was, with its properties,
+Nothing is lost: **Undo** in the message at the bottom of the window, or **Edit > Undo Delete Note**
+later, brings it back as it was, with its properties,
 attachments and links, and opens it, and the
 delete stays in the space's history, so `knode undo` or `knode restore` can bring it back later.
 While you type in a note, Command-Delete deletes text as usual.
@@ -228,19 +272,19 @@ default space.
 
 Agents are managed through Knode Service. If it is not running, the screen offers to start it.
 
-### Connect your agents
+### Connect your AIs
 
-The first time you open Knode, it opens **Get started** on **Let your agent do it**, which starts
-with **Connect your agents**. When you have no space yet, Get started offers to create the first
+The first time you open Knode, it opens **Get started** on **Let your AI do it**, which starts
+with **Connect your AIs**. When you have no space yet, Get started offers to create the first
 one; agents can be connected once it exists. If your only space is on a disk that is not connected,
 it says so and does not replace it. It also lists the vaults found in Obsidian so you can add them to the import. If Get started is
 not open when the `knode` command is installed on the first run (or found already installed), the
-app shows Connect your agents on its own. It is also in **Knode > Connect Your Agents…**, whenever
+app shows Connect your AIs on its own. It is also in **Knode > Connect Your AIs…**, whenever
 no other sheet is open; the menu item never replaces a sheet you are using.
 
 It lists the agents on your Mac, and any agent already connected: Claude Code first, then Codex,
 then the others. Choose the space they get (your default space, unless you pick another), then
-**Connect** one, or **Connect all detected**. An agent connected with your default space follows it
+**Connect** one, or **Connect all**. An agent connected with your default space follows it
 and saves to the space of the project folder it works in; one connected with another space is fixed
 to that space. Agents already connected show **Connected**. Once an
 agent is connected, the app says what to do next: open a new session of that agent, and it will set
@@ -264,7 +308,7 @@ says to update it: `brew upgrade knodemd/tap/knode`.
 
 ### Graph
 
-Press Shift-Command-M, or click the graph button in the toolbar, to see the whole space as a graph:
+Press Shift-Command-M, or click **Graph** in the sidebar, to see the whole space as a graph:
 every note is a point and every link a line between two. Press it again to go back to your notes.
 
 - Each kind of note has its own mark: notes, conversations, decisions, ideas, sources and canvases.
@@ -417,7 +461,8 @@ and bring in what is new as it happens, such as the chats of a messaging app or 
 **Importers** run once, on an export you give them, with `knode import`. Every connector is off
 until you connect it to a space, and each space has its own.
 
-Open **Knode > Settings… > Sources** and choose a space at the top. Each connector shows:
+Open **Knode > Settings… > Sources** and choose a space at the top. The connected ones come first, and
+the rest wait below as tiles. Each connected one shows:
 
 - what it reads, and what it needs: **Full Disk Access** for the ones that read another app's data
   on this Mac, **Sign-in** for the ones that reach an account;
@@ -935,7 +980,7 @@ Closing the window keeps Knode in the menu bar; quit it from the menu.
 The app carries the `knode` command inside. The first time you open it, it offers to install the
 command so your terminal and your agents can use it; you can also install or uninstall it from the
 Knode menu. If `knode` is already installed with Homebrew, the app uses that one. To connect your
-agents, see [Connect your agents](#connect-your-agents) and [Install](01-install.md#the-mac-app).
+agents, see [Connect your AIs](#connect-your-ais) and [Install](01-install.md#the-mac-app).
 
 ## Next
 
@@ -943,9 +988,11 @@ See the [roadmap](https://knode.md/plan) for the rest.
 
 ## Guided project and vault import
 
-Use **Get started** or **Import projects** to analyze an existing vault/project or start empty,
-review and edit groupings, and create a separate Knode copy. The source is not moved or replaced.
-The completion screen offers explicit Codex setup and optional instruction-file installation.
+Use **Get started** or **Bring in projects and notes** in the sidebar and choose **Do it yourself**: say
+what you have (notes, projects or nothing yet), drop or choose the folders, check what comes in and
+choose **Create my memory**. The source is not moved or replaced, and the new space saves no chats until
+you turn that on. The last step connects Codex, adds Knode's instructions to a folder if you want, and
+gives you a first question to try.
 Use **Review import / archive** in the imported space's sidebar menu to recoverably archive a
 trial and start again. See [the guided import tutorial](06-project-workflow.md#guided-import-in-the-mac-app)
 for supported content, recovery behavior and the limits of folder-based organization.
