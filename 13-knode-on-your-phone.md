@@ -7,27 +7,35 @@ are two separate things: do one, the other or both.
 
 | You want | You need | Time |
 |---|---|---|
-| [Your notes on your iPhone](#your-notes-on-your-iphone) | Knode on both, and the same Apple Account | 5 minutes |
+| [Your notes on your iPhone](#your-notes-on-your-iphone) | Knode and a free Tailscale account on both, or iCloud | 5 minutes |
 | [Claude or ChatGPT on your phone to read them](#claude-or-chatgpt-on-your-phone) | A free Tailscale account, and your Mac on | 10 minutes |
 
 Before you start, have Knode on your Mac with your notes in it. See [Install](01-install.md).
 
 ## Your notes on your iPhone
 
-You do not need Tailscale or a server for this. Your notes go through your own iCloud, encrypted
-before they leave, and Apple cannot read them.
+### With a code
 
-1. On the Mac, open **Settings > Sync** and turn on each space you want on your phone. A space you do
-   not turn on never leaves the Mac.
-2. Keep your **recovery phrase**: **Settings > Sync** shows its 24 words. Write them on paper or save them in
-   your password manager. Your other Apple devices get them through your iCloud Keychain, but if you lose
-   them all, nobody can give them to you again.
-3. On the iPhone, install Knode and open it. When it asks **Where do your notes start?**, choose **Bring mine
-   from my Mac**, and then your space.
-4. If you had already opened Knode on the iPhone, go to **Settings > Sync and people** and choose **Bring here**
-   next to each space.
+1. Install [Tailscale](https://tailscale.com/download) on the Mac and on the iPhone, and sign in on both **with the
+   same account of your own**, not the network of your work. On
+   [its admin page](https://login.tailscale.com/admin/dns), under DNS, turn on **HTTPS Certificates**. It is free for
+   personal use.
+2. On the Mac, open **Settings > Devices** and choose **Connect a device**. Choose the spaces that go to the phone:
+   the ones no agent may read start off.
+3. On the iPhone, open Knode and choose **Bring mine from my Mac**, or **Settings > Devices** if you had opened it
+   before. Scan the code. It works once, for 10 minutes.
+4. Both show the same six digits. Check them, and say yes on the Mac.
+5. The iPhone says whose notes they are. Say yes, and your spaces come by themselves.
+6. The first time, the Mac shows your **recovery phrase**, 24 words. Write them on paper or save them in your
+   password manager. If you lose all your devices, nobody else can give them to you.
 
-Keep Knode open on the Mac: it sends and brings changes while it is open.
+Your notes go straight from one device to the other inside your own network, encrypted. Keep Knode open on the
+Mac: changes travel while it is awake and both are in the same Tailscale network.
+
+### With iCloud
+
+On a Knode that has iCloud, you need no Tailscale: with the same Apple Account on both, turn on each space in
+**Settings > Devices** on the Mac, and choose **Bring mine from my Mac** on the iPhone. Apple cannot read them.
 
 **Check it:** write a note on the Mac and look for it on the iPhone. Then change it on the iPhone and look
 at the Mac.
@@ -35,14 +43,14 @@ at the Mac.
 The iPhone has its own copy: your notes are there with the Mac off and with no connection. What you write
 meanwhile arrives later.
 
-**Without iCloud, or to share a space with other people,** use a server instead. It takes longer:
+**To share a space with people outside your network,** use a server that is always on:
 see [Your own server](12-your-own-server.md).
 
 ## Claude or ChatGPT on your phone
 
 These run on the computers of Anthropic and OpenAI, so they need an address to ask your Mac.
-[Tailscale](https://tailscale.com) gives you one, free for personal use. You only need it on the Mac, not on the
-phone.
+[Tailscale](https://tailscale.com) gives you one, free for personal use. For this you only need it on the Mac, not on
+the phone.
 
 ### 1. Install Tailscale on the Mac
 
@@ -106,14 +114,16 @@ adapter when the display is off**. A laptop with the lid closed sleeps all the s
 
 - **One AI:** **Settings > Remote access**, then **Revoke**. It is out at once.
 - **All of them:** **Turn off** in the same place. Your address stops answering.
-- **The iPhone:** stop the sync of a space in its settings. The notes stay on both.
+- **The iPhone:** **Settings > Devices** on the Mac, then **Remove**. The notes stay on both.
 
 ## If it does not work
 
 | What you see | What to do |
 |---|---|
-| The space is not on the iPhone | Check that both use the same Apple Account, and that you turned on that space on the Mac. Open Knode on both |
-| Knode asks for 24 words | It is your recovery phrase. On the Mac, **Settings > Sync** shows it |
+| The Mac cannot be reached | Is it awake, and is Tailscale on in both, with the same account? |
+| The numbers are not the same | Say no: another device used the code. Start again with a new one |
+| The space is not on the iPhone | On the Mac, **Settings > Devices**, turn that space on. Open Knode on both |
+| Knode asks for 24 words | It is your recovery phrase. On the Mac, **Settings > Devices**, under Advanced, shows it |
 | "Tailscale cannot be used now" | Open Tailscale and check that it is on, and with your own account |
 | **Add custom connector** is grey | You are in an account of a company or a team. Change to your own |
 | Claude cannot reach Knode | Is the Mac awake? A new address can also take a few minutes to work |

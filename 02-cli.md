@@ -1579,6 +1579,22 @@ do it or only you. It changes nothing. (v0.5)
 `knode setup guide <topic>` prints the guide an agent follows: `start`, `connectors`, `devices`, `remote` or
 `tidy`. Agents get the same with the `setup_guide` tool.
 
+## devices
+
+```sh
+knode devices
+knode devices connect Work
+knode devices join
+knode devices rename Phone "Ada's iPhone"
+knode devices remove Phone
+knode devices stop
+```
+
+`connect` shows a QR in the terminal, waits for the other device, shows the six digits and asks before it lets it
+in. The first time it runs Knode Cloud on this computer, only for your Tailscale network. `join` connects this
+computer to another: it asks for the code, which is never an argument. `remove` signs a device out; what it has
+stays on it. `stop` stops the Knode Cloud of this computer. (v0.5)
+
 ## service
 
 ```sh
