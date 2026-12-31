@@ -1154,7 +1154,7 @@ sign-in sessions stay in the system keychain, never in a space, a settings file 
 
 macOS looks at the Full Disk Access of the program that **started** Knode Service: Knode, your
 terminal, or an app with agents. When it is missing, the error names that program. Allow it, or
-start the service from Knode: **Restart Knode Service** in its menu bar item.
+stop the service and start it again from the menu bar item of Knode.
 
 To stop every connector on this machine, add to `config.toml`:
 
