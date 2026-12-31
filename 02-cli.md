@@ -498,7 +498,8 @@ Everything `knode import` reads, with the kind `--from` takes:
   folder, or in a folder imported as a whole, is a note of its own. A note an earlier version of
   Knode imported from the file is updated too, not copied.
 - **A session file:** one node of kind `conversation`, with its title, project and date, written
-  as that agent.
+  as that agent. From v0.5 it is kept as [capture](#capture) keeps it: secrets replaced, in the
+  project of its folder, and one note for a session however many times it comes in.
 - **A data export:** Knode tells Claude, ChatGPT and Google Takeout (Gemini Apps) apart by what is
   inside. Each conversation becomes a node of kind `conversation`, with its title, model and dates;
   Claude projects become notes, and their conversations link to them as `part-of`. A newer export
@@ -1654,6 +1655,20 @@ you were asked. Capture into it starts as soon as any of these happens:
 
 In the last three cases, earlier conversations are brought in too. Turning capture on again for a
 space where you had turned it off also keeps only the conversations started from then on.
+
+#### What a captured conversation keeps
+
+What you wrote and what the agent answered, whole, and one line for each tool it used. From v0.5, for
+Claude Code, also what you say outside the prompt: your answers to its questions, with the questions
+and their options, what you send while it is working, what you write when you turn an action down, and
+the plans it shows you. The output of tools is not kept, and neither is the work of subagents, only
+what the agent told you about it. Secrets that look like one, such as API keys, are replaced with
+`[redacted]`.
+
+Agents do not keep their conversations forever: Claude Code deletes its own after 30 days, unless
+`cleanupPeriodDays` in its `settings.json` says otherwise. `knode setup` says whether Knode is keeping
+yours. To bring in one from before you turned capture on, import its file: `knode import <session
+file>`. It goes in its project, and capture goes on with the same note if the conversation goes on.
 
 Capture stays on by default: a space Knode already captures into never waits. To keep a new space
 free of conversations, turn capture off for it with `knode spaces capture <space> off`.
