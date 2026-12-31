@@ -31,6 +31,9 @@ Read them at [knode.md/docs](https://knode.md/docs).
 | 17 | [What each agent can read](17-what-each-agent-can-read.md): a key and a level for each one |
 | 18 | [Search your past AI chats](18-search-past-ai-chats.md): ChatGPT, Claude, Gemini, Claude Code, Codex and Cursor in one place |
 | 19 | [Move from ChatGPT to Claude](19-move-from-chatgpt-to-claude.md): your memory, your chats, and what stays behind |
+| 20 | [Obsidian, Notion or Knode](20-obsidian-notion-or-knode.md): which one for your agents, and Obsidian and Knode together |
+| 21 | [Private meeting notes](21-private-meeting-notes.md): recorded and written down on your Mac, for your AIs to search |
+| 22 | [A knowledge graph you can edit](22-knowledge-graph-memory.md): what your agents link, and how you correct it |
 
 How the project works is in the [handbook](https://knode.md/handbook). Found something wrong or
 missing? [Open an issue](https://github.com/knodemd/docs/issues).
