@@ -502,7 +502,8 @@ those notes into the space, once.
 1. **Access**, for a connector that reads another app's data: **Open Full Disk Access** opens
    System Settings > Privacy & Security > Full Disk Access. Turn on Knode there (add it with the
    **+** button if it is not listed), then come back and continue. Knode reads a copy of the other
-   app's data and never changes it.
+   app's data and never changes it. If a source stops later because another program started Knode
+   Service, Settings > Sources says so and offers **Restart Knode Service**.
 2. **Sign in**, for a connector that reaches an account, unless it is signed in already. The
    sign-in is kept in your Keychain, never in a space or a settings file:
    - **Telegram**: your phone number, the code Telegram sends you, then your password if the

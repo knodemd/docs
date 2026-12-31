@@ -1152,6 +1152,10 @@ writes nothing and `knode sources list` says it needs an update. Some connectors
 permission, such as Full Disk Access on macOS, or a sign-in; the list says which. Passwords and
 sign-in sessions stay in the system keychain, never in a space, a settings file or a log.
 
+macOS looks at the Full Disk Access of the program that **started** Knode Service: Knode, your
+terminal, or an app with agents. When it is missing, the error names that program. Allow it, or
+start the service from Knode: **Restart Knode Service** in its menu bar item.
+
 To stop every connector on this machine, add to `config.toml`:
 
 ```toml
