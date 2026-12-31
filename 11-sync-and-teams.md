@@ -14,7 +14,7 @@ sync stays only on your device.
 | A server | Changes in seconds, your own server or Knode Cloud | Yes |
 | iCloud | Your Mac, iPhone and iPad with the same Apple Account, in the apps | No |
 
-In the Mac app, use **Settings > Sync**, or **Settings > Spaces** for one space; on iPhone and iPad, **Settings > Sync and people**. The commands below do
+The easiest way is a code: see [Knode on your phone](13-knode-on-your-phone.md). In the Mac app, use **Settings > Devices**, or **Settings > Spaces** for one space; on iPhone and iPad, **Settings > Devices**. The commands below do
 the same from the terminal, except for iCloud, which only the apps can use.
 
 A device can use several at once, such as a disk for your own spaces and the server of your team. Each

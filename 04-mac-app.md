@@ -875,7 +875,7 @@ What happens:
 ## Links anyone can open (v0.5)
 
 A link that opens in a browser, without an account and without Knode. It needs a server, in
-**Settings > Sync**.
+**Settings > Devices**.
 
 - **One note**: right-click it and choose **Link to share…**.
 - **A whole space, or one project**: **Settings > Spaces**, choose the space, and click **Make a

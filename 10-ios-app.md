@@ -4,7 +4,7 @@
 
 Read, search and write your spaces on an iPhone or iPad with iOS 26 or later, save into them from any app, and record voice notes and meetings that become text on the device. The app is in English and Spanish, with one interface that follows light and dark and the size of text you set in iOS.
 
-A space stays on its device until you turn on sync in **Settings > Sync and people**: through iCloud, or through a server, which also lets you share a space. See [Sync and teams](11-sync-and-teams.md).
+A space stays on its device until you turn on sync in **Settings > Devices**: with a code that your Mac shows, through iCloud, or through a server, which also lets you share a space. See [Sync and teams](11-sync-and-teams.md).
 
 ## Start
 

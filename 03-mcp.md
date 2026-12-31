@@ -69,6 +69,24 @@ agents wrote and example notes (titled `Example: ...`) do not count. Once any of
 agents are not asked again; you can still ask yours to set Knode up, or bring more notes in, at
 any time. (v0.3)
 
+### Everything else, also with your agent
+
+Ask your agent in your own words: "connect my calendar to Knode", "put my notes on my phone", "tidy up my
+memory", or "what is missing in Knode?". It runs [`knode setup`](02-cli.md#setup), which lists what is set up and
+what is not, and follows the guide for it (v0.5):
+
+| Guide | What it sets up |
+|---|---|
+| `start` | Your notes, your projects and the memory your agents keep |
+| `connectors` | Mail, chats, calendar and meetings, with what to leave out |
+| `devices` | Your phone and other computers |
+| `remote` | Claude on your phone, claude.ai and ChatGPT |
+| `tidy` | How to write notes that are found later, and how to put a memory in order |
+
+Some things stay yours, and the agent tells you where to click: the permissions macOS asks for, signing in,
+passwords, the recovery phrase, and saying yes to a new device or to an agent elsewhere. Never give your
+agent a password: type it in Knode.
+
 ## How it works
 
 `knode mcp` reads and writes through Knode Service, starting it in the background when it is not
@@ -94,7 +112,7 @@ Agents never open a space by themselves: if Knode Service cannot start, the tool
 | `read_canvas` | Lists the canvases, or reads one: its cards with their positions and groups, and the links between them (v0.3) |
 | `attach_file` | Attaches a file to a node: its bytes, or a file in a notes folder of the space (v0.3) |
 | `read_attachment` | Reads a file attached to a node; text files come back as text (v0.3) |
-| `setup_guide` | Returns the step-by-step guide to set Knode up in the space the agent is connected to, the same as `knode onboard guide`, for the folder of your notes when given; see [The first time](#the-first-time) (v0.3) |
+| `setup_guide` | Returns the step-by-step guide to set Knode up in the space the agent is connected to, for the folder of your notes when given; see [The first time](#the-first-time) (v0.3). With a `topic`, the guide of another part: `connectors`, `devices`, `remote` or `tidy` (v0.5) |
 
 Agents read and write Markdown, the same text you see in the app. A `[[Title]]` in the text links
 to the node with that title. When several nodes have it, a project goes first, and `write_node` tells
