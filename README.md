@@ -25,6 +25,12 @@ Read them at [knode.md/docs](https://knode.md/docs).
 | 11 | [Sync and teams](11-sync-and-teams.md): the same spaces on all your devices, and spaces shared with other people |
 | 12 | [Your own server](12-your-own-server.md): run Knode Cloud, back it up and restore it |
 | 13 | [Knode on your phone](13-knode-on-your-phone.md): your notes on your iPhone, and Claude or ChatGPT reading them, step by step |
+| 14 | [One shared memory](14-shared-memory.md): the same memory in Claude Code, Codex, Cursor and ChatGPT |
+| 15 | [Compared with others](15-compare.md): Basic Memory, claude-mem, Mem0 and Supermemory, and when to choose them |
+| 16 | [Mail and messages](16-search-mail-and-messages.md): let your AIs search them on a Mac |
+| 17 | [What each agent can read](17-what-each-agent-can-read.md): a key and a level for each one |
+| 18 | [Search your past AI chats](18-search-past-ai-chats.md): ChatGPT, Claude, Gemini, Claude Code, Codex and Cursor in one place |
+| 19 | [Move from ChatGPT to Claude](19-move-from-chatgpt-to-claude.md): your memory, your chats, and what stays behind |
 
 How the project works is in the [handbook](https://knode.md/handbook). Found something wrong or
 missing? [Open an issue](https://github.com/knodemd/docs/issues).
