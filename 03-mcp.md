@@ -1,8 +1,8 @@
 # 3 - Agents and MCP
 
 Knode gives every agent the same memory through MCP, the Model Context Protocol. Claude Code, Codex,
-Gemini, Claude Desktop, Cursor, Windsurf, Cline, Roo Code, GitHub Copilot, OpenCode, Amp and Zed
-all read and write the same spaces.
+Gemini, Claude Desktop, Cursor, Windsurf, Cline, Roo Code, GitHub Copilot, OpenCode, Amp, Zed
+and T3 Code all read and write the same spaces.
 
 > Not released yet: arrives with v0.1.
 
@@ -38,6 +38,7 @@ change. On macOS and Linux:
 | `opencode` | `mcp` in `~/.config/opencode/opencode.json`, or `opencode.jsonc` |
 | `amp` | `amp.mcpServers` in `~/.config/amp/settings.json`, or `settings.jsonc` |
 | `zed` | `context_servers` in `~/.config/zed/settings.json` |
+| `t3` | `mcpServers` in `~/.t3/userdata/settings.json` |
 | `aider` | Nothing: Aider has no MCP client yet |
 
 Every time, only the `knode` entry is added or replaced. The file is copied to
@@ -46,6 +47,11 @@ there. Where the agent accepts comments in its settings (VS Code, Zed, OpenCode 
 comments are kept. A file the agent itself could not read, such as one with a typo, is left
 untouched and `knode connect` says what is wrong. Cline and Roo Code are only set up in editors
 where they are installed; if there are none, nothing is changed.
+
+**T3 Code** gives Knode to the agents you run in it, on top of what each one has in its own settings.
+Inside T3 Code they all use Knode as `t3`: they share one key and one set of permissions, whatever you
+allow the same agent outside it. T3 Code need not be closed; if an agent does not see Knode, run
+**Restart agent session** in its command palette. T3 Code does not give servers to Pi or Muse Code yet.
 
 **Aider** cannot run MCP servers yet. To give it what is in Knode, keep a live Markdown copy of a
 space with `knode markdown folder <dir>` and add notes with `aider --read <dir>/<note>.md`, or run
