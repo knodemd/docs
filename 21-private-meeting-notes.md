@@ -23,7 +23,7 @@ of the meeting.
 
 | | Where it happens |
 |---|---|
-| Audio and transcript | On your Mac. The transcription models are downloaded once, about 600 MB |
+| Audio and transcript | On your Mac, with nothing to download. Telling the voices apart takes about 21 MB, once |
 | Minutes | On your Mac, with Apple Intelligence turned on. Without it you get the transcript only |
 | What an AI reads | Goes to the company behind that AI, only from the spaces you let it read |
 

@@ -114,9 +114,9 @@ Where the device can't turn a recording into text, the note stays with its sound
 
 ### Better transcripts
 
-The first time you record, Knode offers to download its transcription models, about 600 MB, once, from huggingface.co. They write what is said with far fewer mistakes, know about 100 languages and tell the voices of a meeting apart, as **Speaker 1**, **Speaker 2** and so on. They run on the device: what is said never leaves it. Without them, Apple's speech recognition writes your recordings.
+You need to download nothing: Apple's speech recognition, on the device, writes your recordings. When you record a meeting, Knode offers a download of about 21 MB that tells the voices apart, as **Speaker 1**, **Speaker 2** and so on. If you record often, **Better transcripts** makes fewer mistakes and knows about 100 languages, for about 575 MB. Both come once, from huggingface.co, and run on the device: what is said never leaves it.
 
-- The download goes on with the app closed, over Wi-Fi unless you turn on **Use mobile data too**. What you record meanwhile is written down when it is ready.
+- The large download goes on with the app closed, over Wi-Fi unless you turn on **Use mobile data too**. What you record meanwhile is written down when it is ready.
 - A long meeting takes a while. Keep Knode open, or leave the device charging: it goes on where it was.
 - **Settings > Better transcripts** turns it on or off and deletes the models.
 

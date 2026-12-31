@@ -647,13 +647,15 @@ Knode uses them the next time it transcribes. They stay on this Mac.
 
 ### Better transcripts
 
-The first time you record, Knode offers to download its transcription models, about 600 MB, once,
-from huggingface.co. They write what is said with far fewer mistakes, know about 100 languages and
-tell the voices apart. **Settings > Recordings** shows them, and **Remove** deletes them. What was
-recorded while they download is transcribed when they are ready.
+You need to download nothing: Apple's speech recognition, on your Mac, writes your recordings. Two
+downloads add to it, each once, from huggingface.co:
 
-The models run on your Mac: the audio never leaves it. Without them, Knode uses Apple's on-device
-speech recognition, which knows fewer languages and does not tell voices apart.
+- **Tell voices apart**, about 21 MB: who says what in a meeting. Knode offers it when you record.
+- **Better transcripts**, about 575 MB: fewer mistakes, and about 100 languages. It is worth it if you
+  record often, or in a language Apple's recognition does not know. It is off until you choose it.
+
+**Settings > Recordings** shows both, and **Remove** deletes them. What was recorded while they
+download is transcribed when they are ready. They run on your Mac: the audio never leaves it.
 
 To write an old recording again with the models, open it and choose **Record > Transcribe Again**.
 
