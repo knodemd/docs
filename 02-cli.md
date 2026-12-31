@@ -1449,6 +1449,7 @@ Connecting an agent does two things:
 | `opencode` | `opencode` | Adds `knode` to `mcp` in `~/.config/opencode/opencode.json` |
 | `amp` | `amp` | Adds `knode` to `amp.mcpServers` in `~/.config/amp/settings.json` |
 | `zed` | `zed` | Adds `knode` to `context_servers` in `~/.config/zed/settings.json` |
+| `t3` | `t3` | Adds `knode` to `mcpServers` in `~/.t3/userdata/settings.json`, or in the folder of `T3CODE_HOME` |
 | `aider` | - | Changes nothing and gives no key: Aider has no MCP client, so it prints what to do instead |
 
 When it edits a settings file, it changes only the `knode` entry, keeps a copy of the file as

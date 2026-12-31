@@ -133,6 +133,7 @@ knode onboard found
 | OpenCode | `knode connect opencode` |
 | Amp | `knode connect amp` |
 | Zed | `knode connect zed` |
+| T3 Code, for the agents you run in it | `knode connect t3` |
 | Aider | No MCP support yet; `knode connect aider` prints what you can do instead |
 
 Add `--print` to see what would change first. [Agents and MCP](03-mcp.md#where-each-agent-is-configured)
