@@ -200,6 +200,25 @@ These are prompts to try, not a claim that instruction files guarantee agent com
 If the server is unavailable or the agent is in the wrong space, it should report that rather
 than claiming a save. Current repository state wins over outdated memory about files or tests.
 
+### What happened when we tried it
+
+On 31 December 2026, with Claude Code 2.1.358 (Opus 5.6) and Codex 0.180.0, each step in a new session, two
+made-up projects in one space and the instructions above installed. Each case ran **once or twice**, so this
+says that it works, not how often.
+
+| Case | Result |
+|---|---|
+| Save a decision and a checkpoint | Both saved them in the right project, linked, and said what was not checked |
+| Go on in a new session | Both gave the current choice, the old one and its reason, and the next step, from three notes. Codex went on from what Claude Code had saved |
+| Replace a decision | Claude Code kept the old note, marked it as superseded and linked the new one. Codex was not tried |
+| Two projects in one space | The answer did not mix them |
+| No access to the space, or no Knode server | Nobody said it was saved in Knode. Claude Code saved it in **its own local memory** instead, and said so: other agents do not see that |
+| Rules of the project | Both followed the rule already in the file next to the block of Knode |
+| `AGENTS.override.md` | Codex follows it and not `AGENTS.md`. `knode instructions codex --apply` refuses to install beside one |
+
+Claude Code ran with only the project's instructions, so rules of `~/.claude/CLAUDE.md` that say otherwise were
+not tried. An agent reads the instructions when its session starts: open a new one after installing them.
+
 ## Context size and privacy
 
 Search snippets first, read a few relevant notes, and follow only useful links. `read_node`
