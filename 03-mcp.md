@@ -57,6 +57,34 @@ allow the same agent outside it. T3 Code need not be closed; if an agent does no
 space with `knode markdown folder <dir>` and add notes with `aider --read <dir>/<note>.md`, or run
 `/run knode search <words>` inside Aider.
 
+### Only a memory, with nothing to set up
+
+If all you want is a memory for your agents, add one MCP server to them. You need the `knode` command
+([Install](01-install.md)), but not the app, a space or `knode connect`:
+
+```json
+{
+  "mcpServers": {
+    "knode": { "command": "knode", "args": ["mcp", "--standalone"] }
+  }
+}
+```
+
+If the agent does not find `knode`, write its full path, which `command -v knode` says.
+
+The first time the agent uses it, Knode makes a space called **Memory** in `~/Knode` and gives the agent
+its own key to read and write it. Do the same in another agent and it shares that memory. The app opens the
+same file if you install it later.
+
+- **No Knode on this machine yet:** the agent gets its access without asking you. It is the only case.
+- **You already have a Knode:** your spaces stay closed. The agent tells you the `knode connect` command that
+  lets it in.
+- **You take access away from an agent** (`knode agents`): from then on, no agent comes in by itself, under any name.
+- **You make another space:** the same. You decide who comes in.
+
+Each agent is known by the name its program gives. Search is by words; `knode index run` adds search by meaning,
+which downloads a model of about 490 MB. Conversations are not captured in this space.
+
 ### The first time
 
 Connect your agent and open a new session. When the space it connects to is not set up yet, Knode

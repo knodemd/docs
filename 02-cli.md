@@ -1556,6 +1556,7 @@ space, so they travel with it to your other devices.
 
 ```sh
 knode mcp --agent <name> [--space <path>]
+knode mcp --standalone
 ```
 
 Runs the MCP server on standard input and output, for the agent `<name>`, with its key from this
@@ -1563,6 +1564,9 @@ machine's credential store. Agents start it themselves once you run `knode conne
 `--agent`, the name can be in the `KNODE_AGENT` environment variable; on a machine without a
 credential store, the key itself can be in `KNODE_AGENT_KEY`. Never pass a key on the command line.
 See [Agents and MCP](03-mcp.md).
+
+With `--standalone` there is nothing to run before: see
+[Only a memory, with nothing to set up](03-mcp.md#only-a-memory-with-nothing-to-set-up).
 
 ## setup
 
