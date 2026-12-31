@@ -72,7 +72,8 @@ Knode app.
 A space counts as not set up only while it has no import from `knode onboard`, no project and
 fewer than three notes you made yourself. Conversations Knode captured from your agents, notes
 agents wrote and example notes (titled `Example: ...`) do not count. Once any of these is there,
-agents are not asked again; you can still ask yours to set Knode up, or bring more notes in, at
+or once you have chosen whether the space keeps your conversations with your agents
+(`knode spaces capture <space> on` or `off`), agents are not asked again; you can still ask yours to set Knode up, or bring more notes in, at
 any time. (v0.3)
 
 ### Everything else, also with your agent
