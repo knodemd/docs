@@ -29,6 +29,8 @@ Read them at [knode.md/docs](https://knode.md/docs).
 | 15 | [Compared with others](15-compare.md): Basic Memory, claude-mem, Mem0 and Supermemory, and when to choose them |
 | 16 | [Mail and messages](16-search-mail-and-messages.md): let your AIs search them on a Mac |
 | 17 | [What each agent can read](17-what-each-agent-can-read.md): a key and a level for each one |
+| 18 | [Search your past AI chats](18-search-past-ai-chats.md): ChatGPT, Claude, Gemini, Claude Code, Codex and Cursor in one place |
+| 19 | [Move from ChatGPT to Claude](19-move-from-chatgpt-to-claude.md): your memory, your chats, and what stays behind |
 
 How the project works is in the [handbook](https://knode.md/handbook). Found something wrong or
 missing? [Open an issue](https://github.com/knodemd/docs/issues).

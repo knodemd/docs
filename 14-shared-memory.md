@@ -9,7 +9,11 @@ It is free, open source (Apache 2.0) and needs no account.
 
 ## Set it up
 
-After [installing](01-install.md) the `knode` command, connect each agent once:
+Ask an agent that can run commands on your computer, such as Claude Code or Codex:
+
+> I want to use Knode. Read https://knode.md/agents.md and set it up for me.
+
+Or do it yourself. After [installing](01-install.md) the `knode` command, connect each agent once:
 
 ```sh
 knode init Memory
