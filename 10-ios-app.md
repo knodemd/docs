@@ -20,6 +20,8 @@ Knode makes an empty space, **Personal**, on a new device. If you bring another 
 
 The name of the space at the top is a menu: change space, make a new one, or open Settings.
 
+Knode opens where you left it, on the same note. Hold its icon to start a note, a search or a voice note.
+
 ## Write
 
 - Tap the pencil for a new note, or tap the text of a note to start writing there.
@@ -29,6 +31,7 @@ The name of the space at the top is a menu: change space, make a new one, or ope
 - Notes save by themselves, also while you type without a pause.
 - A short line stays a line when you read the note; text wrapped by hand flows again. Lists inside lists keep their level.
 - Tapping a link to a note that does not exist starts it. It is kept once you write something in it.
+- Add files from the bar over the keyboard. Knode shows while it adds them, and says which ones could not be added. To take one out, hold it and choose **Remove**.
 
 ### If a note can't be saved
 
@@ -38,9 +41,16 @@ If something else wrote to the note while you were typing, such as the transcrip
 
 ## Find
 
-Search looks at titles and text in the whole space. Accents and capitals don't matter, and the last word can be half typed. Search by meaning is off until you turn it on.
+Search looks at titles and text in the whole space. Accents and capitals don't matter, and the last word can be half typed. Search by meaning is off until you turn it on. When nothing is found, Knode offers to create a note with that title.
 
 Recent groups notes by day. Projects and tags are in the sidebar: on an iPhone, go back from the list to reach it.
+
+Pull the list down to sync now.
+
+### Projects
+
+- **Move a note**: open its menu and choose **Move to Project…**. Pick a project, make a new one, or choose **No project**. The note leaves the project it was in. **Undo** takes it back.
+- **Rename or delete a project**: hold it in the sidebar. Deleting a project does not delete its notes: they stay in the space, outside it.
 
 ### Search by meaning
 
@@ -90,6 +100,9 @@ If Knode is not in the list, tap **More** at the end of the row of apps and turn
 Tap the microphone and choose a voice note or a meeting. The first time, Knode explains that you must ask everyone before recording them. Nothing is recorded until you start it, and a red bar shows for as long as it records, over every screen.
 
 - Recording goes on with the screen locked or another app in front.
+- The Lock Screen and the Dynamic Island show that Knode records and for how long, with buttons to pause, go on, and stop and save.
+- A control starts a voice note: add it to Control Center or to the Lock Screen.
+- With Knode away, a notification tells you when a recording stopped by itself, could not be saved, or has its text ready.
 - A call pauses it. It goes on afterwards when iOS allows it; if not, a notification tells you it is paused.
 - The sound and the text stay on the device. The first time, Knode may need to download the language from Apple.
 - You can't play audio in a note while you record.
