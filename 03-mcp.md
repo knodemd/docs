@@ -135,7 +135,7 @@ Agents never open a space by themselves: if Knode Service cannot start, the tool
 | `search` | Finds nodes by words and meaning together, best match first, with a snippet of each. A `mode` picks words or meaning only (v0.3) |
 | `read_node` | Reads a node in full, by id or title: its Markdown, kind, tags, links and backlinks (each as it reads from the node, from v0.3), attached files (v0.3) and the version of the text it read (v0.3) |
 | `read_excerpt` | Reads a bounded body range by node id, with a snapshot for safe continuation; omits full-note links and metadata |
-| `write_node` | Creates a node, or edits one by id or title; can append to the end of the text. From v0.3, a rewrite is merged with what others changed since the agent read the node. From v0.5, `project` says which project it is part of (see [Every note in its project](#every-note-in-its-project)) |
+| `write_node` | Creates a node, or edits one by id or title; can append to the end of the text. From v0.3, a rewrite is merged with what others changed since the agent read the node. From v0.5, `project` says which project it is part of (see [Every note in its project](#every-note-in-its-project)), and a new note whose title is close to that of another names it as `similar`, so the agent updates that one instead of leaving two |
 | `link_nodes` | Links two nodes, by id or title, with a kind of link: `related`, `part-of`, `derived-from`, and from v0.3 `answers`, `contradicts` or a kind of the space's own |
 | `unlink_nodes` | Removes a link made by hand, such as a `part-of` link; with `link_nodes`, moves a note or a project to another project (v0.6) |
 | `projects` | Lists the projects as a tree, with how many notes each has; given one by name or id, lists its notes, most recently changed first, and the projects inside it. From v0.5, says how many notes are in no project, and lists them with `project: "none"` |
@@ -178,6 +178,21 @@ An excerpt may omit qualifications or contradictory evidence elsewhere in the no
 surrounding ranges or use `read_node` as needed. Read the complete note before a full rewrite;
 the excerpt's `snapshot` is for pagination, not a `write_node` version. Excerpts use the same
 space permissions as other reads, including revocation checks on subsequent calls.
+
+### Go to the place you need
+
+A captured conversation can have hundreds of thousands of characters. From v0.5, `find` takes the
+agent to the part it needs, with a few words or the snippet that `search` returned:
+
+```json
+{"id":"<id from search>","find":"backup of the server"}
+```
+
+The excerpt starts a little before the first place that has those words together, or else the
+passage with most of them close to each other. Case, accents and Markdown do not count. `match` says
+where it is, whether the words are there exactly (`exact`), how many of them it has (`words` of
+`of`), and how many `others` match as well. To go to the next one, repeat `find` with `start` set to
+`match.next` and the same `snapshot`. When nothing matches, `match` is `null` and `text` is empty.
 
 The backend still opens the whole body locally; this limits the returned context, not database
 read memory. Markdown and structured content both carry the excerpt. These character bounds
@@ -324,6 +339,8 @@ An agent reads wide and writes narrow:
   the agent has `read` or `write`, ranked together, and each result says which space it comes
   from. `read_node` (and `read_excerpt`, `history`, `read_canvas`, `read_attachment`) takes an id
   or title from any of them. A space where it has `none` never appears.
+  Results are ordered by how close they are to what was asked, whatever space they are in: the best
+  note of a small space about something else does not come first.
 - **It saves to one space.** `write_node` and `link_nodes` save to the space of the project folder
   the agent works in: Claude Code and Codex start `knode mcp` in the session's folder, and the
   nearest project folder that holds it wins, as for [capture](02-cli.md#capture), among the spaces
