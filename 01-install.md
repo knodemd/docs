@@ -3,7 +3,8 @@
 Knode comes as one command, `knode`, and as a Mac app. The command is enough to give every agent a
 shared memory; the app lets you see and organise it.
 
-> Not released yet: these commands work from v0.1.
+> Not released yet, except for a beta of the command: `curl -fsSL https://knode.md/install.sh | sh` installs it on
+> macOS and Linux. Homebrew and the Mac app work from the first stable version.
 
 ## The command line
 
@@ -31,8 +32,7 @@ curl -fsSL https://knode.md/install.sh | sh -s -- --prefix /opt/knode
 
 `curl -fsSL https://knode.md/install.sh | sh -s -- --help` lists every option and setting. The
 script works on macOS too, but there Homebrew keeps `knode` up to date and the Mac app includes it,
-so it reminds you of both. Until the first release is published, it stops and says that no release
-is out yet.
+so it reminds you of both. While there is no stable version, it installs the newest beta.
 
 On Linux there are two builds. From v0.3 the script picks the static musl build on systems that use
 musl, such as Alpine, and on glibc older than 2.35, and the glibc build everywhere else. To choose
