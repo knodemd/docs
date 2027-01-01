@@ -1373,8 +1373,7 @@ machine, not to a space: one sign-in serves every space you connect the connecto
 
 **Signing in with Google.** `knode sources sign-in gmail` asks for your Gmail address (or press
 Return to choose the account on Google's page), opens Google's sign-in page in your browser and
-waits. Allow Knode to read your email; when the browser says you are signed in, go back to the
-terminal and press Return. Knode Service has to be running (`knode service status`). The
+waits. Allow Knode to read your email: the command goes on by itself. Knode Service has to be running (`knode service status`). The
 browser comes back to Knode on your own machine, so sign in on the machine Knode runs on.
 
 > While Knode's Google Cloud project waits for Google's verification, Sign in with Google works
