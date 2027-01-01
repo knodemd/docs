@@ -7,6 +7,8 @@ Every command works without the app.
 | Command | What it does |
 |---|---|
 | `knode init <name>` | Creates a space, a `<name>.knode` file in `~/Knode` |
+| `knode onboard <action>` | Finds the notes already on this machine, and brings them in with a plan you read first. See [Importing](#importing) and [Migrate from Obsidian](07-migrate-from-obsidian.md) |
+| `knode setup` | Says what is set up, what is missing and how to go on; changes nothing. See [setup](#setup) |
 | `knode search <words>` | Searches the space by words and meaning and prints the matching nodes |
 | `knode index <action>` | Shows how far search by meaning has indexed the space, indexes it now, or turns it off (v0.3) |
 | `knode import <path or URL>` | Imports a folder of Markdown files (an export or an Obsidian vault), a Markdown file or an agent session file, and from v0.3 a Claude, ChatGPT or Gemini data export, a PDF, a web page, Kindle or Readwise highlights, notes from Apple Notes, Bear, Notion or Evernote, mail from Gmail (Google Takeout) or Apple Mail, or a WhatsApp, Telegram or Slack chat export. See [Importing](#importing) |
@@ -23,12 +25,16 @@ Every command works without the app.
 | `knode sync <action>` | Keeps spaces the same on your devices, through a folder or a server. See [Sync and teams](11-sync-and-teams.md) |
 | `knode team <action>` | Shares a space with other people: invitations, roles and who is in it. See [Sync and teams](11-sync-and-teams.md) |
 | `knode share <action>` | Makes a link that shows a note, a project or a space to anyone who has it, and stops it. See [Sync and teams](11-sync-and-teams.md) |
+| `knode devices [<action>]` | Lists your devices, connects one with a QR, or takes one out. See [devices](#devices) |
+| `knode remote <action>` | Lets agents that run elsewhere, such as Claude on a phone, use the spaces you choose. See [Remote access](09-remote-access.md) |
 | `knode kinds [<action>]` | Lists the kinds of link, or adds or removes one of the space's own (v0.3) |
 | `knode attach <node> <file>` | Attaches a file to a node (v0.3) |
 | `knode attachments <node>` | Lists the files attached to a node (v0.3) |
 | `knode markdown folder <folder>` | Keeps a folder of Markdown files in step with the space, both ways from v0.3 (v0.2) |
 | `knode markdown deleted` | Lists the notes whose file was deleted from the live Markdown folder, and keeps or deletes them (v0.3) |
 | `knode sources <action>` | Lists what brings things into the space, importers and connectors, and connects, pauses, excludes chats from or disconnects a connector (v0.4). See [sources](#sources) |
+| `knode readwise token <action>` | Keeps or forgets the Readwise token an import uses. See [Readwise through its API](#readwise-through-its-api) |
+| `knode instructions <action>` | Adds guidance on the memory to the instruction files of a project, or takes it out. See [instructions](#instructions) |
 | `knode connect <agent>` | Gives an agent its own key and adds Knode to it; `knode connect --list` shows every agent, and `knode connect --detected` connects every one on this machine |
 | `knode agents <action>` | Lists agents, sets what each may do in each space, or revokes their keys |
 | `knode mcp` | Runs the MCP server; agents start it themselves |
