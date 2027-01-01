@@ -223,7 +223,7 @@ your machine; see [Search by words and meaning](02-cli.md#search-by-words-and-me
 Knode memory does not replace the model's context window. Tool responses occupy context, and
 searches, instruction loading and memory writing can outweigh reduced document loading.
 
-The product repository includes [an offline evaluation fixture and validator](https://github.com/knodemd/knode/tree/main/evaluation/memory).
+The product repository includes [an evaluation fixture, a runner of trials and what was measured](https://github.com/knodemd/knode/tree/main/evaluation/memory).
 It defines synthetic project-resumption, changed-decision and cross-session checkpoint tasks.
 Compare full-file loading, a capable selective-file workflow, ordinary MCP retrieval and bounded
 retrieval when available, using the same exact model/version and task inputs.
@@ -233,7 +233,7 @@ are never called tokens. Include memory-writing and all task sessions, record se
 separately, and grade answer correctness before comparing matched trials. Report failures,
 latency, tool calls, cache treatment and no-benefit cases. Optional cost calculations require
 dated supplied prices and cache counts; they do not predict subscription billing. The validator
-makes no model calls and the fixture is not evidence of measured savings. A separate
+makes no model calls; `run_trials.py` does, and is billed to you. A separate
 `smoke.py --knode <built-cli>` checks the combined CLI/MCP setup in a disposable home, including
 fresh-process checkpoint retrieval; it needs the companion CLI features and never launches
 a model session.

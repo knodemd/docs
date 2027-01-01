@@ -224,7 +224,13 @@ not tried. An agent reads the instructions when its session starts: open a new o
 Search snippets first, read a few relevant notes, and follow only useful links. `read_node`
 currently returns the complete note. MCP responses still occupy model context; Knode does not
 replace the model's context window. Repeated searches, oversized notes and excessive summaries
-can increase token usage. No percentage of token or billing savings has been established.
+can increase token usage.
+
+**What it costs in tokens**, measured on 1 January 2027 with Claude Opus 5.6 in Claude Code, 125 made-up
+notes and 80 trials: Knode used about 60 % fewer tokens than loading every note, and about **twice as many as
+an agent that searches the files itself**. All of them answered well. So on one computer, with few and tidy
+files, Knode does not save tokens; it gives you one memory for every agent and device, with who wrote
+what. [The trials and their limits](https://github.com/knodemd/knode/tree/main/evaluation/memory).
 
 Memory is stored locally, but text an agent retrieves is sent to its model provider when used.
 Never place credentials in notes. Raw capture, durable summaries and the agent's current context
