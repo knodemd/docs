@@ -7,7 +7,7 @@
 How to install and use Knode: the app, the `knode` command, and the memory your AI agents share.
 Read them at [knode.md/docs](https://knode.md/docs).
 
-> Knode is in early development. Everything here describes v0.1, which is not released yet; follow
+> Knode is in early development. The command is in beta; the rest of what is here is not released yet. Follow
 > the [roadmap](https://knode.md/plan) to see when it lands.
 
 | | Page |
