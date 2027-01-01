@@ -1305,7 +1305,12 @@ knode sources exclude slack C0123456789 --name "random"
 ```
 
 - **Signing in.** `sign-in` opens Slack's page in your browser. Choose the workspace and allow Knode to
-  read. When the browser says you are signed in, go back to the terminal and press Return.
+  read. The browser asks to open Knode: say yes, and the command goes on by itself. Use a browser of the same
+  computer. Without the Knode app, the first time it registers the `knode` command to open `knode:` addresses:
+  on a Mac with a small app, `Knode Links`, in the folder of Knode's settings; on Linux with a file in
+  `~/.local/share/applications`, which needs `xdg-utils`.
+- **Your organisation decides.** Some workspaces only let an admin add an app, and your company may have rules
+  about keeping its messages on your computer.
 - **It only reads.** The permission it asks for cannot write.
 - **The same nodes as a workspace export**: one node per conversation, one per thread, which is part of
   its channel, and one of kind `person` for each member who wrote or was mentioned. An export and the
@@ -1368,8 +1373,7 @@ machine, not to a space: one sign-in serves every space you connect the connecto
 
 **Signing in with Google.** `knode sources sign-in gmail` asks for your Gmail address (or press
 Return to choose the account on Google's page), opens Google's sign-in page in your browser and
-waits. Allow Knode to read your email; when the browser says you are signed in, go back to the
-terminal and press Return. Knode Service has to be running (`knode service status`). The
+waits. Allow Knode to read your email: the command goes on by itself. Knode Service has to be running (`knode service status`). The
 browser comes back to Knode on your own machine, so sign in on the machine Knode runs on.
 
 > While Knode's Google Cloud project waits for Google's verification, Sign in with Google works
